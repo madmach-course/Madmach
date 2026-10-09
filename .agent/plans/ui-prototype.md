@@ -25,9 +25,5 @@ sheet fit together?
 
 Rejected: B (iOS-style path with stacked sheets), plus A and C on their own.
 
-**Where:** the winner is `app/index.html` on `main`. All four variants are kept on
-the `prototype/ui-variants` branch (`prototypes/ui-variants.prototype.html`).
-
-**Still open:** the decided stack is Vite + React + TS, with progress in a JSON file
-written by a dev-server plugin. `app/index.html` is a single file that keeps
-progress in localStorage until it is ported.
+**Where:** the winner is the Vite + React + TS app on `main` (`src/ui/`). All four variants are kept on the
+`prototype/ui-variants` branch (`prototypes/ui-variants.prototype.html`).
