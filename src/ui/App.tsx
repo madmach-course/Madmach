@@ -18,6 +18,7 @@ export function App() {
   const [view, setView] = useState<View>({ type: 'lesson', id: course.lessons[0].id });
   const [side, setSide] = useState(true);
   const [help, setHelp] = useState(false);
+  const [lessonOpen, setLessonOpen] = useState(true);
   const [col, setCol] = useState<LessonId | null>(null);
   const [sol, setSol] = useState<SolutionUI>({ active: {}, stage: {}, why: {} });
   const [popped, setPopped] = useState<string | null>(null);
@@ -36,7 +37,7 @@ export function App() {
   const openGroup = (g: ExerciseGroup) => openExercise(firstOpenExercise(g.ex, progress).id);
   const goRef = (id: string) => {
     const r = refs.get(id)!;
-    if (r.kind === 'technique') { setCol(r.lesson!.id); setPendingFlash({ id: `d-tech-${id}`, delay: 0 }); }
+    if (r.kind === 'technique') { setCol(r.lesson!.id); setPendingFlash({ id: `d-tech-${id}`, delay: lessonOpen || reduceMotion() ? 0 : 400 }); setLessonOpen(true); }
     else { setPendingFlash({ id: `d-help-${id}`, delay: help || reduceMotion() ? 0 : 400 }); setHelp(true); }
   };
 
@@ -45,22 +46,28 @@ export function App() {
     const next = update(p => ({ ...p, done: { ...p.done, [id]: !p.done[id] } }));
     setPopped(next?.done[id] ? id : null);
   };
+  const toggleSection = (id: string) => {
+    const next = update(p => ({ ...p, sections: { ...p.sections, [id]: !p.sections[id] } }));
+    setPopped(next?.sections[id] ? id : null);
+  };
 
   return (
     <div className={`D ${side ? '' : 'noside'}`}>
       <Sidebar view={view} progress={progress} onLesson={id => setView({ type: 'lesson', id })} onGroup={openGroup} />
       <main className="d-main">
         {view.type === 'lesson' ? (
-          <LessonView lesson={lessonById.get(view.id)!} sideToggle={sideToggle} progress={progress}
-            onStart={id => openExercise(firstOpenExercise(exercisesOf(course, id), progress).id)} />
+          <LessonView lesson={lessonById.get(view.id)!} sideToggle={sideToggle} progress={progress} popped={popped}
+            onStart={id => openExercise(firstOpenExercise(exercisesOf(course, id), progress).id)} onToggleSection={toggleSection} />
         ) : (
           <Desk
             ex={exerciseById.get(view.ex)!}
-            col={col} help={help} progress={progress} popped={popped} sol={sol} setSol={setSol}
+            col={col} lessonOpen={lessonOpen} help={help} progress={progress} popped={popped} sol={sol} setSol={setSol}
             sideToggle={sideToggle}
             onGo={openExercise}
             onFullLesson={id => setView({ type: 'lesson', id })}
             onToggleDone={toggleDone}
+            onToggleSection={toggleSection}
+            onLessonOpen={setLessonOpen}
             onHelp={setHelp}
             onMode={mode => update(p => ({ ...p, mode }))}
             onRead={id => update(p => ({ ...p, read: { ...p.read, [id]: true } }))}

@@ -1,4 +1,4 @@
-import type { Course, Exercise, LessonId, Solution } from '../content/types';
+import type { Course, Exercise, Lesson, LessonId, Solution } from '../content/types';
 import type { Progress } from './progress';
 
 /** The exercises under a lesson, or in the "ללא שיעור" folder when `lesson` is null, in path order. */
@@ -10,6 +10,11 @@ export function exercisesOf(course: Course, lesson: LessonId | null): Exercise[]
 export function lessonProgress(course: Course, progress: Progress, lesson: LessonId | null) {
   const xs = exercisesOf(course, lesson);
   return { done: xs.filter(e => progress.done[e.id]).length, total: xs.length };
+}
+
+/** How many of a lesson's sections the student has marked as studied. */
+export function sectionProgress(lesson: Lesson, progress: Progress) {
+  return { done: lesson.sections.filter(s => progress.sections[s.id]).length, total: lesson.sections.length };
 }
 
 /** A solution a later lesson added to an existing exercise stays unread until the student marks it read. */

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { course } from '../content/course';
 import type { ExerciseGroup, LessonId } from '../content/types';
-import { lessonProgress, unreadCount, unreadIn } from '../domain/course';
+import { lessonProgress, sectionProgress, unreadCount, unreadIn } from '../domain/course';
 import type { Progress } from '../domain/progress';
 import { BookIcon, FolderIcon, MoonIcon, PencilIcon, Ring, SunIcon } from './Icons';
 import { useTheme } from './useTheme';
@@ -36,11 +36,11 @@ export function Sidebar({ view, progress, onLesson, onGroup }: Props) {
         <div className="a-sub">סדנת רענון · המכללה למנהל</div>
       </div>
       {course.lessons.map(l => {
-        const p = lessonProgress(course, progress, l.id), un = unreadCount(course, progress, l.id);
+        const p = lessonProgress(course, progress, l.id), sp = sectionProgress(l, progress), un = unreadCount(course, progress, l.id);
         return (
           <div className="a-sec" key={l.id}>
             <div className="a-sec-h"><Ring done={p.done} total={p.total} /><span>שיעור {l.n}</span><span className="t">{l.title}</span>{un > 0 && <span className="badge">{un}</span>}</div>
-            <Row on={view.type === 'lesson' && view.id === l.id} icon={<BookIcon />} label="השיעור המלא" onClick={() => onLesson(l.id)} />
+            <Row on={view.type === 'lesson' && view.id === l.id} icon={<BookIcon />} label="השיעור המלא" count={`${sp.done}/${sp.total}`} onClick={() => onLesson(l.id)} />
             {course.groups.filter(g => g.lesson === l.id).map(g => (
               <Row key={g.id} on={groupOn(g)} icon={<PencilIcon />} label={g.title} count={count(g)} dot={g.ex.some(e => unreadIn(e, progress) > 0)} onClick={() => onGroup(g)} />
             ))}

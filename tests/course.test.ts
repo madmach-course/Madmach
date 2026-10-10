@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { defaultSolution, exercisesOf, firstOpenExercise, lessonProgress, unreadCount } from '../src/domain/course';
+import { defaultSolution, exercisesOf, firstOpenExercise, lessonProgress, sectionProgress, unreadCount } from '../src/domain/course';
 import { emptyProgress } from '../src/domain/progress';
 import { fixture } from './fixture';
 
@@ -42,5 +42,13 @@ describe('course selectors', () => {
     const xs = [...exercisesOf(c, 'L1'), ...exercisesOf(c, null)];
     expect(firstOpenExercise(xs, { ...emptyProgress(), done: { E1: true } }).id).toBe('E2');
     expect(firstOpenExercise(xs, { ...emptyProgress(), done: { E1: true, E2: true } }).id).toBe('E1');
+  });
+
+  test('section progress counts the sections of the lesson the student has marked done', () => {
+    const c = fixture();
+    c.lessons[0].sections.push({ id: 'L1.s2', page: 2, title: 'more', body: '<p>text</p>' });
+    const p = { ...emptyProgress(), sections: { 'L1.s2': true, 'L2.s1': true } };
+    expect(sectionProgress(c.lessons[0], p)).toEqual({ done: 1, total: 2 });
+    expect(sectionProgress(c.lessons[0], emptyProgress())).toEqual({ done: 0, total: 2 });
   });
 });

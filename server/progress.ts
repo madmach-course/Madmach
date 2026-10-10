@@ -2,13 +2,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { emptyProgress, isProgress } from '../src/domain/progress';
+import { emptyProgress, isProgress, upgradeProgress } from '../src/domain/progress';
 
 type Next = () => void;
 const ROUTE = '/api/progress';
 
 function read(file: string) {
-  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : emptyProgress();
+  return fs.existsSync(file) ? upgradeProgress(JSON.parse(fs.readFileSync(file, 'utf8'))) : emptyProgress();
 }
 
 function write(file: string, data: unknown) {

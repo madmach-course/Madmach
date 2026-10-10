@@ -5,7 +5,7 @@ import { exercisesOf, unreadIn } from '../domain/course';
 import type { Progress } from '../domain/progress';
 import { HelpList } from './HelpList';
 import { Html } from './Html';
-import { CheckIcon } from './Icons';
+import { BookIcon, CheckIcon } from './Icons';
 import { LessonFlow } from './LessonFlow';
 import { SolutionView, type SolutionUI } from './SolutionView';
 import { groupOf, lessonById, pdfHref } from './index';
@@ -13,6 +13,7 @@ import { groupOf, lessonById, pdfHref } from './index';
 interface Props {
   ex: Exercise;
   col: LessonId | null; // lesson shown in the lesson column
+  lessonOpen: boolean; // the lesson column is unfolded
   help: boolean;
   sideToggle: ReactNode;
   progress: Progress;
@@ -22,13 +23,15 @@ interface Props {
   onGo: (exerciseId: string) => void;
   onFullLesson: (id: LessonId) => void;
   onToggleDone: (exerciseId: string) => void;
+  onToggleSection: (sectionId: string) => void;
+  onLessonOpen: (open: boolean) => void;
   onHelp: (open: boolean) => void;
   onMode: (mode: Progress['mode']) => void;
   onRead: (solutionId: string) => void;
   onRef: (refId: string) => void;
 }
 
-/** Practice: lesson | one exercise | help sheet (folded unless opened). */
+/** Practice: lesson (folded on request) | one exercise | help sheet (folded unless opened). */
 export function Desk(p: Props) {
   const g = groupOf.get(p.ex.id)!;
   const xs = exercisesOf(course, g.lesson), i = xs.indexOf(p.ex), lesson = p.col ? lessonById.get(p.col) : undefined;
@@ -36,6 +39,7 @@ export function Desk(p: Props) {
     <>
       <header className="a-bar d-bar material">
         {p.sideToggle}
+        <button className={`tbtn lesson ${p.lessonOpen ? 'on' : ''}`} title="הצגה / הסתרה של השיעור" aria-pressed={p.lessonOpen} onClick={() => p.onLessonOpen(!p.lessonOpen)}><BookIcon /> שיעור</button>
         <span className="t">{g.lesson ? `שיעור ${lessonById.get(g.lesson)!.n} · תרגול` : 'ללא שיעור · תרגול'}</span>
         <div className="c-dots">
           {xs.map((x, j) => (
@@ -45,19 +49,18 @@ export function Desk(p: Props) {
         </div>
         <button className={`tbtn ${p.help ? 'on' : ''}`} onClick={() => p.onHelp(!p.help)}>∑ דף נוסחאות</button>
       </header>
-      <div className={`d-desk ${p.help ? 'help-open' : ''}`}>
-        <section className="c-col c-lesson" key={p.col ?? 'none'}>
-          {lesson ? (
-            <>
-              <div className="c-colh"><b>שיעור {lesson.n} · {lesson.title}</b><button className="btn ghost" onClick={() => p.onFullLesson(lesson.id)}>השיעור המלא ←</button></div>
-              <LessonFlow lesson={lesson} prefix="d" />
-            </>
-          ) : (
-            <>
-              <div className="c-colh"><b>עוד לא נלמד</b></div>
-              <p className="c-placeholder">הנושא של התרגיל הזה עוד לא נלמד בשיעור, ולכן אין כאן סיכום. הפתרונות מסומנים כ"כלליים" — אחרי השיעור יתווסף פתרון בשיטה של המרצה.</p>
-            </>
-          )}
+      <div className={`d-desk ${p.help ? 'help-open' : ''} ${p.lessonOpen ? '' : 'lesson-closed'}`}>
+        <section className="c-col c-lesson" key={p.col ?? 'none'} inert={!p.lessonOpen}>
+          <div className="d-lesson-in">
+            <div className="c-colh">
+              <b>{lesson ? `שיעור ${lesson.n} · ${lesson.title}` : 'עוד לא נלמד'}</b>
+              {lesson && <button className="btn ghost" onClick={() => p.onFullLesson(lesson.id)}>השיעור המלא ←</button>}
+              <button className="btn ghost" onClick={() => p.onLessonOpen(false)}>קיפול →</button>
+            </div>
+            {lesson
+              ? <LessonFlow lesson={lesson} prefix="d" progress={p.progress} popped={p.popped} onToggleSection={p.onToggleSection} />
+              : <p className="c-placeholder">הנושא של התרגיל הזה עוד לא נלמד בשיעור, ולכן אין כאן סיכום. הפתרונות מסומנים כ"כלליים" — אחרי השיעור יתווסף פתרון בשיטה של המרצה.</p>}
+          </div>
         </section>
         <section className="c-col c-ex" key={p.ex.id}>
           <div className="c-colh"><b>{g.title}</b><span className="src">תרגיל {i + 1} מתוך {xs.length}</span></div>

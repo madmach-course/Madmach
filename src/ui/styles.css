@@ -76,6 +76,10 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .flow ul{margin:6px 0;padding-inline-start:22px}
 .l-sec{padding:22px 0;border-bottom:1px solid var(--sep);border-radius:4px}
 .l-sec:last-child{border-bottom:0}
+.l-sech{display:flex;align-items:flex-start;gap:12px;margin:0 0 8px}
+.l-sech h2{flex:1;margin:0}
+.l-sech .check{margin-top:3px}
+.l-sec.done h2{color:var(--text-2)}
 .tech-anchor{margin:14px 0 8px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);border-inline-start:3px solid var(--accent)}
 .ta-k{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.02em}
 .ta-t{font-weight:700;margin:2px 0}
@@ -149,6 +153,8 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .tbtn{padding:6px 12px;border-radius:8px;font-size:14px;font-weight:600;color:var(--text-2)}
 .tbtn:hover{background:var(--sep)}
 .tbtn.on{background:var(--purple-soft);color:var(--purple)}
+.tbtn.lesson{display:inline-flex;align-items:center;gap:6px}
+.tbtn.lesson.on{background:var(--accent-soft);color:var(--accent)}
 .a-content{max-width:760px;margin:0 auto;padding:28px 32px 120px}
 .a-content h1{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:4px 0 0}
 .l-meta{margin-top:10px;font-size:14px;color:var(--text-2);display:flex;gap:14px;align-items:center}
@@ -184,6 +190,12 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .d-scroll{flex:1;overflow-y:auto;min-height:0}
 .d-desk{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 0px;min-height:0;transition:grid-template-columns 400ms cubic-bezier(.32,.72,0,1)}
 .d-desk.help-open{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 300px}
+.d-desk.lesson-closed{grid-template-columns:0px minmax(0,1fr) 0px}
+.d-desk.lesson-closed.help-open{grid-template-columns:0px minmax(0,1fr) 300px}
+.d-desk .c-lesson{padding:0;overflow-x:hidden}
+.d-desk.lesson-closed .c-lesson{border-inline-end-width:0}
+.d-lesson-in{padding:20px 24px 120px;opacity:1;transition:opacity 200ms 120ms}
+.d-desk.lesson-closed .d-lesson-in{min-width:280px;opacity:0;transition-delay:0ms}
 .d-desk .c-help{padding:0;overflow-x:hidden;border-inline-start-width:0}
 .d-desk.help-open .c-help{border-inline-start-width:1px}
 .d-help-in{width:300px;padding:20px 20px 120px;opacity:0;transition:opacity 200ms}
