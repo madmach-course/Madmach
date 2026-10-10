@@ -7,6 +7,20 @@
   --shadow-lg:0 2px 6px rgba(0,0,0,.06), 0 24px 60px rgba(0,0,0,.18);
   --flash:rgba(255,204,0,.35);
 }
+/* dark theme: chosen with the toggle, or following the system when nothing is chosen */
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){color-scheme:dark} }
+:root[data-theme="dark"], :root:not([data-theme="light"]).sys-dark{
+  --bg:#1c1c1e; --surface:#2c2c2e; --surface-2:#3a3a3c; --text:#f5f5f7; --text-2:#a1a1a6; --text-3:#6e6e73;
+  --sep:rgba(255,255,255,.12); --accent:#8fb0d1; --accent-soft:rgba(143,176,209,.16); --select:rgba(255,255,255,.1); --btn-bg:rgba(10,132,255,.22); --btn-bg-hover:rgba(10,132,255,.32); --btn-fg:#79b8ff;
+  --purple:#c38ad8; --purple-soft:rgba(195,138,216,.16); --green:#30d158; --orange:#ff9f0a; --orange-soft:rgba(255,159,10,.18);
+  --material:rgba(28,28,30,.72); --side:rgba(36,36,38,.9);
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 28px rgba(0,0,0,.5);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.5), 0 24px 60px rgba(0,0,0,.7);
+  --flash:rgba(255,214,10,.3);
+}
+:root[data-theme="dark"] .save-error, :root:not([data-theme="light"]).sys-dark .save-error{background:#3a1f1d;color:#ff8a80}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Hebrew","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
@@ -115,6 +129,8 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 /* sidebar, top bar, lesson page */
 .a-side{background:var(--side);border-inline-end:1px solid var(--sep);overflow-y:auto;padding:18px 10px 90px}
 .a-brand{padding:4px 10px 14px}
+.a-brand-row{display:flex;align-items:center;justify-content:space-between}
+.tbtn.theme{padding:6px;display:inline-grid;place-items:center}
 .a-app{font-size:20px;font-weight:700;letter-spacing:-.01em}
 .a-sub{font-size:13px;color:var(--text-2)}
 .a-sec{margin-top:10px}

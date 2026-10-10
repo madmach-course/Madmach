@@ -3,7 +3,8 @@ import { course } from '../content/course';
 import type { ExerciseGroup, LessonId } from '../content/types';
 import { lessonProgress, unreadCount, unreadIn } from '../domain/course';
 import type { Progress } from '../domain/progress';
-import { BookIcon, FolderIcon, PencilIcon, Ring } from './Icons';
+import { BookIcon, FolderIcon, MoonIcon, PencilIcon, Ring, SunIcon } from './Icons';
+import { useTheme } from './useTheme';
 import type { View } from './App';
 import { groupOf } from './index';
 
@@ -22,9 +23,18 @@ export function Sidebar({ view, progress, onLesson, onGroup }: Props) {
   const count = (g: ExerciseGroup) => `${g.ex.filter(e => progress.done[e.id]).length}/${g.ex.length}`;
   const groupOn = (g: ExerciseGroup) => view.type === 'desk' && groupOf.get(view.ex) === g;
   const folder = course.groups.filter(g => g.lesson === null);
+  const { theme, toggle } = useTheme();
   return (
     <nav className="a-side">
-      <div className="a-brand"><div className="a-app">מתמטיקה</div><div className="a-sub">סדנת רענון · המכללה למנהל</div></div>
+      <div className="a-brand">
+        <div className="a-brand-row">
+          <div className="a-app">מתמטיקה</div>
+          <button className="tbtn theme" title={theme === 'dark' ? 'מצב בהיר' : 'מצב כהה'} aria-label={theme === 'dark' ? 'מצב בהיר' : 'מצב כהה'} onClick={toggle}>
+            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+          </button>
+        </div>
+        <div className="a-sub">סדנת רענון · המכללה למנהל</div>
+      </div>
       {course.lessons.map(l => {
         const p = lessonProgress(course, progress, l.id), un = unreadCount(course, progress, l.id);
         return (
