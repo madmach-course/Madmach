@@ -42,18 +42,13 @@ export function App() {
   };
 
   const sideToggle = <button className="tbtn" title="הצגה / הסתרה של המסלול" onClick={() => setSide(!side)}><SidebarIcon /></button>;
-  const toggleDone = (id: string) => {
-    const next = update(p => ({ ...p, done: { ...p.done, [id]: !p.done[id] } }));
-    setPopped(next?.done[id] ? id : null);
-  };
-  const toggleSection = (id: string) => {
-    const next = update(p => ({ ...p, sections: { ...p.sections, [id]: !p.sections[id] } }));
-    setPopped(next?.sections[id] ? id : null);
-  };
+  const toggle = (key: 'done' | 'sections' | 'folded', id: string) => update(p => ({ ...p, [key]: { ...p[key], [id]: !p[key][id] } }));
+  const toggleDone = (id: string) => setPopped(toggle('done', id)?.done[id] ? id : null);
+  const toggleSection = (id: string) => setPopped(toggle('sections', id)?.sections[id] ? id : null);
 
   return (
     <div className={`D ${side ? '' : 'noside'}`}>
-      <Sidebar view={view} progress={progress} onLesson={id => setView({ type: 'lesson', id })} onGroup={openGroup} />
+      <Sidebar view={view} progress={progress} onLesson={id => setView({ type: 'lesson', id })} onGroup={openGroup} onFold={id => toggle('folded', id)} />
       <main className="d-main">
         {view.type === 'lesson' ? (
           <LessonView lesson={lessonById.get(view.id)!} sideToggle={sideToggle} progress={progress} popped={popped}

@@ -140,6 +140,10 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .a-sec{margin-top:10px}
 .a-sec-h{display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:13px;font-weight:700;color:var(--text-2)}
 .a-sec-h .t{flex:1;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a-sec-h.fold{width:100%;text-align:right;border-radius:8px}
+.a-sec-h.fold:hover{background:var(--sep)}
+.a-sec-h .chev{flex:none;opacity:.6;transform:rotate(90deg);transition:transform 200ms ease-out}
+.a-sec.folded .chev{transform:rotate(180deg)}
 .a-row{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:7px 10px;border-radius:8px;font-size:15px}
 .a-row:hover{background:var(--sep)}
 .a-row.on{background:var(--select);font-weight:600}
@@ -204,7 +208,7 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .d-start:hover{background:var(--btn-bg-hover)}
 
 @media (prefers-reduced-motion: reduce){
-  .D,.d-desk{transition:none}
+  .D,.d-desk,.chev{transition:none}
   *{animation-duration:1ms !important}
   button:active{transform:none}
 }
