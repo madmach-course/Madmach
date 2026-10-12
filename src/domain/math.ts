@@ -3,6 +3,8 @@ import katex from 'katex';
 /* Text fields hold HTML in which $$…$$ is display math and $…$ is inline math. */
 const DISPLAY = /\$\$([\s\S]+?)\$\$/g;
 const INLINE = /\$([^$]+?)\$/g;
+// punctuation right after an inline segment hugs its box instead of floating in the margin
+const TIGHT = /^[,.;:!?)\]"']/;
 
 // a plain | renders as a short divides-sign in the system font; draw it as a text bar instead
 const prepare = (tex: string) => tex.replace(/(?<!\\)\|/g, '\\text{|}');
@@ -15,7 +17,7 @@ export function renderTex(tex: string, display: boolean): string {
 export function renderMathHtml(html: string): string {
   return (html || '')
     .replace(DISPLAY, (_, tex: string) => `<div class="md" dir="ltr">${renderTex(tex, true)}</div>`)
-    .replace(INLINE, (_, tex: string) => `<span class="m" dir="ltr">${renderTex(tex, false)}</span>`);
+    .replace(INLINE, (m, tex: string, at: number, s: string) => `<span class="m${TIGHT.test(s[at + m.length] ?? '') ? " tp" : ""}" dir="ltr">${renderTex(tex, false)}</span>`);
 }
 
 /** The KaTeX error for each math segment in `html` that cannot be rendered. */

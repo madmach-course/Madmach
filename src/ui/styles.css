@@ -5,7 +5,7 @@
   --material:rgba(255,255,255,.72); --side:rgba(236,236,240,.85);
   --shadow:0 1px 2px rgba(0,0,0,.05), 0 8px 28px rgba(0,0,0,.08);
   --shadow-lg:0 2px 6px rgba(0,0,0,.06), 0 24px 60px rgba(0,0,0,.18);
-  --flash:rgba(255,204,0,.35);
+  --flash:rgba(255,204,0,.35); --math-bg:rgba(0,0,0,.05); --math-ring:rgba(0,0,0,.04);
 }
 /* dark theme: chosen with the toggle, or following the system when nothing is chosen */
 :root{color-scheme:light}
@@ -18,7 +18,7 @@
   --material:rgba(28,28,30,.72); --side:rgba(36,36,38,.9);
   --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 28px rgba(0,0,0,.5);
   --shadow-lg:0 2px 6px rgba(0,0,0,.5), 0 24px 60px rgba(0,0,0,.7);
-  --flash:rgba(255,214,10,.3);
+  --flash:rgba(255,214,10,.3); --math-bg:rgba(255,255,255,.08); --math-ring:rgba(255,255,255,.05);
 }
 :root[data-theme="dark"] .save-error, :root:not([data-theme="light"]).sys-dark .save-error{background:#3a1f1d;color:#ff8a80}
 *{box-sizing:border-box}
@@ -31,7 +31,12 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 #root{position:fixed;inset:0}
 
 /* math */
-.m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+/* inline math sits in its own tinted box, set off from the Hebrew around it */
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;padding:0 .4em;margin:0 .2em;border-radius:7px;background:var(--math-bg);box-shadow:inset 0 0 0 1px var(--math-ring);line-height:1.45;vertical-align:baseline}
+/* a box inside a pill would nest badly; the pill already frames it */
+.chip .m{background:none;box-shadow:none;padding:0;margin:0 .15em}
+/* the box is LTR, so its inline-end is its right; the punctuation after it sits on its left in the RTL text */
+.m.tp{margin-left:.06em}
 .md{direction:ltr;overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:10px 0;text-align:center}
 .eq{text-align:center;margin:10px 0}
 /* math in the system sans font, to match the Hebrew text */
