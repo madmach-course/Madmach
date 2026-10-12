@@ -1,6 +1,7 @@
 import type { Exercise } from '../content/types';
 import { defaultSolution, isUnread } from '../domain/course';
 import type { Progress } from '../domain/progress';
+import { Graph } from './Graph';
 import { Html } from './Html';
 import { groupOf, kindLabel, lessonN, refs } from './index';
 
@@ -63,6 +64,7 @@ export function SolutionView({ ex, progress, ui, setUI, onMode, onRead, onRef }:
       ) : (
         <>
           <div className="answer"><span className="lbl">תשובה</span><Html className="val" html={s.answer} /></div>
+          {s.graph && <Graph g={s.graph} />}
           {stage === 1 && <button className="btn" onClick={() => reveal(2)}>הצגת הפתרון המלא</button>}
           {stage === 2 && progress.mode === 'math' && (
             <div className="mathsol">{s.math.map((line, i) => <Html as="div" className="ml" key={i} html={line} />)}</div>

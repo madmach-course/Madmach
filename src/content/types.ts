@@ -63,12 +63,68 @@ export interface Solution {
   math: string[];
   /** Set when a later lesson added this solution to an exercise that already had one; it shows as unread until marked read. */
   addedAfter?: LessonId;
+  /** Set when the exercise asks for a sketch: the drawing is part of the answer. */
+  graph?: Graph;
+}
+
+/*
+ * Drawings. Every number is in math units; the app picks the pixel scale. Labels are raw TeX (no `$`).
+ * With `y` the graph is a coordinate plane, without it a number line.
+ */
+export interface Graph {
+  /** The visible window; the axes cross at the origin, or at the nearest edge when the origin is outside. */
+  x: [number, number];
+  y?: [number, number];
+  curves?: Curve[]; // plane only
+  lines?: HLine[]; // plane only
+  points?: Point[]; // plane only
+  marks?: Mark[];
+}
+
+/** `a` and `b` tell two things apart (the two curves, the two conditions); `in` / `out` are the solution set, "between" / "outside" in the teacher's words. */
+export type Tone = 'a' | 'b' | 'in' | 'out';
+
+export interface Curve {
+  f: (x: number) => number; // NaN or ±Infinity where undefined; the drawing breaks there
+  label: string;
+  at: number; // the x where the label sits beside the curve
+  side?: 'above' | 'below'; // which side of the curve the label is on (default below)
+  tone?: Tone; // default a
+}
+
+/** A horizontal reference line, e.g. the $y=5$ an inequality is compared to. */
+export interface HLine {
+  y: number;
+  label?: string;
+}
+
+export interface Point {
+  x: number;
+  y: number;
+  label?: string;
+  side?: 'above' | 'below' | 'left' | 'right'; // where the label sits (default above); pick the side clear of the curve
+  tone?: Tone; // default: the text colour
+}
+
+/**
+ * A stretch of the x axis. Ends are open unless `closed`; `from` / `to` may be ±Infinity.
+ * On a plane every mark lies on the axis. On a number line `in` / `out` marks lie on the axis and the others
+ * stack above it, one lane each, in the order given.
+ */
+export interface Mark {
+  from: number;
+  to: number;
+  label?: string;
+  tone?: Tone; // default in
+  closed?: boolean;
 }
 
 export interface Exercise {
   id: string; // `E${n}`
   num: string; // the number printed in the exercises PDF
   prob: string;
+  /** Set when the exercise in the PDF comes with a drawing: it is shown under the problem. */
+  graph?: Graph;
   sols: Solution[];
 }
 

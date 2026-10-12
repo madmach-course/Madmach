@@ -1,4 +1,5 @@
-import type { Course } from '../content/types';
+import type { Course, Graph } from '../content/types';
+import { tracePolylines } from './graph';
 import { mathErrors } from './math';
 
 /** Every way the course content can be broken, one human-readable line each. Empty means valid. */
@@ -6,6 +7,28 @@ export function validateCourse(course: Course): string[] {
   const problems: string[] = [];
   const math = (where: string, html: string | undefined, wholeFieldIsTex = false) => {
     if (html) for (const err of mathErrors(html, wholeFieldIsTex)) problems.push(`${where}: math does not render — ${err}`);
+  };
+  const graph = (where: string, g: Graph | undefined) => {
+    if (!g) return;
+    const bad = (msg: string) => problems.push(`${where} graph: ${msg}`);
+    const inX = (v: number) => v >= g.x[0] && v <= g.x[1];
+    const inY = (v: number) => !g.y || (v >= g.y[0] && v <= g.y[1]);
+    if (!(g.x[0] < g.x[1])) bad(`the x window ${g.x[0]}…${g.x[1]} is empty`);
+    if (g.y && !(g.y[0] < g.y[1])) bad(`the y window ${g.y[0]}…${g.y[1]} is empty`);
+    if (!g.y && (g.curves?.length || g.lines?.length || g.points?.length)) bad('a number line (no y) can only have marks');
+    g.curves?.forEach((c, i) => {
+      if (!inX(c.at)) bad(`curve ${i + 1}: its label is at x=${c.at}, outside the window`);
+      else if (!Number.isFinite(c.f(c.at)) || !inY(c.f(c.at))) bad(`curve ${i + 1}: at its label, x=${c.at}, it is undefined or outside the window`);
+      if (g.y && !tracePolylines(c.f, g.x, g.y).length) bad(`curve ${i + 1}: none of it is inside the window`);
+      math(`${where} graph curve ${i + 1} label`, c.label, true);
+    });
+    g.lines?.forEach((l, i) => { if (!inY(l.y)) bad(`line ${i + 1}: y=${l.y} is outside the window`); math(`${where} graph line ${i + 1} label`, l.label, true); });
+    g.points?.forEach((p, i) => { if (!inX(p.x) || !inY(p.y)) bad(`point ${i + 1}: (${p.x}, ${p.y}) is outside the window`); math(`${where} graph point ${i + 1} label`, p.label, true); });
+    g.marks?.forEach((m, i) => {
+      if (!(m.from < m.to)) bad(`mark ${i + 1}: from ${m.from} to ${m.to} is empty`);
+      else if (m.to <= g.x[0] || m.from >= g.x[1]) bad(`mark ${i + 1}: from ${m.from} to ${m.to} lies outside the window`);
+      math(`${where} graph mark ${i + 1} label`, m.label, true);
+    });
   };
   const refs = new Set<string>([
     ...course.lessons.flatMap(l => l.techniques.map(t => t.id)),
@@ -35,6 +58,7 @@ export function validateCourse(course: Course): string[] {
     if (g.lesson !== null) lessonExists(g.lesson, g.id);
     for (const e of g.ex) {
       math(`${e.id} problem`, e.prob);
+      graph(e.id, e.graph);
       if (g.lesson === null && e.sols.some(x => x.kind !== 'generic')) problems.push(`${e.id}: is in the "ללא שיעור" folder but has a lesson-based solution — move it under that lesson`);
       if (!e.sols.length) problems.push(`${e.id}: has no solution`);
       for (const s of e.sols) {
@@ -45,6 +69,7 @@ export function validateCourse(course: Course): string[] {
         if (!s.steps.length) problems.push(`${s.id}: has no steps`);
         if (!s.math.length) problems.push(`${s.id}: has no math-only version`);
         math(`${s.id} answer`, s.answer);
+        graph(s.id, s.graph);
         s.math.forEach((line, i) => math(`${s.id} math line ${i + 1}`, line));
         s.steps.forEach((st, i) => {
           math(`${s.id} step ${i + 1}`, st.t);

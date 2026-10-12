@@ -102,4 +102,47 @@ describe('validateCourse', () => {
     expect(problems).toHaveLength(1);
     expect(problems[0]).toContain('H.quad');
   });
+
+  test('reports a graph curve whose label falls outside the window', () => {
+    const c = fixture();
+    c.groups[0].ex[0].sols[0].graph!.curves![0].at = 9;
+    const problems = validateCourse(c);
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain('E1.a');
+    expect(problems[0]).toContain('curve 1');
+  });
+
+  test('reports a graph curve that never enters the window', () => {
+    const c = fixture();
+    c.groups[0].ex[0].sols[0].graph!.curves![0] = { f: () => 100, label: 'y=100', at: 1 };
+    const problems = validateCourse(c);
+    expect(problems).toHaveLength(2); // the label is outside too
+    expect(problems.some(p => p.includes('none of it is inside'))).toBe(true);
+  });
+
+  test('reports a graph point or mark outside the window', () => {
+    const c = fixture();
+    c.groups[0].ex[0].sols[0].graph!.points![0].y = 7;
+    c.groups[0].ex[0].sols[0].graph!.marks![1] = { from: 5, to: 6 };
+    const problems = validateCourse(c);
+    expect(problems).toHaveLength(2);
+    expect(problems[0]).toContain('point 1');
+    expect(problems[1]).toContain('mark 2');
+  });
+
+  test('reports graph label math that KaTeX cannot render', () => {
+    const c = fixture();
+    c.groups[0].ex[0].sols[0].graph!.lines![0].label = String.raw`\frac{1`;
+    const problems = validateCourse(c);
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain('E1.a graph line 1');
+  });
+
+  test('reports a number line that has curves, since it has no y axis to draw them on', () => {
+    const c = fixture();
+    c.groups[0].ex[0].graph = { x: [0, 1], curves: [{ f: x => x, label: 'x', at: 0.5 }] };
+    const problems = validateCourse(c);
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain('E1 graph');
+  });
 });

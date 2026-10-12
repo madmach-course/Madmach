@@ -42,6 +42,7 @@ Every exercise needs at least one solution with all of these:
 - `answer`
 - `steps`: each step names the techniques and help-sheet entries it uses in `refs`, and adds a `why` wherever the step isn't obvious
 - `math`: the same solution as bare math, one line per row, as written on paper
+- `graph`, when the exercise asks for a sketch ("שרטטו") or to mark on the number line: the drawing, in the `Graph` shape from `types.ts`. A plane has `y`, a number line does not. Choose a window that shows every named point, and put each label on the side clear of the curve. An exercise whose PDF page itself shows a drawing gets the `graph` on the exercise instead, under the problem.
 
 A lesson-based solution (`kind: 'L<n>'`) uses only techniques from lessons up to and including `n`, and follows the teacher's simple method over a textbook one.
 
@@ -51,7 +52,7 @@ Verify every answer independently before writing it: substitute a point from eac
 
 ## 5. Check and look
 
-Run `npm run check`. The validator (`src/domain/validate.ts`, run by `tests/validate.test.ts`) reports dangling refs, math KaTeX cannot render, a lesson solution using a later lesson's technique, a lesson-based solution in the folder, missing labels, answers, steps or math lines, and duplicate ids. Fix everything it reports.
+Run `npm run check`. The validator (`src/domain/validate.ts`, run by `tests/validate.test.ts`) reports dangling refs, math KaTeX cannot render, a lesson solution using a later lesson's technique, a lesson-based solution in the folder, missing labels, answers, steps or math lines, duplicate ids, and graph curves, points, lines or marks that fall outside their window. Fix everything it reports.
 
 Then run the app and open the new lesson, plus one solution in each view ("עם הסברים" and "מתמטיקה בלבד"). Done when the check is green and both render.
 

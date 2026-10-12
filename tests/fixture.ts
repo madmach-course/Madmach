@@ -26,6 +26,13 @@ export function fixture(): Course {
             id: 'E1.a', kind: 'L1', label: 'way', answer: '$-1<x<1$',
             steps: [{ t: 'step $x$', refs: ['L1.flip', 'H.quad'] }],
             math: ['$$x^2<1$$'],
+            graph: {
+              x: [-2, 2], y: [-1, 4],
+              curves: [{ f: x => x * x, label: 'y=x^2', at: 1.5 }],
+              lines: [{ y: 1, label: 'y=1' }],
+              points: [{ x: 1, y: 1, label: '(1,1)' }],
+              marks: [{ from: -1, to: 1, label: '-1<x<1' }, { from: 1, to: Infinity, tone: 'out' }],
+            },
           }],
         }],
       },

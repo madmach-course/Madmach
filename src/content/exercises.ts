@@ -21,6 +21,14 @@ export const groups: ExerciseGroup[] = [
             id: 'E1.a',
             kind: 'L1',
             label: r`חיתוך תחומים`,
+            graph: {
+              x: [0, 10],
+              marks: [
+                { from: 3, to: Infinity, label: r`x>3`, tone: 'a' },
+                { from: -Infinity, to: 7, label: r`x<7`, tone: 'b' },
+                { from: 3, to: 7, label: r`3<x<7` },
+              ],
+            },
             answer: r`$3<x<7$`,
             steps: [
               {
@@ -46,6 +54,14 @@ export const groups: ExerciseGroup[] = [
             id: 'E2.a',
             kind: 'L1',
             label: r`איחוד תחומים`,
+            graph: {
+              x: [0, 10],
+              marks: [
+                { from: 3, to: Infinity, label: r`x>3`, tone: 'a' },
+                { from: 5, to: Infinity, label: r`x>5`, tone: 'b' },
+                { from: 3, to: Infinity, label: r`x>3` },
+              ],
+            },
             answer: r`$x>3$`,
             steps: [
               {
@@ -546,6 +562,17 @@ export const groups: ExerciseGroup[] = [
             id: 'E17.a',
             kind: 'L2',
             label: r`הגדרה + בין/מחוץ`,
+            graph: {
+              x: [-8, 8], y: [-1.5, 8.5],
+              curves: [{ f: x => Math.abs(x), label: r`y=|x|`, at: -6.4, side: 'above' }],
+              lines: [{ y: 5, label: r`y=5` }],
+              points: [{ x: -5, y: 5, label: r`(-5,5)`, side: 'right' }, { x: 5, y: 5, label: r`(5,5)`, side: 'left' }, { x: 0, y: 0 }],
+              marks: [
+                { from: -5, to: 5, label: r`f(x)<5` },
+                { from: -Infinity, to: -5, label: r`f(x)>5`, tone: 'out' },
+                { from: 5, to: Infinity, label: r`f(x)>5`, tone: 'out' },
+              ],
+            },
             answer: r`$f(x)<5$: $-5<x<5$. $f(x)>5$: $x<-5$ או $x>5$`,
             steps: [
               {
@@ -578,6 +605,17 @@ export const groups: ExerciseGroup[] = [
             id: 'E18.a',
             kind: 'L2',
             label: r`הגדרה + בין/מחוץ`,
+            graph: {
+              x: [-2, 18], y: [-1.5, 8.5],
+              curves: [{ f: x => Math.abs(8 - x), label: r`y=|8-x|`, at: 1.5, side: 'above' }],
+              lines: [{ y: 5, label: r`y=5` }],
+              points: [{ x: 3, y: 5, label: r`(3,5)`, side: 'right' }, { x: 13, y: 5, label: r`(13,5)`, side: 'left' }, { x: 8, y: 0 }],
+              marks: [
+                { from: 3, to: 13, label: r`f(x)<5` },
+                { from: -Infinity, to: 3, label: r`f(x)>5`, tone: 'out' },
+                { from: 13, to: Infinity, label: r`f(x)>5`, tone: 'out' },
+              ],
+            },
             answer: r`$f(x)<5$: $3<x<13$. $f(x)>5$: $x<3$ או $x>13$`,
             steps: [
               {
@@ -610,6 +648,17 @@ export const groups: ExerciseGroup[] = [
             id: 'E19.a',
             kind: 'L2',
             label: r`הגדרה + בין/מחוץ`,
+            graph: {
+              x: [-8, 4], y: [-1.5, 8.5],
+              curves: [{ f: x => Math.abs(2 * x + 5), label: r`y=|2x+5|`, at: 1.2 }],
+              lines: [{ y: 5, label: r`y=5` }],
+              points: [{ x: -5, y: 5, label: r`(-5,5)`, side: 'right' }, { x: 0, y: 5, label: r`(0,5)`, side: 'left' }, { x: -2.5, y: 0 }],
+              marks: [
+                { from: -5, to: 0, label: r`f(x)<5` },
+                { from: -Infinity, to: -5, label: r`f(x)>5`, tone: 'out' },
+                { from: 0, to: Infinity, label: r`f(x)>5`, tone: 'out' },
+              ],
+            },
             answer: r`$f(x)<5$: $-5<x<0$. $f(x)>5$: $x<-5$ או $x>0$`,
             steps: [
               {
@@ -1019,6 +1068,18 @@ export const groups: ExerciseGroup[] = [
             id: 'E29.a',
             kind: 'L2',
             label: r`תכונות הפונקציה המעריכית`,
+            graph: {
+              x: [-3.5, 3.5], y: [-1, 5],
+              curves: [
+                { f: x => 2 ** x, label: r`y=2^x`, at: 2.25, tone: 'a' },
+                { f: x => 0.5 ** x, label: r`y=0.5^x`, at: -2.25, side: 'above', tone: 'b' },
+              ],
+              points: [
+                { x: 0, y: 1, label: r`(0,1)`, side: 'below' },
+                { x: 1, y: 2, label: r`(1,2)`, side: 'right', tone: 'a' }, { x: 2, y: 4, tone: 'a' }, { x: -1, y: 0.5, tone: 'a' },
+                { x: -1, y: 2, label: r`(-1,2)`, side: 'left', tone: 'b' }, { x: -2, y: 4, tone: 'b' }, { x: 1, y: 0.5, tone: 'b' },
+              ],
+            },
             answer: r`שני הגרפים חיוביים תמיד ועוברים ב־$(0,1)$; $y=2^x$ עולה, $y=0.5^x$ יורדת ומהווה תמונת ראי שלו ביחס לציר $y$`,
             steps: [
               {

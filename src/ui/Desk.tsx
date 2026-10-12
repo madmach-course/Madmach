@@ -3,6 +3,7 @@ import { course } from '../content/course';
 import type { Exercise, LessonId } from '../content/types';
 import { exercisesOf, unreadIn } from '../domain/course';
 import type { Progress } from '../domain/progress';
+import { Graph } from './Graph';
 import { HelpList } from './HelpList';
 import { Html } from './Html';
 import { BookIcon, CheckIcon } from './Icons';
@@ -65,6 +66,7 @@ export function Desk(p: Props) {
         <section className="c-col c-ex" key={p.ex.id}>
           <div className="c-colh"><b>{g.title}</b><span className="src">תרגיל {i + 1} מתוך {xs.length}</span></div>
           <Html as="div" className="c-prob" html={p.ex.prob} />
+          {p.ex.graph && <Graph g={p.ex.graph} />}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <label className="done-row">
               <button className={`check ${p.progress.done[p.ex.id] ? 'on' : ''} ${p.popped === p.ex.id ? 'pop' : ''}`} aria-label="סימון כהושלם" onClick={() => p.onToggleDone(p.ex.id)}><CheckIcon /></button> סיימתי
