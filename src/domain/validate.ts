@@ -56,6 +56,7 @@ export function validateCourse(course: Course): string[] {
   const lessonExists = (id: string, where: string) => { if (!lessonN.has(id)) problems.push(`${where}: lesson "${id}" does not exist`); };
   for (const g of course.groups) {
     if (g.lesson !== null) lessonExists(g.lesson, g.id);
+    if (g.homework) lessonExists(g.homework, `${g.id} homework`);
     for (const e of g.ex) {
       math(`${e.id} problem`, e.prob);
       graph(e.id, e.graph);

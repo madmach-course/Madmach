@@ -1,13 +1,18 @@
-import type { ExerciseGroup } from './types';
+import type { ExerciseGroup } from '../types';
 
 const r = String.raw;
-const EXERCISES_PDF = '/exercises/course exercises.pdf';
+const EXERCISES_PDF = '/exercises/course exercises (חוברת מכינת אלצ).pdf';
 
-/** Exercises from "exercises/course exercises.pdf", grouped by topic and placed under the lesson that teaches it. */
-export const groups: ExerciseGroup[] = [
+/**
+ * Exercises from the אלצ booklet, grouped by its topic headings and placed under the lesson that teaches each.
+ * Ids: E1–E199 and G1–G19. `homework` is the lesson whose homework.md assigned the group (chapter 2 at lesson 1 except its
+ * last page, chapter 3 equations at lesson 2, chapter 3 inequalities and chapter 4 at lesson 3).
+ */
+export const alatz: ExerciseGroup[] = [
   {
     id: 'G1',
     lesson: 'L1',
+    homework: 'L1',
     title: r`מערכות "וגם" / "או"`,
     pdf: EXERCISES_PDF,
     page: 4,
@@ -82,6 +87,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G2',
     lesson: 'L1',
+    homework: 'L1',
     title: r`אי־שוויון ריבועי`,
     pdf: EXERCISES_PDF,
     page: 5,
@@ -203,6 +209,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G3',
     lesson: 'L1',
+    homework: 'L1',
     title: r`פולינום ממעלה גבוהה ורציונלי`,
     pdf: EXERCISES_PDF,
     page: 5,
@@ -316,6 +323,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G4',
     lesson: 'L2',
+    homework: 'L1',
     title: r`אי־שוויון עם שורשים`,
     pdf: EXERCISES_PDF,
     page: 5,
@@ -549,6 +557,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G5',
     lesson: 'L2',
+    homework: 'L2',
     title: r`ערך מוחלט`,
     pdf: EXERCISES_PDF,
     page: 6,
@@ -985,6 +994,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G7',
     lesson: 'L2',
+    homework: 'L2',
     title: r`מציאת תחום ההגדרה של פונקציות`,
     pdf: EXERCISES_PDF,
     page: 6,
@@ -1055,6 +1065,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G8',
     lesson: 'L2',
+    homework: 'L2',
     title: r`הפונקציה המעריכית וחוקי חזקות`,
     pdf: EXERCISES_PDF,
     page: 7,
@@ -1222,6 +1233,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G9',
     lesson: 'L2',
+    homework: 'L2',
     title: r`המשוואה המעריכית`,
     pdf: EXERCISES_PDF,
     page: 8,
@@ -1720,6 +1732,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G10',
     lesson: 'L2',
+    homework: 'L2',
     title: r`תחום הגדרה של פונקציה מעריכית`,
     pdf: EXERCISES_PDF,
     page: 9,
@@ -1784,6 +1797,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G11',
     lesson: 'L3',
+    homework: 'L3',
     title: r`אי־שוויון מעריכי`,
     pdf: EXERCISES_PDF,
     page: 9,
@@ -1893,6 +1907,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G12',
     lesson: 'L3',
+    homework: 'L3',
     title: r`תחום הגדרה של פונקציה לוגריתמית`,
     pdf: EXERCISES_PDF,
     page: 10,
@@ -1992,6 +2007,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G13',
     lesson: 'L3',
+    homework: 'L3',
     title: r`חישוב לוגריתמים לפי ההגדרה`,
     pdf: EXERCISES_PDF,
     page: 10,
@@ -2049,6 +2065,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G14',
     lesson: 'L3',
+    homework: 'L3',
     title: r`חזקה שהמעריך שלה לוגריתם`,
     pdf: EXERCISES_PDF,
     page: 10,
@@ -2105,6 +2122,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G15',
     lesson: 'L3',
+    homework: 'L3',
     title: r`חישוב ביטויים בחוקי הלוגריתמים`,
     pdf: EXERCISES_PDF,
     page: 11,
@@ -2159,6 +2177,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G16',
     lesson: 'L3',
+    homework: 'L3',
     title: r`משוואות לוגריתמיות פשוטות`,
     pdf: EXERCISES_PDF,
     page: 11,
@@ -2256,6 +2275,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G17',
     lesson: 'L3',
+    homework: 'L3',
     title: r`שינוי בסיס`,
     pdf: EXERCISES_PDF,
     page: 11,
@@ -2292,6 +2312,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G18',
     lesson: 'L3',
+    homework: 'L3',
     title: r`משוואות לוגריתמיות`,
     pdf: EXERCISES_PDF,
     page: 11,
@@ -2386,6 +2407,7 @@ export const groups: ExerciseGroup[] = [
   {
     id: 'G19',
     lesson: 'L3',
+    homework: 'L3',
     title: r`אי־שוויונים לוגריתמיים`,
     pdf: EXERCISES_PDF,
     page: 12,
@@ -2437,57 +2459,6 @@ export const groups: ExerciseGroup[] = [
           { t: r`<b>מקרה II — $0<x<1$:</b> הפונקציה יורדת, הופכים: $3x<2x+3 \Rightarrow x<3$. עם $0<x<1$: $0<x<1$.`, refs: ['L3.loglt1', 'L3.logineq'] },
           { t: r`מאחדים את המקרים (בסיס 1 אינו בתחום).`, refs: ['L1.andor'] },
         ], math: [r`$$0<x\ne1$$`, r`$$x>1:\quad 3x>2x+3 \;\Rightarrow\; x>3$$`, r`$$0<x<1:\quad 3x<2x+3 \;\Rightarrow\; 0<x<1$$`, r`<p class="eq">$0<x<1$ או $x>3$</p>`] }],
-      },
-    ],
-  },
-  {
-    id: 'G6',
-    lesson: null,
-    title: r`חילוק פולינומים`,
-    pdf: EXERCISES_PDF,
-    page: 1,
-    ex: [
-      {
-        id: 'E13',
-        num: r`2`,
-        prob: r`$\dfrac{3x^4-10x^3+5x^2-7x+3}{x-3}$`,
-        sols: [
-          {
-            id: 'E13.g',
-            kind: 'generic',
-            label: r`פתרון כללי — חילוק ארוך`,
-            answer: r`$3x^3-x^2+2x-1$, שארית $0$`,
-            steps: [
-              {
-                t: r`$3x^4:x=3x^3$. כופלים ומחסירים: $(3x^4-10x^3)-(3x^4-9x^3)=-x^3$, ומורידים: $-x^3+5x^2$.`,
-                refs: [],
-              },
-              {
-                t: r`$-x^3:x=-x^2$: $(-x^3+5x^2)-(-x^3+3x^2)=2x^2$, ומורידים: $2x^2-7x$.`,
-                refs: [],
-              },
-              {
-                t: r`$2x^2:x=2x$: $(2x^2-7x)-(2x^2-6x)=-x$, ומורידים: $-x+3$.`,
-                refs: [],
-              },
-              {
-                t: r`$-x:x=-1$: $(-x+3)-(-x+3)=0$, אין שארית.`,
-                refs: [],
-              },
-              {
-                t: r`בדיקה: $f(3)=243-270+45-21+3=0$, כצפוי: 3 הוא שורש.`,
-                refs: [],
-              },
-            ],
-            math: [
-              r`$$(3x^4-10x^3)-(3x^4-9x^3)=-x^3$$`,
-              r`$$(-x^3+5x^2)-(-x^3+3x^2)=2x^2$$`,
-              r`$$(2x^2-7x)-(2x^2-6x)=-x$$`,
-              r`$$(-x+3)-(-x+3)=0$$`,
-              r`$$\frac{3x^4-10x^3+5x^2-7x+3}{x-3}=3x^3-x^2+2x-1$$`,
-            ],
-          },
-        ],
       },
     ],
   },

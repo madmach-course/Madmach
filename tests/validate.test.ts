@@ -79,6 +79,14 @@ describe('validateCourse', () => {
     expect(problems[0]).toContain('L1.flip');
   });
 
+  test('reports a group assigned as homework at a lesson that does not exist', () => {
+    const c = fixture();
+    c.groups[0].homework = 'L9';
+    const problems = validateCourse(c);
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain('G1 homework');
+  });
+
   test('reports a solution added after a lesson that does not exist', () => {
     const c = fixture();
     c.groups[0].ex[0].sols[0].addedAfter = 'L9';

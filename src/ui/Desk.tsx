@@ -10,7 +10,7 @@ import { CourseRing } from './CourseRing';
 import { BookIcon, CheckIcon } from './Icons';
 import { LessonFlow } from './LessonFlow';
 import { SolutionView, type SolutionUI } from './SolutionView';
-import { groupOf, lessonById, pdfHref } from './index';
+import { groupOf, lessonById, lessonN, pdfHref } from './index';
 
 interface Props {
   ex: Exercise;
@@ -75,7 +75,7 @@ export function Desk(p: Props) {
           </div>
         </section>
         <section className="c-col c-ex" key={p.ex.id}>
-          <div className="c-colh"><b>{g.title}</b><span className="src">תרגיל {i + 1} מתוך {xs.length}</span></div>
+          <div className="c-colh"><b>{g.title}</b>{g.homework && <span className="chip hw" title="המרצה נתן את הקבוצה הזאת כשיעורי בית"><span className="k">שיעורי בית</span> שיעור {lessonN(g.homework)}</span>}<span className="src">תרגיל {i + 1} מתוך {xs.length}</span></div>
           <Html as="div" className="c-prob" html={p.ex.prob} />
           {p.ex.graph && <Graph g={p.ex.graph} />}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>

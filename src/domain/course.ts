@@ -12,6 +12,12 @@ export function lessonProgress(course: Course, progress: Progress, lesson: Lesso
   return { done: xs.filter(e => progress.done[e.id]).length, total: xs.length };
 }
 
+/** How many of the teacher's homework exercises under a lesson (or in the folder) are completed. */
+export function homeworkProgress(course: Course, progress: Progress, lesson: LessonId | null) {
+  const xs = course.groups.filter(g => g.lesson === lesson && g.homework).flatMap(g => g.ex);
+  return { done: xs.filter(e => progress.done[e.id]).length, total: xs.length };
+}
+
 /** How many of a lesson's sections the student has marked as studied. */
 export function sectionProgress(lesson: Lesson, progress: Progress) {
   return { done: lesson.sections.filter(s => progress.sections[s.id]).length, total: lesson.sections.length };

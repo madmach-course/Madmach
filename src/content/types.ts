@@ -131,6 +131,8 @@ export interface Exercise {
 export interface ExerciseGroup {
   id: string; // `G${n}`
   lesson: LessonId | null; // null → the "ללא שיעור" folder
+  /** The lesson whose homework.md assigned this group, when the teacher did; shown as "שיעורי בית". */
+  homework?: LessonId;
   title: string;
   pdf: string; // the exercises PDF this group comes from
   page: number; // page in that PDF

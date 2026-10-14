@@ -2,14 +2,14 @@ import type { Lesson } from '../types';
 
 const r = String.raw;
 
-/** Re-authored from "lessons/lesson 1.pdf", in the order it was taught. */
+/** Re-authored from "lessons/lesson 1/lesson 1.pdf", in the order it was taught. */
 export const L1: Lesson = {
   id: 'L1',
   n: 1,
   title: r`אי־שוויונות`,
   teacher: 'משה פרלשטיין',
   subtitle: r`ממעלה ראשונה, ריבועיים, פולינומים ורציונליים`,
-  pdf: '/lessons/lesson 1.pdf',
+  pdf: '/lessons/lesson 1/lesson 1.pdf',
   sections: [
     {
       id: 'L1.s1',

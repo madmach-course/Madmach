@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { courseProgress, defaultSolution, exercisesOf, firstOpenExercise, lessonProgress, sectionProgress, unreadCount, windowAround } from '../src/domain/course';
+import { courseProgress, defaultSolution, exercisesOf, firstOpenExercise, homeworkProgress, lessonProgress, sectionProgress, unreadCount, windowAround } from '../src/domain/course';
 import { emptyProgress } from '../src/domain/progress';
 import { fixture } from './fixture';
 
@@ -71,5 +71,16 @@ describe('roadmap window', () => {
     expect(windowAround(0, 30, 10)).toEqual({ start: 0, end: 10 });
     expect(windowAround(15, 30, 10)).toEqual({ start: 10, end: 20 });
     expect(windowAround(29, 30, 10)).toEqual({ start: 20, end: 30 });
+  });
+});
+
+describe('homework', () => {
+  test('homework progress counts only the groups the teacher assigned', () => {
+    const c = fixture();
+    c.groups[0].homework = 'L1';
+    c.groups.push({ id: 'G3', lesson: 'L1', title: 'extra', pdf: '/ex.pdf', page: 3, ex: [{ ...c.groups[0].ex[0], id: 'E3', sols: [{ ...c.groups[0].ex[0].sols[0], id: 'E3.a' }] }] });
+    const p = { ...emptyProgress(), done: { E1: true, E3: true } };
+    expect(homeworkProgress(c, p, 'L1')).toEqual({ done: 1, total: 1 });
+    expect(lessonProgress(c, p, 'L1')).toEqual({ done: 2, total: 2 });
   });
 });

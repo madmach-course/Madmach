@@ -1,7 +1,7 @@
 :root{
   --bg:#f5f5f7; --surface:#ffffff; --surface-2:#f2f2f4; --text:#1d1d1f; --text-2:#6e6e73; --text-3:#aeaeb2;
   --sep:rgba(0,0,0,.09); --accent:#4f6b86; --accent-soft:rgba(79,107,134,.09); --select:rgba(0,0,0,.075); --btn-bg:rgba(0,122,255,.12); --btn-bg-hover:rgba(0,122,255,.18); --btn-fg:#1a67c2;
-  --purple:#8944ab; --purple-soft:rgba(137,68,171,.10); --green:#248a3d; --orange:#b25000; --orange-soft:rgba(255,149,0,.13);
+  --purple:#8944ab; --purple-soft:rgba(137,68,171,.10); --green:#248a3d; --green-soft:rgba(36,138,61,.12); --orange:#b25000; --orange-soft:rgba(255,149,0,.13);
   --material:rgba(255,255,255,.72); --side:rgba(236,236,240,.85);
   --shadow:0 1px 2px rgba(0,0,0,.05), 0 8px 28px rgba(0,0,0,.08);
   --shadow-lg:0 2px 6px rgba(0,0,0,.06), 0 24px 60px rgba(0,0,0,.18);
@@ -14,7 +14,7 @@
 :root[data-theme="dark"], :root:not([data-theme="light"]).sys-dark{
   --bg:#1c1c1e; --surface:#2c2c2e; --surface-2:#3a3a3c; --text:#f5f5f7; --text-2:#a1a1a6; --text-3:#6e6e73;
   --sep:rgba(255,255,255,.12); --accent:#8fb0d1; --accent-soft:rgba(143,176,209,.16); --select:rgba(255,255,255,.1); --btn-bg:rgba(10,132,255,.22); --btn-bg-hover:rgba(10,132,255,.32); --btn-fg:#79b8ff;
-  --purple:#c38ad8; --purple-soft:rgba(195,138,216,.16); --green:#30d158; --orange:#ff9f0a; --orange-soft:rgba(255,159,10,.18);
+  --purple:#c38ad8; --purple-soft:rgba(195,138,216,.16); --green:#30d158; --green-soft:rgba(48,209,88,.16); --orange:#ff9f0a; --orange-soft:rgba(255,159,10,.18);
   --material:rgba(28,28,30,.72); --side:rgba(36,36,38,.9);
   --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 28px rgba(0,0,0,.5);
   --shadow-lg:0 2px 6px rgba(0,0,0,.5), 0 24px 60px rgba(0,0,0,.7);
@@ -63,6 +63,8 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:13px;background:var(--accent-soft);color:var(--accent);line-height:1.7}
 .chip.help{background:var(--purple-soft);color:var(--purple)}
 .chip .k{font-size:11px;opacity:.8;font-weight:600}
+.chip.hw{background:var(--green-soft);color:var(--green)}
+.a-row .hw{flex:none;font-size:10px;font-weight:700;line-height:1.5;padding:0 5px;border-radius:999px;background:var(--green-soft);color:var(--green)}
 .check{width:26px;height:26px;border-radius:50%;border:2px solid var(--text-3);display:grid;place-items:center;flex:none;color:transparent}
 .check.on{background:var(--green);border-color:var(--green);color:#fff}
 .check.pop{animation:pop 380ms cubic-bezier(.2,1.4,.4,1)}
