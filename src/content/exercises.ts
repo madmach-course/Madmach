@@ -1782,6 +1782,665 @@ export const groups: ExerciseGroup[] = [
     ],
   },
   {
+    id: 'G11',
+    lesson: 'L3',
+    title: r`אי־שוויון מעריכי`,
+    pdf: EXERCISES_PDF,
+    page: 9,
+    ex: [
+      {
+        id: 'E54',
+        num: r`1`,
+        prob: r`$3^{3x+5}\ge 9^{x+1}$`,
+        sols: [
+          {
+            id: 'E54.a',
+            kind: 'L3',
+            label: r`בסיס גדול מ־1`,
+            answer: r`$x\ge -3$`,
+            steps: [
+              { t: r`מביאים לאותו בסיס: $9^{x+1}=(3^2)^{x+1}=3^{2x+2}$.`, refs: ['L2.matchbase', 'L2.powrules'] },
+              { t: r`הבסיס $3>1$, הכיוון נשמר: $3x+5\ge 2x+2 \Rightarrow x\ge -3$.`, refs: ['L3.expgt1'] },
+            ],
+            math: [r`$$3^{3x+5}\ge 3^{2x+2}$$`, r`$$3x+5\ge 2x+2$$`, r`$$x\ge -3$$`],
+          },
+        ],
+      },
+      {
+        id: 'E55',
+        num: r`2`,
+        prob: r`$25^{2x-1}>\left(\tfrac1{125}\right)^{x+3}$`,
+        sols: [
+          {
+            id: 'E55.a',
+            kind: 'L3',
+            label: r`בסיס גדול מ־1`,
+            answer: r`$x>-1$`,
+            steps: [
+              { t: r`בסיס 5: $25=5^2$ ו־$\tfrac1{125}=5^{-3}$. אגף שמאל $5^{4x-2}$, אגף ימין $5^{-3x-9}$.`, refs: ['L2.matchbase', 'L2.powmeaning', 'L2.powrules'] },
+              { t: r`הבסיס $5>1$, הכיוון נשמר: $4x-2>-3x-9 \Rightarrow 7x>-7 \Rightarrow x>-1$.`, refs: ['L3.expgt1'] },
+            ],
+            math: [r`$$5^{4x-2}>5^{-3x-9}$$`, r`$$4x-2>-3x-9$$`, r`$$x>-1$$`],
+          },
+        ],
+      },
+      {
+        id: 'E56',
+        num: r`3`,
+        prob: r`$3^{8-2x}<1$`,
+        sols: [
+          {
+            id: 'E56.a',
+            kind: 'L3',
+            label: r`בסיס גדול מ־1`,
+            answer: r`$x>4$`,
+            steps: [
+              { t: r`כותבים את 1 כחזקה של 3: $1=3^0$.`, refs: ['L2.powmeaning', 'L2.matchbase'] },
+              { t: r`הבסיס $3>1$: $8-2x<0 \Rightarrow x>4$.`, refs: ['L3.expgt1'] },
+            ],
+            math: [r`$$3^{8-2x}<3^0$$`, r`$$8-2x<0$$`, r`$$x>4$$`],
+          },
+        ],
+      },
+      {
+        id: 'E57',
+        num: r`4`,
+        prob: r`$0.5^{x^2-x}<0.25$`,
+        sols: [
+          {
+            id: 'E57.a',
+            kind: 'L3',
+            label: r`בסיס בין 0 ל־1`,
+            answer: r`$x<-1$ או $x>2$`,
+            steps: [
+              { t: r`אותו בסיס: $0.25=0.5^2$.`, refs: ['L2.matchbase'] },
+              { t: r`הבסיס $0<0.5<1$, הפונקציה יורדת — הופכים כיוון: $x^2-x>2$.`, refs: ['L3.explt1'] },
+              { t: r`$x^2-x-2>0$: שורשים $-1$ ו־$2$ (סכום $1$, מכפלה $-2$), איבר מוביל חיובי — חיובי מחוץ לשורשים.`, refs: ['L1.sumprod', 'L1.quadineq'] },
+            ],
+            math: [r`$$0.5^{x^2-x}<0.5^2$$`, r`$$x^2-x>2$$`, r`$$x^2-x-2>0 \;\Rightarrow\; (x-2)(x+1)>0$$`, r`<p class="eq">$x<-1$ או $x>2$</p>`],
+          },
+        ],
+      },
+      {
+        id: 'E58',
+        num: r`5`,
+        prob: r`$x^{2x-5}>x^{10-x^2}$`,
+        sols: [
+          {
+            id: 'E58.a',
+            kind: 'L3',
+            label: r`בסיס תלוי ב־$x$ — שלושה מקרים`,
+            answer: r`$0<x<1$ או $x>3$`,
+            steps: [
+              { t: r`<b>תחום הגדרה:</b> הבסיס חיובי, $x>0$.`, refs: ['L3.expvarbase'] },
+              { t: r`<b>מקרה I — $x>1$:</b> הכיוון נשמר: $2x-5>10-x^2 \Rightarrow x^2+2x-15>0 \Rightarrow (x+5)(x-3)>0 \Rightarrow x<-5$ או $x>3$. עם $x>1$: $x>3$.`, refs: ['L3.expgt1', 'L1.sumprod', 'L1.quadineq'] },
+              { t: r`<b>מקרה II — $0<x<1$:</b> הופכים כיוון: $2x-5<10-x^2 \Rightarrow x^2+2x-15<0 \Rightarrow -5<x<3$. עם $0<x<1$: $0<x<1$.`, refs: ['L3.explt1', 'L1.quadineq'] },
+              { t: r`<b>מקרה III — $x=1$:</b> $1>1$ שקר, אין פתרון.`, refs: ['L3.expvarbase'] },
+              { t: r`מאחדים את המקרים.`, refs: ['L1.andor'] },
+            ],
+            math: [
+              r`$$x>0$$`,
+              r`$$x>1:\quad 2x-5>10-x^2 \;\Rightarrow\; (x+5)(x-3)>0 \;\Rightarrow\; x>3$$`,
+              r`$$0<x<1:\quad 2x-5<10-x^2 \;\Rightarrow\; -5<x<3 \;\Rightarrow\; 0<x<1$$`,
+              r`$$x=1:\quad 1>1\ \text{שקר}$$`,
+              r`<p class="eq">$0<x<1$ או $x>3$</p>`,
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'G12',
+    lesson: 'L3',
+    title: r`תחום הגדרה של פונקציה לוגריתמית`,
+    pdf: EXERCISES_PDF,
+    page: 10,
+    ex: [
+      {
+        id: 'E59',
+        num: r`1א`,
+        prob: r`$f(x)=\log_2(x^2-3x)$`,
+        sols: [
+          {
+            id: 'E59.a',
+            kind: 'L3',
+            label: r`ארגומנט חיובי`,
+            answer: r`$x<0$ או $x>3$`,
+            steps: [
+              { t: r`הארגומנט חיובי: $x^2-3x>0 \Rightarrow x(x-3)>0$.`, refs: ['L3.logdomain'] },
+              { t: r`שורשים $0$ ו־$3$, איבר מוביל חיובי — חיובי מחוץ לשורשים.`, refs: ['L1.quadineq'] },
+            ],
+            math: [r`$$x^2-3x>0 \;\Rightarrow\; x(x-3)>0$$`, r`<p class="eq">$x<0$ או $x>3$</p>`],
+          },
+        ],
+      },
+      {
+        id: 'E60',
+        num: r`1ב`,
+        prob: r`$f(x)=\log_3(-x^2+x+6)$`,
+        sols: [
+          {
+            id: 'E60.a',
+            kind: 'L3',
+            label: r`ארגומנט חיובי`,
+            answer: r`$-2<x<3$`,
+            steps: [
+              { t: r`$-x^2+x+6>0$. כופלים ב־$-1$ והופכים כיוון: $x^2-x-6<0$.`, refs: ['L3.logdomain', 'L1.neg'] },
+              { t: r`שורשים $-2$ ו־$3$ (סכום $1$, מכפלה $-6$), איבר מוביל חיובי — שלילי בין השורשים.`, refs: ['L1.sumprod', 'L1.quadineq'] },
+            ],
+            math: [r`$$-x^2+x+6>0 \;\Rightarrow\; x^2-x-6<0$$`, r`$$(x-3)(x+2)<0$$`, r`$$-2<x<3$$`],
+          },
+        ],
+      },
+      {
+        id: 'E61',
+        num: r`1ג`,
+        prob: r`$f(x)=\log_{10}\left(\dfrac{x}{x-2}\right)$`,
+        sols: [
+          {
+            id: 'E61.a',
+            kind: 'L3',
+            label: r`ארגומנט חיובי`,
+            answer: r`$x<0$ או $x>2$`,
+            steps: [
+              { t: r`$\dfrac{x}{x-2}>0$: נקודות הבדיקה $x=0$ (מונה) ו־$x=2$ (מכנה).`, refs: ['L3.logdomain', 'L1.rational'] },
+              { t: r`בדיקת סימנים: מימין ל־2 חיובי, בין 0 ל־2 שלילי, משמאל ל־0 חיובי. המכנה אסור שיתאפס.`, refs: ['L1.signs'] },
+            ],
+            math: [r`$$\frac{x}{x-2}>0$$`, r`<p class="eq">$x<0$ או $x>2$</p>`],
+          },
+        ],
+      },
+      {
+        id: 'E62',
+        num: r`1ד`,
+        prob: r`$f(x)=\dfrac{1}{\log_2(x-3)}$`,
+        sols: [
+          {
+            id: 'E62.a',
+            kind: 'L3',
+            label: r`ארגומנט חיובי ומכנה שונה מאפס`,
+            answer: r`$x>3$, $x\ne 4$`,
+            steps: [
+              { t: r`ארגומנט חיובי: $x-3>0 \Rightarrow x>3$.`, refs: ['L3.logdomain'] },
+              { t: r`המכנה שונה מאפס: $\log_2(x-3)\ne 0$. מכיוון ש־$\log_2 1=0$, צריך $x-3\ne 1$, כלומר $x\ne 4$.`, refs: ['L3.logdef'] },
+            ],
+            math: [r`$$x-3>0 \;\Rightarrow\; x>3$$`, r`$$\log_2(x-3)\ne 0 \;\Rightarrow\; x-3\ne 1 \;\Rightarrow\; x\ne 4$$`, r`<p class="eq">$x>3$, $x\ne 4$</p>`],
+          },
+        ],
+      },
+      {
+        id: 'E63',
+        num: r`1ה`,
+        prob: r`$f(x)=\sqrt{\log_3(x-2)}$`,
+        sols: [
+          {
+            id: 'E63.a',
+            kind: 'L3',
+            label: r`שרשרת`,
+            answer: r`$x\ge 3$`,
+            steps: [
+              { t: r`בתוך השורש אי־שלילי: $\log_3(x-2)\ge 0$. כותבים $0=\log_3 1$.`, refs: ['L2.domain', 'L3.numaslog'] },
+              { t: r`הבסיס $3>1$, הכיוון נשמר, ותחום הגדרה של הלוגריתם בשרשרת: $x-2\ge 1>0$, כלומר $x\ge 3$.`, refs: ['L3.chain'], why: r`$x-2\ge 1$ כבר גורר $x-2>0$, ולכן אין צורך לכתוב את תחום ההגדרה בנפרד.` },
+            ],
+            math: [r`$$\log_3(x-2)\ge \log_3 1$$`, r`$$x-2\ge 1>0$$`, r`$$x\ge 3$$`],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'G13',
+    lesson: 'L3',
+    title: r`חישוב לוגריתמים לפי ההגדרה`,
+    pdf: EXERCISES_PDF,
+    page: 10,
+    ex: [
+      {
+        id: 'E64',
+        num: r`2א`,
+        prob: r`$\log_3 81$`,
+        sols: [{ id: 'E64.a', kind: 'L3', label: r`לפי ההגדרה`, answer: r`$4$`, steps: [{ t: r`$3^{\square}=81$: $3^4=81$, ולכן $\log_3 81=4$.`, refs: ['L3.logdef'] }], math: [r`$$3^4=81 \;\Rightarrow\; \log_3 81=4$$`] }],
+      },
+      {
+        id: 'E65',
+        num: r`2ב`,
+        prob: r`$\log_6 216$`,
+        sols: [{ id: 'E65.a', kind: 'L3', label: r`לפי ההגדרה`, answer: r`$3$`, steps: [{ t: r`$6^{\square}=216$: $6^3=216$, ולכן $\log_6 216=3$.`, refs: ['L3.logdef'] }], math: [r`$$6^3=216 \;\Rightarrow\; \log_6 216=3$$`] }],
+      },
+      {
+        id: 'E66',
+        num: r`2ג`,
+        prob: r`$\log_7 1$`,
+        sols: [{ id: 'E66.a', kind: 'L3', label: r`לפי ההגדרה`, answer: r`$0$`, steps: [{ t: r`$7^0=1$, ולכן $\log_7 1=0$. לוגריתם של 1 הוא תמיד 0.`, refs: ['L3.logdef'] }], math: [r`$$7^0=1 \;\Rightarrow\; \log_7 1=0$$`] }],
+      },
+      {
+        id: 'E67',
+        num: r`2ד`,
+        prob: r`$\log_8 2$`,
+        sols: [{ id: 'E67.a', kind: 'L3', label: r`לפי ההגדרה`, answer: r`$\tfrac13$`, steps: [{ t: r`$8^{\square}=2$: $8^{1/3}=\sqrt[3]{8}=2$, ולכן $\log_8 2=\tfrac13$.`, refs: ['L3.logdef', 'L2.powmeaning'] }], math: [r`$$8^{1/3}=\sqrt[3]{8}=2 \;\Rightarrow\; \log_8 2=\tfrac13$$`] }],
+      },
+      {
+        id: 'E68',
+        num: r`2ה`,
+        prob: r`$\log_8 16$`,
+        sols: [{ id: 'E68.a', kind: 'L3', label: r`לפי ההגדרה`, answer: r`$\tfrac43$`, steps: [
+          { t: r`$8^{\square}=16$. שניהם חזקות של 2: $8=2^3$, $16=2^4$. אז $8^x=2^{3x}=2^4 \Rightarrow 3x=4 \Rightarrow x=\tfrac43$.`, refs: ['L3.logdef', 'L2.matchbase', 'L2.samebase'] },
+          { t: r`בדיקה: $8^{4/3}=\left(\sqrt[3]{8}\right)^4=2^4=16$.`, refs: ['L2.powmeaning'] },
+        ], math: [r`$$8^x=16 \;\Rightarrow\; 2^{3x}=2^4 \;\Rightarrow\; x=\tfrac43$$`, r`$$\log_8 16=\tfrac43$$`] }],
+      },
+      {
+        id: 'E69',
+        num: r`2ו`,
+        prob: r`$\log_7\tfrac1{49}$`,
+        sols: [{ id: 'E69.a', kind: 'L3', label: r`לפי ההגדרה`, answer: r`$-2$`, steps: [{ t: r`$7^{\square}=\tfrac1{49}$: $7^{-2}=\tfrac1{7^2}=\tfrac1{49}$, ולכן $\log_7\tfrac1{49}=-2$.`, refs: ['L3.logdef', 'L2.powmeaning'] }], math: [r`$$7^{-2}=\tfrac1{49} \;\Rightarrow\; \log_7\tfrac1{49}=-2$$`] }],
+      },
+      {
+        id: 'E70',
+        num: r`2ז`,
+        prob: r`$\log_{\frac19} 27$`,
+        sols: [{ id: 'E70.a', kind: 'L3', label: r`לפי ההגדרה`, answer: r`$-\tfrac32$`, steps: [
+          { t: r`$\left(\tfrac19\right)^{\square}=27$. בסיס 3: $\tfrac19=3^{-2}$, $27=3^3$. אז $3^{-2x}=3^3 \Rightarrow -2x=3 \Rightarrow x=-\tfrac32$.`, refs: ['L3.logdef', 'L2.matchbase', 'L2.samebase'] },
+          { t: r`בדיקה: $\left(\tfrac19\right)^{-3/2}=9^{3/2}=\left(\sqrt9\right)^3=27$.`, refs: ['L2.powmeaning'] },
+        ], math: [r`$$\left(\tfrac19\right)^x=27 \;\Rightarrow\; 3^{-2x}=3^3 \;\Rightarrow\; x=-\tfrac32$$`, r`$$\log_{1/9}27=-\tfrac32$$`] }],
+      },
+    ],
+  },
+  {
+    id: 'G14',
+    lesson: 'L3',
+    title: r`חזקה שהמעריך שלה לוגריתם`,
+    pdf: EXERCISES_PDF,
+    page: 10,
+    ex: [
+      {
+        id: 'E71',
+        num: r`3א`,
+        prob: r`$3^{\log_3 12}$`,
+        sols: [{ id: 'E71.a', kind: 'L3', label: r`לפי ההגדרה`, answer: r`$12$`, steps: [{ t: r`$\log_3 12$ הוא בדיוק המעריך שמעלים בו את 3 כדי לקבל 12, ולכן $3^{\log_3 12}=12$.`, refs: ['H.alogax', 'L3.logdef'], why: r`מההגדרה: אם $\log_a b=x$ אז $a^x=b$, כלומר $a^{\log_a b}=b$.` }], math: [r`$$3^{\log_3 12}=12$$`] }],
+      },
+      {
+        id: 'E72',
+        num: r`3ב`,
+        prob: r`$10^{\log_{10} 8}$`,
+        sols: [{ id: 'E72.a', kind: 'L3', label: r`לפי ההגדרה`, answer: r`$8$`, steps: [{ t: r`$a^{\log_a b}=b$: $10^{\log_{10}8}=8$.`, refs: ['H.alogax', 'L3.logdef'] }], math: [r`$$10^{\log_{10}8}=8$$`] }],
+      },
+      {
+        id: 'E73',
+        num: r`3ג`,
+        prob: r`$4^{\log_2 3}$`,
+        sols: [{ id: 'E73.a', kind: 'L3', label: r`מעבר לבסיס הלוגריתם`, answer: r`$9$`, steps: [
+          { t: r`הבסיס של החזקה (4) שונה מבסיס הלוגריתם (2). כותבים $4=2^2$: $4^{\log_2 3}=\left(2^2\right)^{\log_2 3}=\left(2^{\log_2 3}\right)^2$.`, refs: ['L2.matchbase', 'L2.powrules'] },
+          { t: r`$2^{\log_2 3}=3$, ולכן התוצאה $3^2=9$.`, refs: ['H.alogax', 'L3.logdef'] },
+        ], math: [r`$$4^{\log_2 3}=\left(2^{\log_2 3}\right)^2=3^2=9$$`] }],
+      },
+      {
+        id: 'E74',
+        num: r`3ד`,
+        prob: r`$8^{\log_2 10}$`,
+        sols: [{ id: 'E74.a', kind: 'L3', label: r`מעבר לבסיס הלוגריתם`, answer: r`$1000$`, steps: [
+          { t: r`$8=2^3$: $8^{\log_2 10}=\left(2^{\log_2 10}\right)^3$.`, refs: ['L2.matchbase', 'L2.powrules'] },
+          { t: r`$2^{\log_2 10}=10$, ולכן $10^3=1000$.`, refs: ['H.alogax', 'L3.logdef'] },
+        ], math: [r`$$8^{\log_2 10}=\left(2^{\log_2 10}\right)^3=10^3=1000$$`] }],
+      },
+      {
+        id: 'E75',
+        num: r`3ה`,
+        prob: r`$27^{\log_9 16}$`,
+        sols: [{ id: 'E75.a', kind: 'L3', label: r`מעבר לבסיס הלוגריתם`, answer: r`$64$`, steps: [
+          { t: r`כותבים את 27 כחזקה של 9: $27=3^3=\left(9^{1/2}\right)^3=9^{3/2}$.`, refs: ['L2.matchbase', 'L2.powmeaning', 'L2.powrules'] },
+          { t: r`$27^{\log_9 16}=\left(9^{\log_9 16}\right)^{3/2}=16^{3/2}=\left(\sqrt{16}\right)^3=4^3=64$.`, refs: ['H.alogax', 'L3.logdef', 'L2.powmeaning'] },
+        ], math: [r`$$27=9^{3/2}$$`, r`$$27^{\log_9 16}=\left(9^{\log_9 16}\right)^{3/2}=16^{3/2}=64$$`] }],
+      },
+      {
+        id: 'E76',
+        num: r`3ו`,
+        prob: r`$\left(\tfrac12\right)^{\log_2 3}$`,
+        sols: [{ id: 'E76.a', kind: 'L3', label: r`מעבר לבסיס הלוגריתם`, answer: r`$\tfrac13$`, steps: [
+          { t: r`$\tfrac12=2^{-1}$: $\left(\tfrac12\right)^{\log_2 3}=\left(2^{\log_2 3}\right)^{-1}=3^{-1}=\tfrac13$.`, refs: ['L2.powmeaning', 'L2.powrules', 'H.alogax', 'L3.logdef'] },
+        ], math: [r`$$\left(\tfrac12\right)^{\log_2 3}=\left(2^{\log_2 3}\right)^{-1}=3^{-1}=\tfrac13$$`] }],
+      },
+    ],
+  },
+  {
+    id: 'G15',
+    lesson: 'L3',
+    title: r`חישוב ביטויים בחוקי הלוגריתמים`,
+    pdf: EXERCISES_PDF,
+    page: 11,
+    ex: [
+      {
+        id: 'E77',
+        num: r`4א`,
+        prob: r`$\log_6 9+\log_6 4=x$`,
+        sols: [{ id: 'E77.a', kind: 'L3', label: r`חוק המכפלה`, answer: r`$x=2$`, steps: [
+          { t: r`סכום לוגריתמים באותו בסיס — לוג של המכפלה: $\log_6(9\cdot4)=\log_6 36$.`, refs: ['L3.logprod'] },
+          { t: r`$6^2=36$, ולכן $x=2$.`, refs: ['L3.logdef'] },
+        ], math: [r`$$\log_6 9+\log_6 4=\log_6 36=2$$`] }],
+      },
+      {
+        id: 'E78',
+        num: r`4ב`,
+        prob: r`$\log_3 54-\log_3 2=x$`,
+        sols: [{ id: 'E78.a', kind: 'L3', label: r`חוק המנה`, answer: r`$x=3$`, steps: [
+          { t: r`הפרש לוגריתמים — לוג של המנה: $\log_3\tfrac{54}{2}=\log_3 27$.`, refs: ['L3.logquot'] },
+          { t: r`$3^3=27$, ולכן $x=3$.`, refs: ['L3.logdef'] },
+        ], math: [r`$$\log_3 54-\log_3 2=\log_3 27=3$$`] }],
+      },
+      {
+        id: 'E79',
+        num: r`4ג`,
+        prob: r`$\log_2 12+\log_2 4-\log_2 3=x$`,
+        sols: [{ id: 'E79.a', kind: 'L3', label: r`חוק המכפלה והמנה`, answer: r`$x=4$`, steps: [
+          { t: r`מאחדים: $\log_2\dfrac{12\cdot4}{3}=\log_2 16$.`, refs: ['L3.logprod', 'L3.logquot'] },
+          { t: r`$2^4=16$, ולכן $x=4$.`, refs: ['L3.logdef'] },
+        ], math: [r`$$\log_2\frac{12\cdot 4}{3}=\log_2 16=4$$`] }],
+      },
+      {
+        id: 'E80',
+        num: r`4ד`,
+        prob: r`$\tfrac23\log 8+2\log 5=x$`,
+        sols: [{ id: 'E80.a', kind: 'L3', label: r`חוק החזקה והמכפלה`, answer: r`$x=2$`, steps: [
+          { t: r`בלי בסיס — הכוונה לבסיס 10. המקדמים נכנסים כמעריכים: $\log 8^{2/3}+\log 5^2=\log 4+\log 25$.`, refs: ['L3.logpow', 'L2.powmeaning'], why: r`$8^{2/3}=\left(\sqrt[3]{8}\right)^2=2^2=4$.` },
+          { t: r`$\log(4\cdot25)=\log 100=2$, כי $10^2=100$.`, refs: ['L3.logprod', 'L3.logdef'] },
+        ], math: [r`$$\log 8^{2/3}+\log 5^2=\log 4+\log 25$$`, r`$$=\log 100=2$$`] }],
+      },
+      {
+        id: 'E81',
+        num: r`4ה`,
+        prob: r`$\log_2 10+\log_2 8-\tfrac12\left(\log_2 150-\log_2 6\right)=x$`,
+        sols: [{ id: 'E81.a', kind: 'L3', label: r`חוקי הלוגריתמים`, answer: r`$x=4$`, steps: [
+          { t: r`בסוגריים: $\log_2 150-\log_2 6=\log_2 25$, ואז $\tfrac12\log_2 25=\log_2 25^{1/2}=\log_2 5$.`, refs: ['L3.logquot', 'L3.logpow'] },
+          { t: r`$\log_2 10+\log_2 8=\log_2 80$, ואז $\log_2 80-\log_2 5=\log_2 16=4$.`, refs: ['L3.logprod', 'L3.logquot', 'L3.logdef'] },
+        ], math: [r`$$\tfrac12(\log_2 150-\log_2 6)=\tfrac12\log_2 25=\log_2 5$$`, r`$$\log_2 80-\log_2 5=\log_2 16=4$$`] }],
+      },
+    ],
+  },
+  {
+    id: 'G16',
+    lesson: 'L3',
+    title: r`משוואות לוגריתמיות פשוטות`,
+    pdf: EXERCISES_PDF,
+    page: 11,
+    ex: [
+      {
+        id: 'E82',
+        num: r`5א`,
+        prob: r`$\log_x 8=3$`,
+        sols: [{ id: 'E82.a', kind: 'L3', label: r`מלוג לחזקה`, answer: r`$x=2$`, steps: [
+          { t: r`<b>תחום הגדרה:</b> הבסיס $x>0$, $x\ne1$.`, refs: ['L3.logdomain'] },
+          { t: r`לפי ההגדרה $x^3=8$, ולכן $x=2$ (חזקה אי־זוגית — פתרון יחיד). בתחום.`, refs: ['L3.logtoexp'] },
+        ], math: [r`$$0<x\ne1$$`, r`$$x^3=8 \;\Rightarrow\; x=2$$`] }],
+      },
+      {
+        id: 'E83',
+        num: r`5ב`,
+        prob: r`$\log_x 16=\tfrac45$`,
+        sols: [{ id: 'E83.a', kind: 'L3', label: r`מלוג לחזקה`, answer: r`$x=32$`, steps: [
+          { t: r`<b>תחום הגדרה:</b> $0<x\ne1$.`, refs: ['L3.logdomain'] },
+          { t: r`$x^{4/5}=16$. מעלים בחזקת $\tfrac54$: $x=16^{5/4}=\left(\sqrt[4]{16}\right)^5=2^5=32$.`, refs: ['L3.logtoexp', 'L2.powrules', 'L2.powmeaning'], why: r`$\left(x^{4/5}\right)^{5/4}=x^{1}$.` },
+        ], math: [r`$$x^{4/5}=16 \;\Rightarrow\; x=16^{5/4}=2^5=32$$`] }],
+      },
+      {
+        id: 'E84',
+        num: r`5ג`,
+        prob: r`$\log_x\sqrt8=3$`,
+        sols: [{ id: 'E84.a', kind: 'L3', label: r`מלוג לחזקה`, answer: r`$x=\sqrt2$`, steps: [
+          { t: r`<b>תחום הגדרה:</b> $0<x\ne1$.`, refs: ['L3.logdomain'] },
+          { t: r`$x^3=\sqrt8=8^{1/2}=\left(2^3\right)^{1/2}=2^{3/2}=\left(2^{1/2}\right)^3$, ולכן $x=2^{1/2}=\sqrt2$.`, refs: ['L3.logtoexp', 'L2.powrules', 'L2.powmeaning'] },
+        ], math: [r`$$x^3=\sqrt8=2^{3/2}=\left(\sqrt2\right)^3 \;\Rightarrow\; x=\sqrt2$$`] }],
+      },
+      {
+        id: 'E85',
+        num: r`5ד`,
+        prob: r`$\log_4 x=-2$`,
+        sols: [{ id: 'E85.a', kind: 'L3', label: r`מלוג לחזקה`, answer: r`$x=\tfrac1{16}$`, steps: [
+          { t: r`$x=4^{-2}=\tfrac1{16}$. חיובי, בתחום.`, refs: ['L3.logtoexp', 'L2.powmeaning'] },
+        ], math: [r`$$x=4^{-2}=\tfrac1{16}$$`] }],
+      },
+      {
+        id: 'E86',
+        num: r`5ה`,
+        prob: r`$\log_{\frac14}x=-\tfrac32$`,
+        sols: [{ id: 'E86.a', kind: 'L3', label: r`מלוג לחזקה`, answer: r`$x=8$`, steps: [
+          { t: r`$x=\left(\tfrac14\right)^{-3/2}=4^{3/2}=\left(\sqrt4\right)^3=8$.`, refs: ['L3.logtoexp', 'L2.powmeaning'] },
+        ], math: [r`$$x=\left(\tfrac14\right)^{-3/2}=4^{3/2}=8$$`] }],
+      },
+      {
+        id: 'E87',
+        num: r`5ו`,
+        prob: r`$\log_3(2x+5)=2$`,
+        sols: [{ id: 'E87.a', kind: 'L3', label: r`מלוג לחזקה`, answer: r`$x=2$`, steps: [
+          { t: r`<b>תחום הגדרה:</b> $2x+5>0 \Rightarrow x>-\tfrac52$.`, refs: ['L3.logdomain'] },
+          { t: r`$2x+5=3^2=9 \Rightarrow x=2$. בתחום.`, refs: ['L3.logtoexp'] },
+        ], math: [r`$$x>-\tfrac52$$`, r`$$2x+5=9 \;\Rightarrow\; x=2$$`] }],
+      },
+      {
+        id: 'E88',
+        num: r`5ז`,
+        prob: r`$\log_{10}x=3\log_{10}2+2\log_{10}5$`,
+        sols: [{ id: 'E88.a', kind: 'L3', label: r`איחוד ללוג אחד והשוואה`, answer: r`$x=200$`, steps: [
+          { t: r`המקדמים נכנסים כמעריכים: $\log 2^3+\log 5^2=\log 8+\log 25=\log 200$.`, refs: ['L3.logpow', 'L3.logprod'] },
+          { t: r`$\log x=\log 200$, אותו בסיס — משווים ארגומנטים: $x=200$.`, refs: ['L3.logeq'] },
+        ], math: [r`$$\log x=\log 8+\log 25=\log 200$$`, r`$$x=200$$`] }],
+      },
+      {
+        id: 'E89',
+        num: r`5ח`,
+        prob: r`$\log_5 x=\tfrac23\log_5 27-\tfrac14\log_5 16$`,
+        sols: [{ id: 'E89.a', kind: 'L3', label: r`איחוד ללוג אחד והשוואה`, answer: r`$x=\tfrac92$`, steps: [
+          { t: r`$\tfrac23\log_5 27=\log_5 27^{2/3}=\log_5 9$ ו־$\tfrac14\log_5 16=\log_5 16^{1/4}=\log_5 2$.`, refs: ['L3.logpow', 'L2.powmeaning'], why: r`$27^{2/3}=\left(\sqrt[3]{27}\right)^2=9$, $16^{1/4}=2$.` },
+          { t: r`$\log_5 9-\log_5 2=\log_5\tfrac92$, ומשווים ארגומנטים: $x=\tfrac92$.`, refs: ['L3.logquot', 'L3.logeq'] },
+        ], math: [r`$$\log_5 x=\log_5 9-\log_5 2=\log_5\tfrac92$$`, r`$$x=\tfrac92$$`] }],
+      },
+      {
+        id: 'E90',
+        num: r`5ט`,
+        prob: r`$\log_2 x=3+\tfrac14\log_2 81$`,
+        sols: [{ id: 'E90.a', kind: 'L3', label: r`מספר כלוג ואיחוד`, answer: r`$x=24$`, steps: [
+          { t: r`$3=\log_2 8$, ו־$\tfrac14\log_2 81=\log_2 81^{1/4}=\log_2 3$.`, refs: ['L3.numaslog', 'L3.logpow'] },
+          { t: r`$\log_2 8+\log_2 3=\log_2 24$, ומשווים ארגומנטים: $x=24$.`, refs: ['L3.logprod', 'L3.logeq'] },
+        ], math: [r`$$\log_2 x=\log_2 8+\log_2 3=\log_2 24$$`, r`$$x=24$$`] }],
+      },
+      {
+        id: 'E91',
+        num: r`5י`,
+        prob: r`$\log_3 x=2-\tfrac43\log_3 8$`,
+        sols: [{ id: 'E91.a', kind: 'L3', label: r`מספר כלוג ואיחוד`, answer: r`$x=\tfrac9{16}$`, steps: [
+          { t: r`$2=\log_3 9$, ו־$\tfrac43\log_3 8=\log_3 8^{4/3}=\log_3 16$.`, refs: ['L3.numaslog', 'L3.logpow'], why: r`$8^{4/3}=\left(\sqrt[3]{8}\right)^4=2^4=16$.` },
+          { t: r`$\log_3 9-\log_3 16=\log_3\tfrac9{16}$, ומשווים ארגומנטים: $x=\tfrac9{16}$.`, refs: ['L3.logquot', 'L3.logeq'] },
+        ], math: [r`$$\log_3 x=\log_3 9-\log_3 16=\log_3\tfrac9{16}$$`, r`$$x=\tfrac9{16}$$`] }],
+      },
+    ],
+  },
+  {
+    id: 'G17',
+    lesson: 'L3',
+    title: r`שינוי בסיס`,
+    pdf: EXERCISES_PDF,
+    page: 11,
+    ex: [
+      {
+        id: 'E92',
+        num: r`6א`,
+        prob: r`$\log_3 7\cdot\log_{49}81$`,
+        sols: [{ id: 'E92.a', kind: 'L3', label: r`שינוי בסיס`, answer: r`$2$`, steps: [
+          { t: r`מעבירים את $\log_{49}81$ לבסיס 3: $\log_{49}81=\dfrac{\log_3 81}{\log_3 49}=\dfrac{4}{\log_3 7^2}=\dfrac{4}{2\log_3 7}$.`, refs: ['L3.changebase', 'L3.logdef', 'L3.logpow'] },
+          { t: r`$\log_3 7\cdot\dfrac{4}{2\log_3 7}=2$.`, refs: [] },
+        ], math: [r`$$\log_{49}81=\frac{\log_3 81}{\log_3 49}=\frac{4}{2\log_3 7}$$`, r`$$\log_3 7\cdot\frac{4}{2\log_3 7}=2$$`] }],
+      },
+      {
+        id: 'E93',
+        num: r`6ב`,
+        prob: r`$\log_5 16\cdot\log_{0.25}125$`,
+        sols: [{ id: 'E93.a', kind: 'L3', label: r`שינוי בסיס`, answer: r`$-6$`, steps: [
+          { t: r`מעבירים לבסיס 5: $\log_{0.25}125=\dfrac{\log_5 125}{\log_5 0.25}=\dfrac{3}{\log_5 4^{-1}}=\dfrac{3}{-\log_5 4}$.`, refs: ['L3.changebase', 'L3.logdef', 'L3.logpow', 'L2.powmeaning'], why: r`$0.25=\tfrac14=4^{-1}$.` },
+          { t: r`$\log_5 16=\log_5 4^2=2\log_5 4$, ולכן המכפלה $2\log_5 4\cdot\dfrac{3}{-\log_5 4}=-6$.`, refs: ['L3.logpow'] },
+        ], math: [r`$$\log_{0.25}125=\frac{\log_5 125}{\log_5 4^{-1}}=\frac{3}{-\log_5 4}$$`, r`$$2\log_5 4\cdot\frac{3}{-\log_5 4}=-6$$`] }],
+      },
+      {
+        id: 'E94',
+        num: r`6ג`,
+        prob: r`$\log_2 3\cdot\log_3 48-\log_2 7\cdot\log_7 6$`,
+        sols: [{ id: 'E94.a', kind: 'L3', label: r`שינוי בסיס`, answer: r`$3$`, steps: [
+          { t: r`$\log_3 48=\dfrac{\log_2 48}{\log_2 3}$, ולכן $\log_2 3\cdot\log_3 48=\log_2 48$. באותו אופן $\log_2 7\cdot\log_7 6=\log_2 6$.`, refs: ['L3.changebase'] },
+          { t: r`$\log_2 48-\log_2 6=\log_2 8=3$.`, refs: ['L3.logquot', 'L3.logdef'] },
+        ], math: [r`$$\log_2 3\cdot\frac{\log_2 48}{\log_2 3}-\log_2 7\cdot\frac{\log_2 6}{\log_2 7}=\log_2 48-\log_2 6$$`, r`$$=\log_2 8=3$$`] }],
+      },
+    ],
+  },
+  {
+    id: 'G18',
+    lesson: 'L3',
+    title: r`משוואות לוגריתמיות`,
+    pdf: EXERCISES_PDF,
+    page: 11,
+    ex: [
+      {
+        id: 'E95',
+        num: r`7א`,
+        prob: r`$\log_x(x^2-6x+12)=2$`,
+        sols: [{ id: 'E95.a', kind: 'L3', label: r`מלוג לחזקה`, answer: r`$x=2$`, steps: [
+          { t: r`<b>תחום הגדרה:</b> בסיס $0<x\ne1$; ארגומנט $x^2-6x+12>0$ — $\Delta=36-48<0$ והאיבר המוביל חיובי, ולכן תמיד חיובי.`, refs: ['L3.logdomain', 'L1.disc', 'L1.quadineq'] },
+          { t: r`לפי ההגדרה $x^2-6x+12=x^2 \Rightarrow -6x+12=0 \Rightarrow x=2$. בתחום.`, refs: ['L3.logtoexp'] },
+        ], math: [r`$$0<x\ne1$$`, r`$$x^2-6x+12=x^2 \;\Rightarrow\; x=2$$`] }],
+      },
+      {
+        id: 'E96',
+        num: r`7ב`,
+        prob: r`$\log_5(\log_2 x)=1$`,
+        sols: [{ id: 'E96.a', kind: 'L3', label: r`מלוג לחזקה, פעמיים`, answer: r`$x=32$`, steps: [
+          { t: r`<b>תחום הגדרה:</b> $x>0$ וגם $\log_2 x>0$.`, refs: ['L3.logdomain'] },
+          { t: r`הלוג החיצוני: $\log_2 x=5^1=5$. הפנימי: $x=2^5=32$. $\log_2 32=5>0$, בתחום.`, refs: ['L3.logtoexp'] },
+        ], math: [r`$$\log_2 x=5$$`, r`$$x=2^5=32$$`] }],
+      },
+      {
+        id: 'E97',
+        num: r`7ג`,
+        prob: r`$\dfrac{3}{\log_2 x}+\dfrac{7}{\log_2 x+4}=2$`,
+        sols: [{ id: 'E97.a', kind: 'L3', label: r`הצבה $t=\log_2 x$`, answer: r`$x=8$ או $x=\tfrac14$`, steps: [
+          { t: r`<b>תחום הגדרה:</b> $x>0$, והמכנים שונים מאפס: $\log_2 x\ne0$ ו־$\log_2 x\ne-4$.`, refs: ['L3.logdomain'] },
+          { t: r`מציבים $t=\log_2 x$ ($t\ne0,-4$): $\dfrac3t+\dfrac7{t+4}=2$. כופלים ב־$t(t+4)$: $3(t+4)+7t=2t(t+4)$.`, refs: ['L3.logsubst'] },
+          { t: r`$10t+12=2t^2+8t \Rightarrow 2t^2-2t-12=0 \Rightarrow t^2-t-6=0 \Rightarrow (t-3)(t+2)=0$, כלומר $t=3$ או $t=-2$.`, refs: ['L1.sumprod'] },
+          { t: r`חוזרים ל־$x$: $t=3$: $x=2^3=8$. $t=-2$: $x=2^{-2}=\tfrac14$. שניהם חיוביים ולא מאפסים מכנה.`, refs: ['L3.logtoexp'] },
+        ], math: [r`$$t=\log_2 x:\quad \frac3t+\frac7{t+4}=2$$`, r`$$3(t+4)+7t=2t(t+4) \;\Rightarrow\; t^2-t-6=0$$`, r`$$t=3 \;\Rightarrow\; x=8,\qquad t=-2 \;\Rightarrow\; x=\tfrac14$$`] }],
+      },
+      {
+        id: 'E98',
+        num: r`7ד`,
+        prob: r`$\log_2 x+\log_2 5=\log_2(x+12)$`,
+        sols: [{ id: 'E98.a', kind: 'L3', label: r`איחוד והשוואת ארגומנטים`, answer: r`$x=3$`, steps: [
+          { t: r`<b>תחום הגדרה:</b> $x>0$ (ואז גם $x+12>0$).`, refs: ['L3.logdomain'] },
+          { t: r`$\log_2(5x)=\log_2(x+12)$, משווים ארגומנטים: $5x=x+12 \Rightarrow x=3$. בתחום.`, refs: ['L3.logprod', 'L3.logeq'] },
+        ], math: [r`$$x>0$$`, r`$$\log_2(5x)=\log_2(x+12) \;\Rightarrow\; 5x=x+12 \;\Rightarrow\; x=3$$`] }],
+      },
+      {
+        id: 'E99',
+        num: r`7ה`,
+        prob: r`$2\log_4(3^x+5)-\log_2(3^{x-1}+7)=1$`,
+        sols: [{ id: 'E99.a', kind: 'L3', label: r`שינוי בסיס ואיחוד`, answer: r`$x=3$`, steps: [
+          { t: r`<b>תחום הגדרה:</b> $3^x+5>0$ ו־$3^{x-1}+7>0$ תמיד (חזקה חיובית). כל $x$.`, refs: ['L3.logdomain', 'L2.exppos'] },
+          { t: r`מעבירים את $\log_4$ לבסיס 2: $\log_4 A=\dfrac{\log_2 A}{\log_2 4}=\tfrac12\log_2 A$, ולכן $2\log_4(3^x+5)=\log_2(3^x+5)$.`, refs: ['L3.changebase'] },
+          { t: r`$\log_2(3^x+5)-\log_2(3^{x-1}+7)=1$: חוק המנה, ואז $1=\log_2 2$ ומשווים ארגומנטים: $\dfrac{3^x+5}{3^{x-1}+7}=2$.`, refs: ['L3.logquot', 'L3.numaslog', 'L3.logeq'] },
+          { t: r`$3^x+5=2\cdot3^{x-1}+14$. מציבים $t=3^x$, אז $3^{x-1}=\tfrac t3$: $t+5=\tfrac23t+14 \Rightarrow \tfrac13t=9 \Rightarrow t=27$.`, refs: ['L2.subst', 'L2.powrules'] },
+          { t: r`$3^x=27=3^3 \Rightarrow x=3$.`, refs: ['L2.samebase'] },
+        ], math: [r`$$\log_2(3^x+5)-\log_2(3^{x-1}+7)=1$$`, r`$$\frac{3^x+5}{3^{x-1}+7}=2 \;\Rightarrow\; 3^x+5=2\cdot3^{x-1}+14$$`, r`$$t=3^x:\quad t+5=\tfrac23t+14 \;\Rightarrow\; t=27$$`, r`$$3^x=3^3 \;\Rightarrow\; x=3$$`] }],
+      },
+      {
+        id: 'E100',
+        num: r`7ו`,
+        prob: r`$\log_2 8x+\log_{4x}16=-4$`,
+        sols: [{ id: 'E100.a', kind: 'L3', label: r`שינוי בסיס והצבה`, answer: r`$x=\tfrac18$ או $x=\tfrac1{64}$`, steps: [
+          { t: r`<b>תחום הגדרה:</b> $x>0$, והבסיס $4x\ne1$, כלומר $x\ne\tfrac14$.`, refs: ['L3.logdomain'] },
+          { t: r`הכול לבסיס 2: $\log_2 8x=\log_2 8+\log_2 x=3+\log_2 x$, ו־$\log_{4x}16=\dfrac{\log_2 16}{\log_2 4x}=\dfrac{4}{2+\log_2 x}$.`, refs: ['L3.logprod', 'L3.changebase'] },
+          { t: r`מציבים $t=\log_2 x$ ($t\ne-2$): $3+t+\dfrac4{t+2}=-4$. כופלים ב־$t+2$: $(t+7)(t+2)+4=0 \Rightarrow t^2+9t+18=0 \Rightarrow (t+3)(t+6)=0$.`, refs: ['L3.logsubst', 'L1.sumprod'] },
+          { t: r`$t=-3$: $x=2^{-3}=\tfrac18$. $t=-6$: $x=2^{-6}=\tfrac1{64}$. שניהם חיוביים ושונים מ־$\tfrac14$.`, refs: ['L3.logtoexp'] },
+        ], math: [r`$$3+\log_2 x+\frac{4}{2+\log_2 x}=-4$$`, r`$$t=\log_2 x:\quad (t+7)(t+2)+4=0 \;\Rightarrow\; t^2+9t+18=0$$`, r`$$t=-3 \;\Rightarrow\; x=\tfrac18,\qquad t=-6 \;\Rightarrow\; x=\tfrac1{64}$$`] }],
+      },
+      {
+        id: 'E101',
+        num: r`7ז`,
+        prob: r`$\left(\dfrac{x^2}{8}\right)^{\log_2\frac{16}{x}}=\dfrac{256}{x^3}$`,
+        sols: [{ id: 'E101.a', kind: 'L3', label: r`לוג משני האגפים והצבה`, answer: r`$x=4$ או $x=32$`, steps: [
+          { t: r`<b>תחום הגדרה:</b> $x>0$.`, refs: ['L3.logdomain'] },
+          { t: r`הנעלם בבסיס ובמעריך — לוקחים $\log_2$ משני האגפים, והמעריך יורד קדימה: $\log_2\dfrac{16}{x}\cdot\log_2\dfrac{x^2}{8}=\log_2\dfrac{256}{x^3}$.`, refs: ['L3.takelog', 'L3.logpow'] },
+          { t: r`מציבים $t=\log_2 x$: $\log_2\dfrac{16}x=4-t$, $\log_2\dfrac{x^2}8=2t-3$, $\log_2\dfrac{256}{x^3}=8-3t$.`, refs: ['L3.logsubst', 'L3.logquot', 'L3.logpow'] },
+          { t: r`$(4-t)(2t-3)=8-3t \Rightarrow -2t^2+11t-12=8-3t \Rightarrow t^2-7t+10=0 \Rightarrow (t-2)(t-5)=0$.`, refs: ['L1.sumprod'] },
+          { t: r`$t=2$: $x=4$. $t=5$: $x=32$. שניהם בתחום.`, refs: ['L3.logtoexp'] },
+        ], math: [r`$$\log_2\tfrac{16}{x}\cdot\log_2\tfrac{x^2}{8}=\log_2\tfrac{256}{x^3}$$`, r`$$t=\log_2 x:\quad (4-t)(2t-3)=8-3t$$`, r`$$t^2-7t+10=0 \;\Rightarrow\; t=2,\ 5$$`, r`$$x=4,\qquad x=32$$`] }],
+      },
+      {
+        id: 'E102',
+        num: r`7ח`,
+        prob: r`$x^{\log_4 2x}=4^{2-3\log_4 x}$`,
+        sols: [{ id: 'E102.a', kind: 'L3', label: r`לוג משני האגפים והצבה`, answer: r`$x=2$ או $x=\tfrac1{256}$`, steps: [
+          { t: r`<b>תחום הגדרה:</b> $x>0$.`, refs: ['L3.logdomain'] },
+          { t: r`לוקחים $\log_4$ משני האגפים: $\log_4 2x\cdot\log_4 x=2-3\log_4 x$ (מימין $\log_4 4^{\,c}=c$).`, refs: ['L3.takelog', 'L3.logpow', 'L3.logdef'] },
+          { t: r`מציבים $t=\log_4 x$, ו־$\log_4 2x=\log_4 2+t=\tfrac12+t$ (כי $4^{1/2}=2$): $\left(\tfrac12+t\right)t=2-3t$.`, refs: ['L3.logsubst', 'L3.logprod'] },
+          { t: r`$t^2+\tfrac72t-2=0 \Rightarrow 2t^2+7t-4=0 \Rightarrow t=\dfrac{-7\pm\sqrt{49+32}}{4}=\dfrac{-7\pm9}{4}$, כלומר $t=\tfrac12$ או $t=-4$.`, refs: ['H.quad'] },
+          { t: r`$t=\tfrac12$: $x=4^{1/2}=2$. $t=-4$: $x=4^{-4}=\tfrac1{256}$. שניהם חיוביים.`, refs: ['L3.logtoexp'] },
+        ], math: [r`$$\log_4 2x\cdot\log_4 x=2-3\log_4 x$$`, r`$$t=\log_4 x:\quad \left(\tfrac12+t\right)t=2-3t \;\Rightarrow\; 2t^2+7t-4=0$$`, r`$$t=\tfrac12 \;\Rightarrow\; x=2,\qquad t=-4 \;\Rightarrow\; x=\tfrac1{256}$$`] }],
+      },
+    ],
+  },
+  {
+    id: 'G19',
+    lesson: 'L3',
+    title: r`אי־שוויונים לוגריתמיים`,
+    pdf: EXERCISES_PDF,
+    page: 12,
+    ex: [
+      {
+        id: 'E103',
+        num: r`8א`,
+        prob: r`$\log_5(2x-7)>\log_5(x+2)$`,
+        sols: [{ id: 'E103.a', kind: 'L3', label: r`שרשרת`, answer: r`$x>9$`, steps: [
+          { t: r`בסיס $5>1$, הכיוון נשמר, והארגומנט הקטן חיובי: $2x-7>x+2>0$.`, refs: ['L3.chain'] },
+          { t: r`$2x-7>x+2 \Rightarrow x>9$; $x+2>0 \Rightarrow x>-2$. החיתוך: $x>9$.`, refs: ['L1.andor'] },
+        ], math: [r`$$2x-7>x+2>0$$`, r`$$x>9,\quad x>-2$$`, r`$$x>9$$`] }],
+      },
+      {
+        id: 'E104',
+        num: r`8ב`,
+        prob: r`$\log_7(x^2-1)>\log_7(2x+14)$`,
+        sols: [{ id: 'E104.a', kind: 'L3', label: r`שרשרת`, answer: r`$-7<x<-3$ או $x>5$`, steps: [
+          { t: r`בסיס $7>1$: $x^2-1>2x+14>0$.`, refs: ['L3.chain'] },
+          { t: r`החלק הראשון: $x^2-2x-15>0 \Rightarrow (x-5)(x+3)>0 \Rightarrow x<-3$ או $x>5$.`, refs: ['L1.sumprod', 'L1.quadineq'] },
+          { t: r`החלק השני: $2x+14>0 \Rightarrow x>-7$. חיתוך על ציר המספרים: $-7<x<-3$ או $x>5$.`, refs: ['L1.andor'] },
+        ], math: [r`$$x^2-1>2x+14>0$$`, r`$$x^2-2x-15>0 \;\Rightarrow\; x<-3\ \text{או}\ x>5$$`, r`$$2x+14>0 \;\Rightarrow\; x>-7$$`, r`<p class="eq">$-7<x<-3$ או $x>5$</p>`] }],
+      },
+      {
+        id: 'E105',
+        num: r`8ג`,
+        prob: r`$\log_3(8-x)\le 2$`,
+        sols: [{ id: 'E105.a', kind: 'L3', label: r`מספר כלוג ושרשרת`, answer: r`$-1\le x<8$`, steps: [
+          { t: r`$2=\log_3 9$, ולכן $\log_3(8-x)\le\log_3 9$.`, refs: ['L3.numaslog'] },
+          { t: r`בסיס $3>1$: $0<8-x\le 9$. משמאל $x<8$, מימין $x\ge-1$.`, refs: ['L3.chain'] },
+        ], math: [r`$$\log_3(8-x)\le\log_3 9$$`, r`$$0<8-x\le 9$$`, r`$$-1\le x<8$$`] }],
+      },
+      {
+        id: 'E106',
+        num: r`8ד`,
+        prob: r`$\log_{0.2}(5x-5)>\log_{0.2}(x^2+4)$`,
+        sols: [{ id: 'E106.a', kind: 'L3', label: r`שרשרת, בסיס בין 0 ל־1`, answer: r`$x>1$`, steps: [
+          { t: r`בסיס $0<0.2<1$ — הופכים כיוון, והארגומנט הקטן חיובי: $0<5x-5<x^2+4$.`, refs: ['L3.chain', 'L3.loglt1'] },
+          { t: r`משמאל: $x>1$. מימין: $x^2-5x+9>0$, $\Delta=25-36<0$ והאיבר המוביל חיובי — נכון לכל $x$.`, refs: ['L1.disc', 'L1.quadineq'] },
+        ], math: [r`$$0<5x-5<x^2+4$$`, r`$$x>1,\qquad x^2-5x+9>0\ \text{תמיד}$$`, r`$$x>1$$`] }],
+      },
+      {
+        id: 'E107',
+        num: r`8ה`,
+        prob: r`$\log_x(3x)>\log_x(2x+3)$`,
+        sols: [{ id: 'E107.a', kind: 'L3', label: r`בסיס תלוי ב־$x$ — מקרים`, answer: r`$0<x<1$ או $x>3$`, steps: [
+          { t: r`<b>תחום הגדרה:</b> בסיס $0<x\ne1$; ארגומנטים $3x>0$ ו־$2x+3>0$ — מתקיימים כש־$x>0$.`, refs: ['L3.logdomain', 'L3.expvarbase'] },
+          { t: r`<b>מקרה I — $x>1$:</b> הפונקציה עולה, הכיוון נשמר: $3x>2x+3 \Rightarrow x>3$. עם $x>1$: $x>3$.`, refs: ['L3.loggt1', 'L3.logineq'] },
+          { t: r`<b>מקרה II — $0<x<1$:</b> הפונקציה יורדת, הופכים: $3x<2x+3 \Rightarrow x<3$. עם $0<x<1$: $0<x<1$.`, refs: ['L3.loglt1', 'L3.logineq'] },
+          { t: r`מאחדים את המקרים (בסיס 1 אינו בתחום).`, refs: ['L1.andor'] },
+        ], math: [r`$$0<x\ne1$$`, r`$$x>1:\quad 3x>2x+3 \;\Rightarrow\; x>3$$`, r`$$0<x<1:\quad 3x<2x+3 \;\Rightarrow\; 0<x<1$$`, r`<p class="eq">$0<x<1$ או $x>3$</p>`] }],
+      },
+    ],
+  },
+  {
     id: 'G6',
     lesson: null,
     title: r`חילוק פולינומים`,

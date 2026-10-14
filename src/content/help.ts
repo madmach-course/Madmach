@@ -75,6 +75,21 @@ export const help: HelpGroup[] = [
     ],
   },
   {
+    group: 'לוגריתמים — חוקים שמודפסים בדף התרגילים (עמוד 10)',
+    items: [
+      {
+        id: 'H.alogax',
+        title: r`חזקה שהמעריך שלה לוגריתם באותו בסיס`,
+        tex: r`a^{\log_a x}=x\quad(0<a\ne1,\ x>0)`,
+      },
+      {
+        id: 'H.logabs',
+        title: r`לוג של חזקה כשהבסיס של החזקה עלול להיות שלילי`,
+        tex: r`\log_c\left(a^p\right)=p\log_c|a|\quad(a^p>0),\qquad\text{למשל }\log(x^2)=2\log|x|`,
+      },
+    ],
+  },
+  {
     group: 'סדרות',
     items: [
       {

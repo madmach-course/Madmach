@@ -1,16 +1,23 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { course } from '../content/course';
-import type { ExerciseGroup, LessonId } from '../content/types';
+import type { ExerciseGroup, Lesson, LessonId } from '../content/types';
 import { lessonProgress, sectionProgress, unreadCount, unreadIn } from '../domain/course';
 import type { Progress } from '../domain/progress';
-import { BookIcon, ChevronIcon, FolderIcon, MoonIcon, PencilIcon, Ring, SunIcon } from './Icons';
-import { useTheme } from './useTheme';
-import type { View } from './App';
+import type { Route } from '../domain/route';
+import { Html } from './Html';
+import { BookIcon, CheckIcon, ChevronIcon, FolderIcon, MoonIcon, PencilIcon, Ring, SunIcon } from './Icons';
 import { groupOf } from './index';
+import { useTheme } from './useTheme';
 
-interface Props { view: View; progress: Progress; onLesson: (id: LessonId) => void; onGroup: (g: ExerciseGroup) => void; onFold: (id: LessonId) => void }
+interface Props {
+  route: Route | null;
+  progress: Progress;
+  onSection: (lesson: LessonId, section: string) => void;
+  onGroup: (g: ExerciseGroup) => void;
+  onFold: (id: LessonId) => void;
+}
 
-function Row({ on, icon, label, count, dot, onClick }: { on: boolean; icon: ReactNode; label: string; count?: string; dot?: boolean; onClick: () => void }) {
+function Row({ on, icon, label, count, dot, onClick }: { on: boolean; icon: ReactNode; label: ReactNode; count?: string; dot?: boolean; onClick: () => void }) {
   return (
     <button className={`a-row ${on ? 'on' : ''}`} onClick={onClick}>
       {icon}<span className="lbl">{label}</span>{dot && <span className="dot" />}{count && <span className="cnt">{count}</span>}
@@ -18,12 +25,48 @@ function Row({ on, icon, label, count, dot, onClick }: { on: boolean; icon: Reac
   );
 }
 
-/** The learning path: each lesson (full lesson first, then its exercise groups), then the "ללא שיעור" folder. A lesson folds to its header from the header. */
-export function Sidebar({ view, progress, onLesson, onGroup, onFold }: Props) {
+/** A folder of rows inside a lesson: closed by default unless it holds the current page, and remembered once the student opens or closes it. */
+function Folder({ icon, label, count, open, holdsRoute, dot, onToggle, children }: { icon: ReactNode; label: string; count: string; open: boolean | undefined; holdsRoute: boolean; dot?: boolean; onToggle: (open: boolean) => void; children: ReactNode }) {
+  const shown = open ?? holdsRoute;
+  return (
+    <div className={`a-folder ${shown ? '' : 'folded'}`}>
+      <button className="a-row a-fh" aria-expanded={shown} onClick={() => onToggle(!shown)}>
+        {icon}<span className="lbl">{label}</span>{dot && <span className="dot" />}<span className="cnt">{count}</span><ChevronIcon />
+      </button>
+      {shown && <div className="a-fbody">{children}</div>}
+    </div>
+  );
+}
+
+/** The learning path: each lesson is a header with two folders, its sections and its exercise groups, then the "ללא שיעור" folder. A lesson folds to its header from the header. */
+export function Sidebar({ route, progress, onSection, onGroup, onFold }: Props) {
+  const [open, setOpen] = useState<Record<string, boolean>>({});
   const count = (g: ExerciseGroup) => `${g.ex.filter(e => progress.done[e.id]).length}/${g.ex.length}`;
-  const groupOn = (g: ExerciseGroup) => view.type === 'desk' && groupOf.get(view.ex) === g;
+  const groupOn = (g: ExerciseGroup) => route?.type === 'exercise' && groupOf.get(route.ex) === g;
   const folder = course.groups.filter(g => g.lesson === null);
   const { theme, toggle } = useTheme();
+
+  const lessonBody = (l: Lesson) => {
+    const sp = sectionProgress(l, progress), p = lessonProgress(course, progress, l.id);
+    const groups = course.groups.filter(g => g.lesson === l.id);
+    const onLesson = route?.type === 'lesson' && route.lesson === l.id;
+    const onPractice = route?.type === 'exercise' && groupOf.get(route.ex)!.lesson === l.id;
+    return <>
+      <Folder icon={<BookIcon />} label="השיעור" count={`${sp.done}/${sp.total}`} open={open[`${l.id}:lesson`]} holdsRoute={onLesson} onToggle={v => setOpen({ ...open, [`${l.id}:lesson`]: v })}>
+        {l.sections.map((s, i) => {
+          const studied = !!progress.sections[s.id];
+          const on = onLesson && (route.section === s.id || (route.section === null && i === 0));
+          return <Row key={s.id} on={on} icon={<span className={`a-tick ${studied ? 'on' : ''}`}>{studied && <CheckIcon size={10} />}</span>} label={<Html html={s.title} />} onClick={() => onSection(l.id, s.id)} />;
+        })}
+      </Folder>
+      {groups.length > 0 && (
+        <Folder icon={<PencilIcon />} label="תרגול" count={`${p.done}/${p.total}`} open={open[`${l.id}:ex`]} holdsRoute={onPractice} dot={groups.some(g => g.ex.some(e => unreadIn(e, progress) > 0))} onToggle={v => setOpen({ ...open, [`${l.id}:ex`]: v })}>
+          {groups.map(g => <Row key={g.id} on={groupOn(g)} icon={<PencilIcon />} label={g.title} count={count(g)} dot={g.ex.some(e => unreadIn(e, progress) > 0)} onClick={() => onGroup(g)} />)}
+        </Folder>
+      )}
+    </>;
+  };
+
   return (
     <nav className="a-side">
       <div className="a-brand">
@@ -41,14 +84,9 @@ export function Sidebar({ view, progress, onLesson, onGroup, onFold }: Props) {
         return (
           <div className={`a-sec ${folded ? 'folded' : ''}`} key={l.id}>
             <button className="a-sec-h fold" title={folded ? 'פתיחת השיעור במסלול' : 'קיפול השיעור במסלול'} aria-expanded={!folded} onClick={() => onFold(l.id)}>
-              <Ring done={p.done} total={p.total} /><span>שיעור {l.n}</span><span className="t">{l.title}</span>{un > 0 && <span className="badge">{un}</span>}<ChevronIcon />
+              <Ring done={p.done + sp.done} total={p.total + sp.total} /><span>שיעור {l.n}</span><span className="t">{l.title}</span>{un > 0 && <span className="badge">{un}</span>}<ChevronIcon />
             </button>
-            {!folded && <>
-              <Row on={view.type === 'lesson' && view.id === l.id} icon={<BookIcon />} label="השיעור המלא" count={`${sp.done}/${sp.total}`} onClick={() => onLesson(l.id)} />
-              {course.groups.filter(g => g.lesson === l.id).map(g => (
-                <Row key={g.id} on={groupOn(g)} icon={<PencilIcon />} label={g.title} count={count(g)} dot={g.ex.some(e => unreadIn(e, progress) > 0)} onClick={() => onGroup(g)} />
-              ))}
-            </>}
+            {!folded && lessonBody(l)}
           </div>
         );
       })}

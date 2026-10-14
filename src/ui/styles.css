@@ -189,6 +189,20 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .a-row .cnt{font-size:13px;color:var(--text-2);font-variant-numeric:tabular-nums}
 .a-row svg{flex:none;opacity:.7}
 .a-up .a-sec-h{color:var(--orange)}
+/* the two folders inside a lesson, and the rows they hold */
+.a-folder{margin-top:2px}
+.a-fh .chev{opacity:.5;transform:rotate(90deg);transition:transform 200ms ease-out}
+.a-folder.folded .a-fh .chev{transform:rotate(180deg)}
+.a-fh.a-row{font-size:14px;font-weight:600;color:var(--text-2)}
+.a-fbody{position:relative;margin-inline-start:17px;padding-inline-start:10px;border-inline-start:1px solid var(--sep)}
+.a-fbody .a-row{padding:5px 8px;font-size:14px}
+.a-fbody .a-row.on{font-weight:600}
+.a-tick{flex:none;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--text-3);display:inline-grid;place-items:center;color:#fff}
+.a-tick.on{background:var(--green);border-color:var(--green)}
+.a-row.on .a-tick{opacity:1}
+.a-row .lbl .m{font-size:.9em}
+/* the course donut in the top bar */
+.c-ring{display:inline-flex;align-items:center;gap:6px;flex:none;color:var(--text-2);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 .a-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 28px;border-bottom:1px solid var(--sep)}
 .a-bar .t{font-weight:700;flex:1}
 .tbtn{padding:6px 12px;border-radius:8px;font-size:14px;font-weight:600;color:var(--text-2)}
@@ -204,7 +218,9 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .seg{display:inline-flex;background:var(--surface-2);border-radius:9px;padding:2px}
 .seg button{padding:5px 14px;border-radius:7px;font-size:14px;font-weight:600;color:var(--text-2);display:inline-flex;gap:6px;align-items:center}
 .seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.c-dots{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-inline-start:auto}
+.c-dots{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;margin-inline-start:auto}
+.c-more{flex:none;min-width:22px;height:18px;padding:0 5px;border-radius:9px;font-size:11px;font-weight:700;color:var(--text-2);background:var(--sep);font-variant-numeric:tabular-nums;line-height:1}
+.c-more:hover{color:var(--text)}
 .c-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--text-3);position:relative}
 .c-dot.done{background:var(--green);border-color:var(--green)}
 .c-dot.cur{outline:2px solid var(--accent);outline-offset:2px}
@@ -245,7 +261,7 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .d-start:hover{background:var(--btn-bg-hover)}
 
 @media (prefers-reduced-motion: reduce){
-  .D,.d-desk,.chev{transition:none}
+  .D,.d-desk,.chev,.a-fh .chev{transition:none}
   .g-curve,.g-mark,.g-later{animation:none}
   *{animation-duration:1ms !important}
   button:active{transform:none}

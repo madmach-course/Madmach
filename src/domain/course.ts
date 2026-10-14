@@ -35,3 +35,18 @@ export function defaultSolution(ex: Exercise, progress: Progress): Solution {
 export function firstOpenExercise(xs: Exercise[], progress: Progress): Exercise {
   return xs.find(e => !progress.done[e.id]) ?? xs[0];
 }
+
+/** How far along the whole path the student is: every lesson section and every exercise is one step. */
+export function courseProgress(course: Course, progress: Progress) {
+  const sections = course.lessons.flatMap(l => l.sections);
+  const xs = course.groups.flatMap(g => g.ex);
+  const sectionsDone = sections.filter(s => progress.sections[s.id]).length, exercisesDone = xs.filter(e => progress.done[e.id]).length;
+  return { sections: { done: sectionsDone, total: sections.length }, exercises: { done: exercisesDone, total: xs.length }, done: sectionsDone + exercisesDone, total: sections.length + xs.length };
+}
+
+/** The slice of a path shown around the current step: at most `size` steps, kept centred on `i` until an end is reached. */
+export function windowAround(i: number, length: number, size: number): { start: number; end: number } {
+  if (length <= size) return { start: 0, end: length };
+  const start = Math.min(Math.max(0, i - Math.floor(size / 2)), length - size);
+  return { start, end: start + size };
+}

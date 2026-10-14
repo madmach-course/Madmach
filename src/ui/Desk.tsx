@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 import { course } from '../content/course';
 import type { Exercise, LessonId } from '../content/types';
-import { exercisesOf, unreadIn } from '../domain/course';
+import { exercisesOf, unreadIn, windowAround } from '../domain/course';
 import type { Progress } from '../domain/progress';
 import { Graph } from './Graph';
 import { HelpList } from './HelpList';
 import { Html } from './Html';
+import { CourseRing } from './CourseRing';
 import { BookIcon, CheckIcon } from './Icons';
 import { LessonFlow } from './LessonFlow';
 import { SolutionView, type SolutionUI } from './SolutionView';
@@ -32,10 +33,14 @@ interface Props {
   onRef: (refId: string) => void;
 }
 
+/** How many exercises the roadmap in the top bar shows at once; the rest are folded into a count at each end. */
+const ROADMAP = 12;
+
 /** Practice: lesson (folded on request) | one exercise | help sheet (folded unless opened). */
 export function Desk(p: Props) {
   const g = groupOf.get(p.ex.id)!;
   const xs = exercisesOf(course, g.lesson), i = xs.indexOf(p.ex), lesson = p.col ? lessonById.get(p.col) : undefined;
+  const w = windowAround(i, xs.length, ROADMAP); // the roadmap shows only the exercises around this one
   return (
     <>
       <header className="a-bar d-bar material">
@@ -43,12 +48,18 @@ export function Desk(p: Props) {
         <button className={`tbtn lesson ${p.lessonOpen ? 'on' : ''}`} title="הצגה / הסתרה של השיעור" aria-pressed={p.lessonOpen} onClick={() => p.onLessonOpen(!p.lessonOpen)}><BookIcon /> שיעור</button>
         <span className="t">{g.lesson ? `שיעור ${lessonById.get(g.lesson)!.n} · תרגול` : 'ללא שיעור · תרגול'}</span>
         <div className="c-dots">
-          {xs.map((x, j) => (
-            <button key={x.id} title={`${groupOf.get(x.id)!.title} · ${x.num}`} onClick={() => p.onGo(x.id)}
-              className={`c-dot ${p.progress.done[x.id] ? 'done' : ''} ${j === i ? 'cur' : ''} ${unreadIn(x, p.progress) ? 'unread' : ''}`} />
-          ))}
+          {w.start > 0 && <button className="c-more" title={`${w.start} תרגילים קודמים`} onClick={() => p.onGo(xs[w.start - 1].id)}>{w.start}+</button>}
+          {xs.slice(w.start, w.end).map((x, k) => {
+            const j = w.start + k;
+            return (
+              <button key={x.id} title={`${groupOf.get(x.id)!.title} · ${x.num}`} onClick={() => p.onGo(x.id)}
+                className={`c-dot ${p.progress.done[x.id] ? 'done' : ''} ${j === i ? 'cur' : ''} ${unreadIn(x, p.progress) ? 'unread' : ''}`} />
+            );
+          })}
+          {w.end < xs.length && <button className="c-more" title={`${xs.length - w.end} תרגילים נוספים`} onClick={() => p.onGo(xs[w.end].id)}>{xs.length - w.end}+</button>}
         </div>
         <button className={`tbtn ${p.help ? 'on' : ''}`} onClick={() => p.onHelp(!p.help)}>∑ דף נוסחאות</button>
+        <CourseRing progress={p.progress} />
       </header>
       <div className={`d-desk ${p.help ? 'help-open' : ''} ${p.lessonOpen ? '' : 'lesson-closed'}`}>
         <section className="c-col c-lesson" key={p.col ?? 'none'} inert={!p.lessonOpen}>
