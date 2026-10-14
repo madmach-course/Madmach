@@ -5,7 +5,7 @@ const EXERCISES_PDF = '/exercises/course exercises (חוברת מכינת אלצ
 
 /**
  * Exercises from the אלצ booklet, grouped by its topic headings and placed under the lesson that teaches each.
- * Ids: E1–E199 and G1–G19. `homework` is the lesson whose homework.md assigned the group (chapter 2 at lesson 1 except its
+ * Ids: E1–E199 and G1–G19, then G60–G69 once those run out. `homework` is the lesson whose homework.md assigned the group (chapter 2 at lesson 1 except its
  * last page, chapter 3 equations at lesson 2, chapter 3 inequalities and chapter 4 at lesson 3).
  */
 export const alatz: ExerciseGroup[] = [
