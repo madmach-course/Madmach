@@ -47,7 +47,7 @@ Every exercise needs at least one solution with all of these:
 - `answer`
 - `steps`: each step names the techniques and help-sheet entries it uses in `refs`, and adds a `why` wherever the step isn't obvious
 - `math`: the same solution as bare math, one line per row, as written on paper
-- `graph`, when the exercise asks for a sketch ("שרטטו") or to mark on the number line: the drawing, in the `Graph` shape from `types.ts`. A plane has `y`, a number line does not. Choose a window that shows every named point, and put each label on the side clear of the curve. An exercise whose PDF page itself shows a drawing gets the `graph` on the exercise instead, under the problem.
+- `graph`, wherever a drawing is part of the method, not only when the exercise asks for a sketch ("שרטטו"): the number line an inequality answer is read off, the parabola or curve the teacher draws to decide "between / outside" or a direction, a sketch asked for. The drawing, in the `Graph` shape from `types.ts`. A plane has `y`, a number line does not. Choose a window that shows every named point, and put each label on the side clear of the curve. An exercise whose PDF page itself shows a drawing gets the `graph` on the exercise instead, under the problem.
 
 A lesson-based solution (`kind: 'L<n>'`) uses only techniques from lessons up to and including `n`, and follows the teacher's simple method over a textbook one.
 
