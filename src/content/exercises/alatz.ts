@@ -889,6 +889,12 @@ export const alatz: ExerciseGroup[] = [
             id: 'E3.a',
             kind: 'L1',
             label: r`נוסחת השורשים`,
+            graph: {
+              x: [-1, 8], y: [-4, 12],
+              curves: [{ f: x => x * x - 7 * x + 10, label: r`y=x^2-7x+10`, at: 7.2, side: 'below' }],
+              points: [{ x: 2, y: 0, label: r`2`, side: 'below' }, { x: 5, y: 0, label: r`5`, side: 'below' }],
+              marks: [{ from: 2, to: 5, label: r`2<x<5` }, { from: -Infinity, to: 2, tone: 'out' }, { from: 5, to: Infinity, tone: 'out' }],
+            },
             answer: r`$2<x<5$`,
             steps: [
               {
@@ -918,6 +924,12 @@ export const alatz: ExerciseGroup[] = [
             id: 'E3.b',
             kind: 'L1',
             label: r`סכום ומכפלה`,
+            graph: {
+              x: [-1, 8], y: [-4, 12],
+              curves: [{ f: x => x * x - 7 * x + 10, label: r`y=x^2-7x+10`, at: 7.2, side: 'below' }],
+              points: [{ x: 2, y: 0, label: r`2`, side: 'below' }, { x: 5, y: 0, label: r`5`, side: 'below' }],
+              marks: [{ from: 2, to: 5, label: r`2<x<5` }, { from: -Infinity, to: 2, tone: 'out' }, { from: 5, to: Infinity, tone: 'out' }],
+            },
             answer: r`$2<x<5$`,
             steps: [
               {
@@ -943,6 +955,12 @@ export const alatz: ExerciseGroup[] = [
             id: 'E4.a',
             kind: 'L1',
             label: r`סכום ומכפלה`,
+            graph: {
+              x: [-6, 8], y: [-18, 10],
+              curves: [{ f: x => x * x - 2 * x - 15, label: r`y=x^2-2x-15`, at: 5.8, side: 'below' }],
+              points: [{ x: -3, y: 0, label: r`-3`, side: 'above' }, { x: 5, y: 0, label: r`5`, side: 'above' }],
+              marks: [{ from: -3, to: 5, label: r`-3\le x\le 5`, closed: true }, { from: -Infinity, to: -3, tone: 'out' }, { from: 5, to: Infinity, tone: 'out' }],
+            },
             answer: r`$-3\le x\le 5$`,
             steps: [
               {
@@ -968,6 +986,12 @@ export const alatz: ExerciseGroup[] = [
             id: 'E5.a',
             kind: 'L1',
             label: r`דיסקרימיננטה`,
+            graph: {
+              x: [-1, 9], y: [-2, 12],
+              curves: [{ f: x => x * x - 8 * x + 20, label: r`y=x^2-8x+20`, at: 6.5, side: 'below' }],
+              points: [{ x: 4, y: 4, label: r`(4,4)`, side: 'below' }],
+              marks: [{ from: -Infinity, to: Infinity, label: r`\text{אין פתרון}`, tone: 'out' }],
+            },
             answer: r`אין פתרון`,
             steps: [
               {
@@ -1211,6 +1235,15 @@ export const alatz: ExerciseGroup[] = [
             id: 'E6.a',
             kind: 'L1',
             label: r`שיטת הסימנים`,
+            graph: {
+              x: [-10, 10],
+              marks: [
+                { from: -Infinity, to: -6, label: r`x<-6` },
+                { from: 6, to: 7, label: r`6<x<7` },
+                { from: -6, to: 6, tone: 'out' },
+                { from: 7, to: Infinity, tone: 'out' },
+              ],
+            },
             answer: r`$x<-6$ או $6<x<7$`,
             steps: [
               {
@@ -1245,6 +1278,12 @@ export const alatz: ExerciseGroup[] = [
             id: 'E7.a',
             kind: 'L1',
             label: r`שיטת הסימנים + ריבוי`,
+            graph: {
+              x: [1.5, 5.5], y: [-3, 3],
+              curves: [{ f: x => (x - 4) ** 2 * (x - 2) * (x - 5), label: r`y=(x-4)^2(x-2)(x-5)`, at: 3, side: 'below' }],
+              points: [{ x: 2, y: 0, label: r`2`, side: 'above' }, { x: 4, y: 0, label: r`4`, side: 'above', tone: 'in' }, { x: 5, y: 0, label: r`5`, side: 'above' }],
+              marks: [{ from: -Infinity, to: 2, label: r`x\le 2`, closed: true }, { from: 5, to: Infinity, label: r`x\ge 5`, closed: true }, { from: 2, to: 4, tone: 'out' }, { from: 4, to: 5, tone: 'out' }],
+            },
             answer: r`$x\le 2$ או $x=4$ או $x\ge 5$`,
             steps: [
               {
@@ -1279,6 +1318,14 @@ export const alatz: ExerciseGroup[] = [
             id: 'E8.a',
             kind: 'L1',
             label: r`ריבוע המכנה`,
+            graph: {
+              x: [-1, 4],
+              marks: [
+                { from: -Infinity, to: 1.5, label: r`x<\tfrac32` },
+                { from: 2, to: Infinity, label: r`x>2` },
+                { from: 1.5, to: 2, tone: 'out' },
+              ],
+            },
             answer: r`$x<\tfrac32$ או $x>2$`,
             steps: [
               {
@@ -1374,6 +1421,14 @@ export const alatz: ExerciseGroup[] = [
             id: 'E9.g',
             kind: 'generic',
             label: r`פתרון כללי`,
+            graph: {
+              x: [0, 5],
+              marks: [
+                { from: 1.6666666666666667, to: Infinity, label: r`x\ge\tfrac53`, tone: 'a', closed: true },
+                { from: 2, to: Infinity, label: r`3x-5>1`, tone: 'b' },
+                { from: 2, to: Infinity, label: r`x>2` },
+              ],
+            },
             answer: r`$x>2$`,
             steps: [
               {
@@ -1391,6 +1446,14 @@ export const alatz: ExerciseGroup[] = [
             id: 'E9.a',
             kind: 'L2',
             label: r`תחום הגדרה + ריבוע`,
+            graph: {
+              x: [0, 5],
+              marks: [
+                { from: 1.6666666666666667, to: Infinity, label: r`x\ge\tfrac53`, tone: 'a', closed: true },
+                { from: 2, to: Infinity, label: r`3x-5>1`, tone: 'b' },
+                { from: 2, to: Infinity, label: r`x>2` },
+              ],
+            },
             answer: r`$x>2$`,
             steps: [
               {
@@ -1421,6 +1484,14 @@ export const alatz: ExerciseGroup[] = [
             id: 'E10.g',
             kind: 'generic',
             label: r`פתרון כללי`,
+            graph: {
+              x: [-1, 8],
+              marks: [
+                { from: 4, to: Infinity, label: r`x\ge 4`, tone: 'a', closed: true },
+                { from: 1, to: Infinity, label: r`x\ge 1`, tone: 'b', closed: true },
+                { from: 4, to: Infinity, label: r`x\ge 4`, closed: true },
+              ],
+            },
             answer: r`$x\ge 4$`,
             steps: [
               {
@@ -1438,6 +1509,14 @@ export const alatz: ExerciseGroup[] = [
             id: 'E10.a',
             kind: 'L2',
             label: r`חלוקה למקרים`,
+            graph: {
+              x: [-1, 8],
+              marks: [
+                { from: 4, to: Infinity, label: r`x\ge 4`, tone: 'a', closed: true },
+                { from: 1, to: Infinity, label: r`x\ge 1`, tone: 'b', closed: true },
+                { from: 4, to: Infinity, label: r`x\ge 4`, closed: true },
+              ],
+            },
             answer: r`$x\ge 4$`,
             steps: [
               {
@@ -1476,6 +1555,13 @@ export const alatz: ExerciseGroup[] = [
             id: 'E11.a',
             kind: 'L1',
             label: r`שורש אי־שלילי`,
+            graph: {
+              x: [0, 5],
+              marks: [
+                { from: 1.6666666666666667, to: Infinity, label: r`x\ge\tfrac53`, tone: 'a', closed: true },
+                { from: -Infinity, to: Infinity, label: r`\sqrt{\ }\ge 0>-1:\ \text{אין פתרון}`, tone: 'out' },
+              ],
+            },
             answer: r`אין פתרון`,
             steps: [
               {
@@ -1497,6 +1583,14 @@ export const alatz: ExerciseGroup[] = [
             id: 'E14.a',
             kind: 'L2',
             label: r`תחום הגדרה + ריבוע`,
+            graph: {
+              x: [-2.5, 2.5],
+              marks: [
+                { from: -1, to: 1.5, label: r`-1\le x\le\tfrac32`, tone: 'a', closed: true },
+                { from: -Infinity, to: 0.6666666666666666, label: r`x<\tfrac23`, tone: 'b' },
+                { from: -1, to: 0.6666666666666666, label: r`-1\le x<\tfrac23` },
+              ],
+            },
             answer: r`$-1\le x<\tfrac23$`,
             steps: [
               {
@@ -1530,6 +1624,13 @@ export const alatz: ExerciseGroup[] = [
             id: 'E15.a',
             kind: 'L2',
             label: r`תחום הגדרה + שורש אי־שלילי`,
+            graph: {
+              x: [0, 4],
+              marks: [
+                { from: 1.6666666666666667, to: Infinity, label: r`x\ge\tfrac53`, tone: 'a', closed: true },
+                { from: 1.6666666666666667, to: Infinity, label: r`x\ge\tfrac53`, closed: true },
+              ],
+            },
             answer: r`$x\ge\tfrac53$`,
             steps: [
               {
@@ -1555,6 +1656,14 @@ export const alatz: ExerciseGroup[] = [
             id: 'E16.a',
             kind: 'L2',
             label: r`חלוקה למקרים לפי סימן`,
+            graph: {
+              x: [-18, 14],
+              marks: [
+                { from: -15, to: Infinity, label: r`x\ge -15`, tone: 'a', closed: true },
+                { from: -Infinity, to: 10, label: r`x\le 10`, tone: 'b', closed: true },
+                { from: -15, to: 10, label: r`-15\le x\le 10`, closed: true },
+              ],
+            },
             answer: r`$-15\le x\le 10$`,
             steps: [
               {
@@ -1737,6 +1846,14 @@ export const alatz: ExerciseGroup[] = [
             id: 'E12.g',
             kind: 'generic',
             label: r`פתרון כללי`,
+            graph: {
+              x: [-1, 3],
+              marks: [
+                { from: -Infinity, to: 2, label: r`5x-6<4`, tone: 'a' },
+                { from: 0.4, to: Infinity, label: r`5x-6>-4`, tone: 'b' },
+                { from: 0.4, to: 2, label: r`\tfrac25<x<2` },
+              ],
+            },
             answer: r`$\tfrac25<x<2$`,
             steps: [
               {
@@ -1755,6 +1872,14 @@ export const alatz: ExerciseGroup[] = [
             id: 'E12.a',
             kind: 'L2',
             label: r`ערך מוחלט קטן — בין`,
+            graph: {
+              x: [-1, 3],
+              marks: [
+                { from: -Infinity, to: 2, label: r`5x-6<4`, tone: 'a' },
+                { from: 0.4, to: Infinity, label: r`5x-6>-4`, tone: 'b' },
+                { from: 0.4, to: 2, label: r`\tfrac25<x<2` },
+              ],
+            },
             answer: r`$\tfrac25<x<2$`,
             steps: [
               {
@@ -1780,6 +1905,14 @@ export const alatz: ExerciseGroup[] = [
             id: 'E20.a',
             kind: 'L2',
             label: r`ערך מוחלט גדול — מחוץ`,
+            graph: {
+              x: [-1, 3],
+              marks: [
+                { from: -Infinity, to: 0.4, label: r`x\le\tfrac25`, closed: true },
+                { from: 2, to: Infinity, label: r`x\ge 2`, closed: true },
+                { from: 0.4, to: 2, tone: 'out' },
+              ],
+            },
             answer: r`$x\le\tfrac25$ או $x\ge 2$`,
             steps: [
               {
@@ -1808,6 +1941,16 @@ export const alatz: ExerciseGroup[] = [
             id: 'E21.a',
             kind: 'L2',
             label: r`שני תנאים ב"וגם"`,
+            graph: {
+              x: [-6, 10],
+              marks: [
+                { from: -Infinity, to: 0, label: r`x<0`, tone: 'a' },
+                { from: 4, to: Infinity, label: r`x>4`, tone: 'a' },
+                { from: -4, to: 8, label: r`-4<x<8`, tone: 'b' },
+                { from: -4, to: 0, label: r`-4<x<0` },
+                { from: 4, to: 8, label: r`4<x<8` },
+              ],
+            },
             answer: r`$-4<x<0$ או $4<x<8$`,
             steps: [
               {
@@ -1844,6 +1987,14 @@ export const alatz: ExerciseGroup[] = [
             id: 'E22.a',
             kind: 'L2',
             label: r`פתיחה לפי ההגדרה`,
+            graph: {
+              x: [-3, 3],
+              marks: [
+                { from: 0, to: Infinity, label: r`x\ge 0:\ x>-3`, tone: 'a', closed: true },
+                { from: -1, to: 0, label: r`x<0:\ x>-1`, tone: 'b' },
+                { from: -1, to: Infinity, label: r`x>-1` },
+              ],
+            },
             answer: r`$x>-1$`,
             steps: [
               {
@@ -1881,6 +2032,13 @@ export const alatz: ExerciseGroup[] = [
             id: 'E23.a',
             kind: 'L2',
             label: r`ערך מוחלט אי־שלילי`,
+            graph: {
+              x: [-2, 3],
+              marks: [
+                { from: -Infinity, to: 0.5, label: r`x\ne\tfrac12` },
+                { from: 0.5, to: Infinity },
+              ],
+            },
             answer: r`$x\ne\tfrac12$`,
             steps: [
               {
@@ -1905,6 +2063,15 @@ export const alatz: ExerciseGroup[] = [
             id: 'E24.a',
             kind: 'L2',
             label: r`מנה בתוך ערך מוחלט`,
+            graph: {
+              x: [-5, 25],
+              marks: [
+                { from: -Infinity, to: 1.8, label: r`x\le\tfrac95`, closed: true },
+                { from: 21, to: Infinity, label: r`x\ge 21`, closed: true },
+                { from: 1.8, to: 5, tone: 'out' },
+                { from: 5, to: 21, tone: 'out' },
+              ],
+            },
             answer: r`$x\le\tfrac95$ או $x\ge 21$`,
             steps: [
               {
@@ -1948,6 +2115,17 @@ export const alatz: ExerciseGroup[] = [
             id: 'E25.a',
             kind: 'L2',
             label: r`חלוקה לתחומים`,
+            graph: {
+              x: [-8, 8],
+              marks: [
+                { from: -Infinity, to: -6, label: r`x<-6`, tone: 'a' },
+                { from: -6, to: 2.5, label: r`-6\le x<\tfrac52`, tone: 'a' },
+                { from: 2.5, to: Infinity, label: r`x\ge\tfrac52`, tone: 'a' },
+                { from: 1.6666666666666667, to: 5, label: r`\tfrac53<x<5` },
+                { from: -Infinity, to: 1.6666666666666667, tone: 'out' },
+                { from: 5, to: Infinity, tone: 'out' },
+              ],
+            },
             answer: r`$\tfrac53<x<5$`,
             steps: [
               {
@@ -1989,6 +2167,18 @@ export const alatz: ExerciseGroup[] = [
             id: 'E26.a',
             kind: 'L2',
             label: r`חלוקה לתחומים`,
+            graph: {
+              x: [-5, 5],
+              marks: [
+                { from: -Infinity, to: -1, label: r`x<-1`, tone: 'a' },
+                { from: -1, to: 0, label: r`-1\le x<0`, tone: 'a' },
+                { from: 0, to: 1, label: r`0\le x<1`, tone: 'a' },
+                { from: 1, to: Infinity, label: r`x\ge 1`, tone: 'a' },
+                { from: -3, to: 3, label: r`-3<x<3` },
+                { from: -Infinity, to: -3, tone: 'out' },
+                { from: 3, to: Infinity, tone: 'out' },
+              ],
+            },
             answer: r`$-3<x<3$`,
             steps: [
               {
@@ -2045,6 +2235,16 @@ export const alatz: ExerciseGroup[] = [
             id: 'E27.a',
             kind: 'L2',
             label: r`תנאי לכל שורש ולכל מכנה`,
+            graph: {
+              x: [-6, 4],
+              marks: [
+                { from: -4, to: Infinity, label: r`3x+12\ge 0`, tone: 'a', closed: true },
+                { from: -Infinity, to: 0.5, label: r`4x-2\ne 0`, tone: 'b' },
+                { from: 0.5, to: Infinity, tone: 'b' },
+                { from: -4, to: 0.5, label: r`x\ge -4`, closed: true },
+                { from: 0.5, to: Infinity, label: r`x\ne\tfrac12` },
+              ],
+            },
             answer: r`$x\ge -4$ וגם $x\ne\tfrac12$`,
             steps: [
               {
@@ -2078,6 +2278,14 @@ export const alatz: ExerciseGroup[] = [
             id: 'E28.a',
             kind: 'L2',
             label: r`תחום הגדרה + ערך מוחלט גדול`,
+            graph: {
+              x: [-6, 10],
+              marks: [
+                { from: -Infinity, to: -3, label: r`x\le -3`, closed: true },
+                { from: 7, to: Infinity, label: r`x\ge 7`, closed: true },
+                { from: -3, to: 7, tone: 'out' },
+              ],
+            },
             answer: r`$x\le -3$ או $x\ge 7$`,
             steps: [
               {
@@ -2810,6 +3018,12 @@ export const alatz: ExerciseGroup[] = [
             id: 'E53.a',
             kind: 'L2',
             label: r`בסיס חיובי`,
+            graph: {
+              x: [-0.5, 3], y: [-1, 4],
+              curves: [{ f: x => 2 * x * x - 5 * x + 3, label: r`y=2x^2-5x+3`, at: 2.5, side: 'below' }],
+              points: [{ x: 1, y: 0, label: r`1`, side: 'above' }, { x: 1.5, y: 0, label: r`\tfrac32`, side: 'above' }],
+              marks: [{ from: -Infinity, to: 1, label: r`x<1` }, { from: 1.5, to: Infinity, label: r`x>\tfrac32` }, { from: 1, to: 1.5, tone: 'out' }],
+            },
             answer: r`$x<1$ או $x>\tfrac32$`,
             steps: [
               {
@@ -2848,6 +3062,13 @@ export const alatz: ExerciseGroup[] = [
             id: 'E54.a',
             kind: 'L3',
             label: r`בסיס גדול מ־1`,
+            graph: {
+              x: [-6, 3],
+              marks: [
+                { from: -3, to: Infinity, label: r`3x+5\ge 2x+2`, tone: 'a', closed: true },
+                { from: -3, to: Infinity, label: r`x\ge -3`, closed: true },
+              ],
+            },
             answer: r`$x\ge -3$`,
             steps: [
               { t: r`מביאים לאותו בסיס: $9^{x+1}=(3^2)^{x+1}=3^{2x+2}$.`, refs: ['L2.matchbase', 'L2.powrules'] },
@@ -2866,6 +3087,13 @@ export const alatz: ExerciseGroup[] = [
             id: 'E55.a',
             kind: 'L3',
             label: r`בסיס גדול מ־1`,
+            graph: {
+              x: [-4, 3],
+              marks: [
+                { from: -1, to: Infinity, label: r`4x-2>-3x-9`, tone: 'a' },
+                { from: -1, to: Infinity, label: r`x>-1` },
+              ],
+            },
             answer: r`$x>-1$`,
             steps: [
               { t: r`בסיס 5: $25=5^2$ ו־$\tfrac1{125}=5^{-3}$. אגף שמאל $5^{4x-2}$, אגף ימין $5^{-3x-9}$.`, refs: ['L2.matchbase', 'L2.powmeaning', 'L2.powrules'] },
@@ -2884,6 +3112,13 @@ export const alatz: ExerciseGroup[] = [
             id: 'E56.a',
             kind: 'L3',
             label: r`בסיס גדול מ־1`,
+            graph: {
+              x: [0, 8],
+              marks: [
+                { from: 4, to: Infinity, label: r`8-2x<0`, tone: 'a' },
+                { from: 4, to: Infinity, label: r`x>4` },
+              ],
+            },
             answer: r`$x>4$`,
             steps: [
               { t: r`כותבים את 1 כחזקה של 3: $1=3^0$.`, refs: ['L2.powmeaning', 'L2.matchbase'] },
@@ -2902,6 +3137,12 @@ export const alatz: ExerciseGroup[] = [
             id: 'E57.a',
             kind: 'L3',
             label: r`בסיס בין 0 ל־1`,
+            graph: {
+              x: [-3, 4], y: [-3, 6],
+              curves: [{ f: x => x * x - x - 2, label: r`y=x^2-x-2`, at: 3.3, side: 'below' }],
+              points: [{ x: -1, y: 0, label: r`-1`, side: 'above' }, { x: 2, y: 0, label: r`2`, side: 'above' }],
+              marks: [{ from: -Infinity, to: -1, label: r`x<-1` }, { from: 2, to: Infinity, label: r`x>2` }, { from: -1, to: 2, tone: 'out' }],
+            },
             answer: r`$x<-1$ או $x>2$`,
             steps: [
               { t: r`אותו בסיס: $0.25=0.5^2$.`, refs: ['L2.matchbase'] },
@@ -2921,6 +3162,17 @@ export const alatz: ExerciseGroup[] = [
             id: 'E58.a',
             kind: 'L3',
             label: r`בסיס תלוי ב־$x$ — שלושה מקרים`,
+            graph: {
+              x: [-2, 6],
+              marks: [
+                { from: 0, to: 1, label: r`0<x<1:\ \text{הופך}`, tone: 'a' },
+                { from: 1, to: Infinity, label: r`x>1:\ \text{נשמר}`, tone: 'b' },
+                { from: 0, to: 1, label: r`0<x<1` },
+                { from: 3, to: Infinity, label: r`x>3` },
+                { from: -Infinity, to: 0, tone: 'out' },
+                { from: 1, to: 3, tone: 'out' },
+              ],
+            },
             answer: r`$0<x<1$ או $x>3$`,
             steps: [
               { t: r`<b>תחום הגדרה:</b> הבסיס חיובי, $x>0$.`, refs: ['L3.expvarbase'] },
@@ -2958,6 +3210,12 @@ export const alatz: ExerciseGroup[] = [
             id: 'E59.a',
             kind: 'L3',
             label: r`ארגומנט חיובי`,
+            graph: {
+              x: [-2, 5], y: [-3, 6],
+              curves: [{ f: x => x * x - 3 * x, label: r`y=x^2-3x`, at: 4.3, side: 'below' }],
+              points: [{ x: 0, y: 0, label: r`0`, side: 'above' }, { x: 3, y: 0, label: r`3`, side: 'above' }],
+              marks: [{ from: -Infinity, to: 0, label: r`x<0` }, { from: 3, to: Infinity, label: r`x>3` }, { from: 0, to: 3, tone: 'out' }],
+            },
             answer: r`$x<0$ או $x>3$`,
             steps: [
               { t: r`הארגומנט חיובי: $x^2-3x>0 \Rightarrow x(x-3)>0$.`, refs: ['L3.logdomain'] },
@@ -2976,6 +3234,12 @@ export const alatz: ExerciseGroup[] = [
             id: 'E60.a',
             kind: 'L3',
             label: r`ארגומנט חיובי`,
+            graph: {
+              x: [-4, 5], y: [-6, 8],
+              curves: [{ f: x => -x * x + x + 6, label: r`y=-x^2+x+6`, at: -2.8, side: 'below' }],
+              points: [{ x: -2, y: 0, label: r`-2`, side: 'below' }, { x: 3, y: 0, label: r`3`, side: 'below' }],
+              marks: [{ from: -2, to: 3, label: r`-2<x<3` }, { from: -Infinity, to: -2, tone: 'out' }, { from: 3, to: Infinity, tone: 'out' }],
+            },
             answer: r`$-2<x<3$`,
             steps: [
               { t: r`$-x^2+x+6>0$. כופלים ב־$-1$ והופכים כיוון: $x^2-x-6<0$.`, refs: ['L3.logdomain', 'L1.neg'] },
@@ -2994,6 +3258,14 @@ export const alatz: ExerciseGroup[] = [
             id: 'E61.a',
             kind: 'L3',
             label: r`ארגומנט חיובי`,
+            graph: {
+              x: [-3, 5],
+              marks: [
+                { from: -Infinity, to: 0, label: r`x<0` },
+                { from: 2, to: Infinity, label: r`x>2` },
+                { from: 0, to: 2, tone: 'out' },
+              ],
+            },
             answer: r`$x<0$ או $x>2$`,
             steps: [
               { t: r`$\dfrac{x}{x-2}>0$: נקודות הבדיקה $x=0$ (מונה) ו־$x=2$ (מכנה).`, refs: ['L3.logdomain', 'L1.rational'] },
@@ -3012,6 +3284,16 @@ export const alatz: ExerciseGroup[] = [
             id: 'E62.a',
             kind: 'L3',
             label: r`ארגומנט חיובי ומכנה שונה מאפס`,
+            graph: {
+              x: [1, 7],
+              marks: [
+                { from: 3, to: Infinity, label: r`x-3>0`, tone: 'a' },
+                { from: -Infinity, to: 4, label: r`x-3\ne 1`, tone: 'b' },
+                { from: 4, to: Infinity, tone: 'b' },
+                { from: 3, to: 4, label: r`3<x<4` },
+                { from: 4, to: Infinity, label: r`x>4` },
+              ],
+            },
             answer: r`$x>3$, $x\ne 4$`,
             steps: [
               { t: r`ארגומנט חיובי: $x-3>0 \Rightarrow x>3$.`, refs: ['L3.logdomain'] },
@@ -3030,6 +3312,14 @@ export const alatz: ExerciseGroup[] = [
             id: 'E63.a',
             kind: 'L3',
             label: r`שרשרת`,
+            graph: {
+              x: [0, 6],
+              marks: [
+                { from: 2, to: Infinity, label: r`x-2>0`, tone: 'a' },
+                { from: 3, to: Infinity, label: r`x-2\ge 1`, tone: 'b', closed: true },
+                { from: 3, to: Infinity, label: r`x\ge 3`, closed: true },
+              ],
+            },
             answer: r`$x\ge 3$`,
             steps: [
               { t: r`בתוך השורש אי־שלילי: $\log_3(x-2)\ge 0$. כותבים $0=\log_3 1$.`, refs: ['L2.domain', 'L3.numaslog'] },
@@ -3453,7 +3743,14 @@ export const alatz: ExerciseGroup[] = [
         id: 'E103',
         num: r`8א`,
         prob: r`$\log_5(2x-7)>\log_5(x+2)$`,
-        sols: [{ id: 'E103.a', kind: 'L3', label: r`שרשרת`, answer: r`$x>9$`, steps: [
+        sols: [{ id: 'E103.a', kind: 'L3', label: r`שרשרת`, graph: {
+              x: [0, 14],
+              marks: [
+                { from: 3.5, to: Infinity, label: r`x>\tfrac72`, tone: 'a' },
+                { from: 9, to: Infinity, label: r`2x-7>x+2`, tone: 'b' },
+                { from: 9, to: Infinity, label: r`x>9` },
+              ],
+            }, answer: r`$x>9$`, steps: [
           { t: r`בסיס $5>1$, הכיוון נשמר, והארגומנט הקטן חיובי: $2x-7>x+2>0$.`, refs: ['L3.chain'] },
           { t: r`$2x-7>x+2 \Rightarrow x>9$; $x+2>0 \Rightarrow x>-2$. החיתוך: $x>9$.`, refs: ['L1.andor'] },
         ], math: [r`$$2x-7>x+2>0$$`, r`$$x>9,\quad x>-2$$`, r`$$x>9$$`] }],
@@ -3462,7 +3759,16 @@ export const alatz: ExerciseGroup[] = [
         id: 'E104',
         num: r`8ב`,
         prob: r`$\log_7(x^2-1)>\log_7(2x+14)$`,
-        sols: [{ id: 'E104.a', kind: 'L3', label: r`שרשרת`, answer: r`$-7<x<-3$ או $x>5$`, steps: [
+        sols: [{ id: 'E104.a', kind: 'L3', label: r`שרשרת`, graph: {
+              x: [-10, 8],
+              marks: [
+                { from: -7, to: Infinity, label: r`x>-7`, tone: 'a' },
+                { from: -Infinity, to: -3, label: r`x<-3`, tone: 'b' },
+                { from: 5, to: Infinity, label: r`x>5`, tone: 'b' },
+                { from: -7, to: -3, label: r`-7<x<-3` },
+                { from: 5, to: Infinity, label: r`x>5` },
+              ],
+            }, answer: r`$-7<x<-3$ או $x>5$`, steps: [
           { t: r`בסיס $7>1$: $x^2-1>2x+14>0$.`, refs: ['L3.chain'] },
           { t: r`החלק הראשון: $x^2-2x-15>0 \Rightarrow (x-5)(x+3)>0 \Rightarrow x<-3$ או $x>5$.`, refs: ['L1.sumprod', 'L1.quadineq'] },
           { t: r`החלק השני: $2x+14>0 \Rightarrow x>-7$. חיתוך על ציר המספרים: $-7<x<-3$ או $x>5$.`, refs: ['L1.andor'] },
@@ -3472,7 +3778,14 @@ export const alatz: ExerciseGroup[] = [
         id: 'E105',
         num: r`8ג`,
         prob: r`$\log_3(8-x)\le 2$`,
-        sols: [{ id: 'E105.a', kind: 'L3', label: r`מספר כלוג ושרשרת`, answer: r`$-1\le x<8$`, steps: [
+        sols: [{ id: 'E105.a', kind: 'L3', label: r`מספר כלוג ושרשרת`, graph: {
+              x: [-4, 10],
+              marks: [
+                { from: -Infinity, to: 8, label: r`8-x>0`, tone: 'a' },
+                { from: -1, to: Infinity, label: r`8-x\le 9`, tone: 'b', closed: true },
+                { from: -1, to: 8, label: r`-1\le x<8` },
+              ],
+            }, answer: r`$-1\le x<8$`, steps: [
           { t: r`$2=\log_3 9$, ולכן $\log_3(8-x)\le\log_3 9$.`, refs: ['L3.numaslog'] },
           { t: r`בסיס $3>1$: $0<8-x\le 9$. משמאל $x<8$, מימין $x\ge-1$.`, refs: ['L3.chain'] },
         ], math: [r`$$\log_3(8-x)\le\log_3 9$$`, r`$$0<8-x\le 9$$`, r`$$-1\le x<8$$`] }],
@@ -3481,7 +3794,14 @@ export const alatz: ExerciseGroup[] = [
         id: 'E106',
         num: r`8ד`,
         prob: r`$\log_{0.2}(5x-5)>\log_{0.2}(x^2+4)$`,
-        sols: [{ id: 'E106.a', kind: 'L3', label: r`שרשרת, בסיס בין 0 ל־1`, answer: r`$x>1$`, steps: [
+        sols: [{ id: 'E106.a', kind: 'L3', label: r`שרשרת, בסיס בין 0 ל־1`, graph: {
+              x: [-2, 5],
+              marks: [
+                { from: 1, to: Infinity, label: r`5x-5>0`, tone: 'a' },
+                { from: -Infinity, to: Infinity, label: r`x^2-5x+9>0\ \text{תמיד}`, tone: 'b' },
+                { from: 1, to: Infinity, label: r`x>1` },
+              ],
+            }, answer: r`$x>1$`, steps: [
           { t: r`בסיס $0<0.2<1$ — הופכים כיוון, והארגומנט הקטן חיובי: $0<5x-5<x^2+4$.`, refs: ['L3.chain', 'L3.loglt1'] },
           { t: r`משמאל: $x>1$. מימין: $x^2-5x+9>0$, $\Delta=25-36<0$ והאיבר המוביל חיובי — נכון לכל $x$.`, refs: ['L1.disc', 'L1.quadineq'] },
         ], math: [r`$$0<5x-5<x^2+4$$`, r`$$x>1,\qquad x^2-5x+9>0\ \text{תמיד}$$`, r`$$x>1$$`] }],
@@ -3490,7 +3810,17 @@ export const alatz: ExerciseGroup[] = [
         id: 'E107',
         num: r`8ה`,
         prob: r`$\log_x(3x)>\log_x(2x+3)$`,
-        sols: [{ id: 'E107.a', kind: 'L3', label: r`בסיס תלוי ב־$x$ — מקרים`, answer: r`$0<x<1$ או $x>3$`, steps: [
+        sols: [{ id: 'E107.a', kind: 'L3', label: r`בסיס תלוי ב־$x$ — מקרים`, graph: {
+              x: [-1, 6],
+              marks: [
+                { from: 0, to: 1, label: r`0<x<1:\ \text{הופך}`, tone: 'a' },
+                { from: 1, to: Infinity, label: r`x>1:\ \text{נשמר}`, tone: 'b' },
+                { from: 0, to: 1, label: r`0<x<1` },
+                { from: 3, to: Infinity, label: r`x>3` },
+                { from: -Infinity, to: 0, tone: 'out' },
+                { from: 1, to: 3, tone: 'out' },
+              ],
+            }, answer: r`$0<x<1$ או $x>3$`, steps: [
           { t: r`<b>תחום הגדרה:</b> בסיס $0<x\ne1$; ארגומנטים $3x>0$ ו־$2x+3>0$ — מתקיימים כש־$x>0$.`, refs: ['L3.logdomain', 'L3.expvarbase'] },
           { t: r`<b>מקרה I — $x>1$:</b> הפונקציה עולה, הכיוון נשמר: $3x>2x+3 \Rightarrow x>3$. עם $x>1$: $x>3$.`, refs: ['L3.loggt1', 'L3.logineq'] },
           { t: r`<b>מקרה II — $0<x<1$:</b> הפונקציה יורדת, הופכים: $3x<2x+3 \Rightarrow x<3$. עם $0<x<1$: $0<x<1$.`, refs: ['L3.loglt1', 'L3.logineq'] },
