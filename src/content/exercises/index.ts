@@ -8,6 +8,7 @@ import { logs } from './general/logs';
 
 /**
  * Every exercise group, in sidebar order: for each lesson the אלצ booklet first, then the general booklet.
- * Each file owns a block of ids (see its header) so files can grow independently.
+ * Each file owns a thousand-block of ids so files can grow independently: alatz E1–E999 / G1–G99, then
+ * equations E1000+ / G100+, higher E2000+ / G200+, inequalities E3000+ / G300+, exponential E4000+ / G400+, logs E5000+ / G500+.
  */
 export const groups: ExerciseGroup[] = [...alatz, ...equations, ...higher, ...inequalities, ...exponential, ...logs];

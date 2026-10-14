@@ -5,11 +5,11 @@ const r = String.raw;
 
 /**
  * General booklet, chapter 7: irrational equations and equations of degree 3 and more, assigned at lesson 1.
- * Ids: E300–E399, G25–G29. Printed pages 55–57 are PDF pages 54–56; the booklet's printed answers were checked against every solution.
+ * Ids: E2000–E2999, G200–G299. Printed pages 55–57 are PDF pages 54–56; the booklet's printed answers were checked against every solution.
  */
 export const higher: ExerciseGroup[] = [
   {
-    id: 'G25',
+    id: 'G200',
     lesson: 'L1',
     homework: 'L1',
     title: r`משוואות אי־רציונליות`,
@@ -17,12 +17,12 @@ export const higher: ExerciseGroup[] = [
     page: 54,
     ex: [
       {
-        id: 'E300',
+        id: 'E2000',
         num: r`1`,
         prob: r`$\sqrt{9-x}=2$`,
         sols: [
           {
-            id: 'E300.a',
+            id: 'E2000.a',
             kind: 'L1',
             label: r`העלאה בריבוע`,
             answer: r`$x=5$`,
@@ -42,12 +42,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E301',
+        id: 'E2001',
         num: r`2`,
         prob: r`$\sqrt{3x-5}=\sqrt{x+11}$`,
         sols: [
           {
-            id: 'E301.a',
+            id: 'E2001.a',
             kind: 'L1',
             label: r`השוואת הביטויים שבתוך השורשים`,
             answer: r`$x=8$`,
@@ -66,12 +66,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E302',
+        id: 'E2002',
         num: r`3`,
         prob: r`$\sqrt{x^2-23}=\sqrt{85-2x^2}$`,
         sols: [
           {
-            id: 'E302.a',
+            id: 'E2002.a',
             kind: 'L1',
             label: r`השוואת הביטויים שבתוך השורשים`,
             answer: r`$x=6$ או $x=-6$`,
@@ -95,12 +95,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E303',
+        id: 'E2003',
         num: r`4`,
         prob: r`$3x-2=\sqrt{6-5x}$`,
         sols: [
           {
-            id: 'E303.a',
+            id: 'E2003.a',
             kind: 'L1',
             label: r`ריבוע ובדיקת סימן האגף`,
             answer: r`$x=1$`,
@@ -128,12 +128,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E304',
+        id: 'E2004',
         num: r`5`,
         prob: r`$\sqrt{x+4}=8-x$`,
         sols: [
           {
-            id: 'E304.a',
+            id: 'E2004.a',
             kind: 'L1',
             label: r`ריבוע ובדיקת סימן האגף`,
             answer: r`$x=5$`,
@@ -160,12 +160,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E305',
+        id: 'E2005',
         num: r`6`,
         prob: r`$2\sqrt{5x-1}=x+4$`,
         sols: [
           {
-            id: 'E305.a',
+            id: 'E2005.a',
             kind: 'L1',
             graph: {
               x: [-5, 3],
@@ -200,12 +200,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E306',
+        id: 'E2006',
         num: r`7`,
         prob: r`$2\sqrt{x(x-4)}=\sqrt{14x-2x^2}$`,
         sols: [
           {
-            id: 'E306.a',
+            id: 'E2006.a',
             kind: 'L1',
             graph: {
               x: [-2, 9],
@@ -242,12 +242,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E307',
+        id: 'E2007',
         num: r`8`,
         prob: r`$2x-\sqrt{9x+1}=6$`,
         sols: [
           {
-            id: 'E307.a',
+            id: 'E2007.a',
             kind: 'L1',
             label: r`בידוד השורש וריבוע`,
             answer: r`$x=7$`,
@@ -275,12 +275,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E308',
+        id: 'E2008',
         num: r`9`,
         prob: r`$\sqrt{5x^2+2x+4}=3x-4$`,
         sols: [
           {
-            id: 'E308.a',
+            id: 'E2008.a',
             kind: 'L1',
             label: r`ריבוע ובדיקת סימן האגף`,
             answer: r`$x=6$`,
@@ -307,12 +307,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E309',
+        id: 'E2009',
         num: r`10`,
         prob: r`$x+5=\sqrt{3x^2+7x-10}$`,
         sols: [
           {
-            id: 'E309.a',
+            id: 'E2009.a',
             kind: 'L1',
             label: r`ריבוע ובדיקת סימן האגף`,
             answer: r`$x=5$ או $x=-3.5$`,
@@ -339,12 +339,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E310',
+        id: 'E2010',
         num: r`11`,
         prob: r`$\sqrt{3x^2+9x-14}-x=2$`,
         sols: [
           {
-            id: 'E310.a',
+            id: 'E2010.a',
             kind: 'L1',
             label: r`בידוד השורש וריבוע`,
             answer: r`$x=2$`,
@@ -371,12 +371,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E311',
+        id: 'E2011',
         num: r`12`,
         prob: r`$\sqrt{2x+1}=\sqrt{x-3}+2$`,
         sols: [
           {
-            id: 'E311.a',
+            id: 'E2011.a',
             kind: 'L1',
             label: r`ריבוע פעמיים`,
             answer: r`$x=4$ או $x=12$`,
@@ -404,12 +404,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E312',
+        id: 'E2012',
         num: r`13`,
         prob: r`$\sqrt{3x+1}-\sqrt{4x+5}+\sqrt{x-4}=0$`,
         sols: [
           {
-            id: 'E312.a',
+            id: 'E2012.a',
             kind: 'L1',
             label: r`שורש אחד מול שניים`,
             answer: r`$x=5$`,
@@ -437,12 +437,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E313',
+        id: 'E2013',
         num: r`14`,
         prob: r`$\sqrt{2x-1}-\sqrt{x}=2$`,
         sols: [
           {
-            id: 'E313.a',
+            id: 'E2013.a',
             kind: 'L1',
             label: r`ריבוע פעמיים`,
             answer: r`$x=25$`,
@@ -469,12 +469,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E314',
+        id: 'E2014',
         num: r`15`,
         prob: r`$\sqrt{x+4}+\sqrt{2x-9}=4$`,
         sols: [
           {
-            id: 'E314.a',
+            id: 'E2014.a',
             kind: 'L1',
             label: r`בידוד שורש וריבוע פעמיים`,
             answer: r`$x=5$`,
@@ -501,12 +501,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E315',
+        id: 'E2015',
         num: r`16`,
         prob: r`$\sqrt{3x+1}+\sqrt{5-5x}-\sqrt{5x-1}=0$`,
         sols: [
           {
-            id: 'E315.a',
+            id: 'E2015.a',
             kind: 'L1',
             graph: {
               x: [-1, 2],
@@ -545,7 +545,7 @@ export const higher: ExerciseGroup[] = [
     ],
   },
   {
-    id: 'G26',
+    id: 'G201',
     lesson: 'L1',
     homework: 'L1',
     title: r`משוואות ממעלה שלישית ויותר`,
@@ -553,12 +553,12 @@ export const higher: ExerciseGroup[] = [
     page: 55,
     ex: [
       {
-        id: 'E316',
+        id: 'E2016',
         num: r`1`,
         prob: r`$x^3+4x^2=0$`,
         sols: [
           {
-            id: 'E316.g',
+            id: 'E2016.g',
             kind: 'generic',
             label: r`הוצאת גורם משותף`,
             answer: r`$x=0$ או $x=-4$`,
@@ -578,12 +578,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E317',
+        id: 'E2017',
         num: r`2`,
         prob: r`$x^5+x^4=0$`,
         sols: [
           {
-            id: 'E317.g',
+            id: 'E2017.g',
             kind: 'generic',
             label: r`הוצאת גורם משותף`,
             answer: r`$x=0$ או $x=-1$`,
@@ -602,12 +602,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E318',
+        id: 'E2018',
         num: r`3`,
         prob: r`$-x^4+81=0$`,
         sols: [
           {
-            id: 'E318.g',
+            id: 'E2018.g',
             kind: 'generic',
             label: r`הפרש ריבועים`,
             answer: r`$x=3$ או $x=-3$`,
@@ -626,12 +626,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E319',
+        id: 'E2019',
         num: r`4`,
         prob: r`$8x^5+8x=0$`,
         sols: [
           {
-            id: 'E319.g',
+            id: 'E2019.g',
             kind: 'generic',
             label: r`הוצאת גורם משותף`,
             answer: r`$x=0$`,
@@ -650,12 +650,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E320',
+        id: 'E2020',
         num: r`5`,
         prob: r`$x^3-6x^2+10x=0$`,
         sols: [
           {
-            id: 'E320.a',
+            id: 'E2020.a',
             kind: 'L1',
             label: r`גורם משותף + דיסקרימיננטה`,
             answer: r`$x=0$`,
@@ -674,12 +674,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E321',
+        id: 'E2021',
         num: r`6`,
         prob: r`$4x^3-12x^2+9x=0$`,
         sols: [
           {
-            id: 'E321.g',
+            id: 'E2021.g',
             kind: 'generic',
             label: r`גורם משותף + ריבוע של הפרש`,
             answer: r`$x=0$ או $x=1\tfrac12$`,
@@ -702,12 +702,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E322',
+        id: 'E2022',
         num: r`7`,
         prob: r`$\dfrac{2x^3-5x^2}{2x-5}=4$`,
         sols: [
           {
-            id: 'E322.g',
+            id: 'E2022.g',
             kind: 'generic',
             label: r`צמצום אחרי הוצאת גורם`,
             answer: r`$x=2$ או $x=-2$`,
@@ -731,12 +731,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E323',
+        id: 'E2023',
         num: r`8`,
         prob: r`$\dfrac{x^3+x^2}{x+1}=x+20$`,
         sols: [
           {
-            id: 'E323.a',
+            id: 'E2023.a',
             kind: 'L1',
             label: r`צמצום + סכום ומכפלה`,
             answer: r`$x=5$ או $x=-4$`,
@@ -759,12 +759,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E324',
+        id: 'E2024',
         num: r`9`,
         prob: r`$\dfrac{x^3-4x^2}{x-4}=x+12$`,
         sols: [
           {
-            id: 'E324.a',
+            id: 'E2024.a',
             kind: 'L1',
             label: r`צמצום + סכום ומכפלה`,
             answer: r`$x=-3$`,
@@ -788,12 +788,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E325',
+        id: 'E2025',
         num: r`10`,
         prob: r`$\dfrac{3x^3-48x}{x^2-4x}=x^2+8$`,
         sols: [
           {
-            id: 'E325.a',
+            id: 'E2025.a',
             kind: 'L1',
             label: r`פירוק מונה ומכנה`,
             answer: r`$x=-1$`,
@@ -816,12 +816,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E326',
+        id: 'E2026',
         num: r`11`,
         prob: r`$\dfrac{x^4-9x^2}{x^2-4}=2x^2$`,
         sols: [
           {
-            id: 'E326.g',
+            id: 'E2026.g',
             kind: 'generic',
             label: r`כפל במכנה והוצאת גורם`,
             answer: r`$x=0$`,
@@ -844,12 +844,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E327',
+        id: 'E2027',
         num: r`12`,
         prob: r`$\dfrac{x^3-2x^2}{x-2}=4x-4$`,
         sols: [
           {
-            id: 'E327.g',
+            id: 'E2027.g',
             kind: 'generic',
             label: r`צמצום ובדיקת התחום`,
             answer: r`אין פתרון`,
@@ -874,7 +874,7 @@ export const higher: ExerciseGroup[] = [
     ],
   },
   {
-    id: 'G27',
+    id: 'G202',
     lesson: 'L1',
     homework: 'L1',
     title: r`משוואות — הצבה, שורשים ומערכות`,
@@ -882,12 +882,12 @@ export const higher: ExerciseGroup[] = [
     page: 56,
     ex: [
       {
-        id: 'E328',
+        id: 'E2028',
         num: r`1`,
         prob: r`$\dfrac{x^2+1}{x-4}-\dfrac{x^2-1}{x+3}=23$`,
         sols: [
           {
-            id: 'E328.g',
+            id: 'E2028.g',
             kind: 'generic',
             label: r`כפל במכנה המשותף`,
             answer: r`$x=5$ או $x=-\tfrac{55}{16}$`,
@@ -911,12 +911,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E329',
+        id: 'E2029',
         num: r`2`,
         prob: r`$\dfrac{x^2+x-5}{x}+\dfrac{3x}{x^2+x-5}+4=0$`,
         sols: [
           {
-            id: 'E329.a',
+            id: 'E2029.a',
             kind: 'L1',
             label: r`הצבה $t$ והופכי`,
             answer: r`$x=1$, $x=-5$, $x=-1+\sqrt6$ או $x=-1-\sqrt6$`,
@@ -944,12 +944,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E330',
+        id: 'E2030',
         num: r`3`,
         prob: r`$\dfrac{x^2+1}{x}+\dfrac{x}{x^2+1}=2.9$`,
         sols: [
           {
-            id: 'E330.a',
+            id: 'E2030.a',
             kind: 'L1',
             label: r`הצבה $t$ והופכי`,
             answer: r`$x=2$ או $x=\tfrac12$`,
@@ -976,12 +976,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E331',
+        id: 'E2031',
         num: r`4`,
         prob: r`$\dfrac{21}{x^2-4x+10}-x^2+4x=6$`,
         sols: [
           {
-            id: 'E331.a',
+            id: 'E2031.a',
             kind: 'L1',
             label: r`הצבה $t=x^2-4x$`,
             answer: r`$x=1$ או $x=3$`,
@@ -1008,12 +1008,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E332',
+        id: 'E2032',
         num: r`5`,
         prob: r`$\left(\dfrac{x^2+6}{x^2-4}\right)^2=\left(\dfrac{5x}{4-x^2}\right)^2$`,
         sols: [
           {
-            id: 'E332.a',
+            id: 'E2032.a',
             kind: 'L1',
             label: r`ריבועים שווים — בסיסים שווים או נגדיים`,
             answer: r`$x=3$ או $x=-3$`,
@@ -1037,12 +1037,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E333',
+        id: 'E2033',
         num: r`6`,
         prob: r`$\sqrt{x^3+8}+\sqrt[4]{x^3+8}=6$`,
         sols: [
           {
-            id: 'E333.a',
+            id: 'E2033.a',
             kind: 'L1',
             label: r`הצבה $t=\sqrt[4]{x^3+8}$`,
             answer: r`$x=2$`,
@@ -1065,12 +1065,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E334',
+        id: 'E2034',
         num: r`7`,
         prob: r`$x^2-4x-6=\sqrt{2x^2-8x+12}$`,
         sols: [
           {
-            id: 'E334.a',
+            id: 'E2034.a',
             kind: 'L1',
             label: r`הצבה $t=x^2-4x$ וריבוע`,
             answer: r`$x=6$ או $x=-2$`,
@@ -1093,12 +1093,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E335',
+        id: 'E2035',
         num: r`8`,
         prob: r`$\begin{cases}x^3+y^3=35\\ x+y=5\end{cases}$`,
         sols: [
           {
-            id: 'E335.a',
+            id: 'E2035.a',
             kind: 'L1',
             label: r`סכום חזקות שלישיות דרך סכום ומכפלה`,
             answer: r`$(2,3)$ או $(3,2)$`,
@@ -1122,12 +1122,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E336',
+        id: 'E2036',
         num: r`9`,
         prob: r`$\begin{cases}\dfrac xy-\dfrac yx=\dfrac56\\[6pt] x^2-y^2=5\end{cases}$`,
         sols: [
           {
-            id: 'E336.g',
+            id: 'E2036.g',
             kind: 'generic',
             label: r`מכנה משותף ושימוש במשוואה השנייה`,
             answer: r`$(3,2)$ או $(-3,-2)$`,
@@ -1150,12 +1150,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E337',
+        id: 'E2037',
         num: r`10`,
         prob: r`$\begin{cases}x^2y^3=16\\ x^3y^2=2\end{cases}$`,
         sols: [
           {
-            id: 'E337.g',
+            id: 'E2037.g',
             kind: 'generic',
             label: r`כפל וחילוק המשוואות`,
             answer: r`$\left(\tfrac12,\,4\right)$`,
@@ -1179,12 +1179,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E338',
+        id: 'E2038',
         num: r`11`,
         prob: r`$\begin{cases}x^2+xy+y^2=91\\ x+\sqrt{xy}+y=13\end{cases}$ &nbsp; (רמז: $t=x+y$)`,
         sols: [
           {
-            id: 'E338.a',
+            id: 'E2038.a',
             kind: 'L1',
             label: r`הצבה $t=x+y$, $s=\sqrt{xy}$`,
             answer: r`$(9,1)$ או $(1,9)$`,
@@ -1207,12 +1207,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E339',
+        id: 'E2039',
         num: r`12`,
         prob: r`$\begin{cases}\sqrt{\dfrac yx}-2\sqrt{\dfrac xy}=1\\[8pt] \sqrt{5x+y}+\sqrt{5x-y}=4\end{cases}$`,
         sols: [
           {
-            id: 'E339.a',
+            id: 'E2039.a',
             kind: 'L1',
             label: r`הצבה $u=\sqrt{y/x}$`,
             answer: r`$(1,4)$`,
@@ -1235,12 +1235,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E340',
+        id: 'E2040',
         num: r`13`,
         prob: r`$\begin{cases}\sqrt[4]{x+y}+\sqrt[4]{x-y}=4\\ \sqrt{x+y}-\sqrt{x-y}=8\end{cases}$`,
         sols: [
           {
-            id: 'E340.g',
+            id: 'E2040.g',
             kind: 'generic',
             label: r`הצבה $a=\sqrt[4]{x+y},\ b=\sqrt[4]{x-y}$`,
             answer: r`$(41,40)$`,
@@ -1263,12 +1263,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E341',
+        id: 'E2041',
         num: r`14`,
         prob: r`$\begin{cases}x-y=8a^2\\ \sqrt x+\sqrt y=4a\end{cases}$`,
         sols: [
           {
-            id: 'E341.g',
+            id: 'E2041.g',
             kind: 'generic',
             label: r`הפרש ריבועים של שורשים`,
             answer: r`$x=9a^2,\ y=a^2$ (עבור $a\ge 0$)`,
@@ -1292,12 +1292,12 @@ export const higher: ExerciseGroup[] = [
         ],
       },
       {
-        id: 'E342',
+        id: 'E2042',
         num: r`15`,
         prob: r`$\begin{cases}\sqrt{\dfrac{x+y}{2}}+\sqrt{\dfrac{x-y}{3}}=14\\[8pt] \sqrt{\dfrac{x+y}{8}}-\sqrt{\dfrac{x-y}{12}}=3\end{cases}$`,
         sols: [
           {
-            id: 'E342.g',
+            id: 'E2042.g',
             kind: 'generic',
             label: r`הצבה $p,q$ לשורשים`,
             answer: r`$(124,76)$`,
