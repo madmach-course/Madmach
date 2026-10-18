@@ -45,7 +45,12 @@ export function validateCourse(course: Course): string[] {
   const taughtIn = new Map(course.lessons.flatMap(l => l.techniques.map(t => [t.id, l] as const)));
 
   for (const l of course.lessons) {
-    for (const s of l.sections) { math(`${s.id} title`, s.title); math(`${s.id} body`, s.body); }
+    for (const s of l.sections) {
+      math(`${s.id} title`, s.title); math(`${s.id} body`, s.body);
+      const slots = s.body.split('<graph/>').length - 1, drawn = s.graphs?.length ?? 0;
+      if (slots !== drawn) problems.push(`${s.id}: the body has ${slots} <graph/> marker(s) but the section has ${drawn} graph(s)`);
+      s.graphs?.forEach((g, i) => graph(`${s.id} graph ${i + 1}`, g));
+    }
     for (const t of l.techniques) {
       if (!l.sections.some(x => x.id === t.section)) problems.push(`${t.id}: section "${t.section}" is not in lesson ${l.n}`);
       math(`${t.id} title`, t.title); math(`${t.id} rule`, t.rule);

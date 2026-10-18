@@ -132,6 +132,86 @@ export const help: HelpGroup[] = [
         title: r`זווית כפולה`,
         tex: r`\sin2\alpha=2\sin\alpha\cos\alpha,\quad \cos2\alpha=\cos^2\alpha-\sin^2\alpha`,
       },
+      {
+        id: 'H.symm',
+        title: r`זוויות $\pi-\theta$ ו־$\pi+\theta$`,
+        tex: r`\sin(\pi-\theta)=\sin\theta,\ \cos(\pi-\theta)=-\cos\theta,\ \tan(\pi-\theta)=-\tan\theta;\qquad \sin(\pi+\theta)=-\sin\theta,\ \cos(\pi+\theta)=-\cos\theta,\ \tan(\pi+\theta)=\tan\theta`,
+      },
+      {
+        id: 'H.negangle',
+        title: r`זווית נגדית`,
+        tex: r`\cos(-\theta)=\cos\theta,\qquad \sin(-\theta)=-\sin\theta,\qquad \tan(-\theta)=-\tan\theta`,
+      },
+      {
+        id: 'H.period',
+        title: r`מחזוריות`,
+        tex: r`\cos\theta=\cos(\theta\pm2n\pi),\qquad \sin\theta=\sin(\theta\pm2n\pi),\qquad \tan\theta=\tan(\theta\pm n\pi)`,
+      },
+      {
+        id: 'H.cosaddsub',
+        title: r`קוסינוס של סכום / הפרש`,
+        tex: r`\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta`,
+      },
+      {
+        id: 'H.tanaddsub',
+        title: r`טנגנס של סכום / הפרש`,
+        tex: r`\tan(\alpha\pm\beta)=\frac{\tan\alpha\pm\tan\beta}{1\mp\tan\alpha\tan\beta}`,
+      },
+      {
+        id: 'H.sumtoprodsin',
+        title: r`סכום והפרש סינוסים למכפלה`,
+        tex: r`\sin\alpha+\sin\beta=2\sin\frac{\alpha+\beta}2\cos\frac{\alpha-\beta}2,\qquad \sin\alpha-\sin\beta=2\sin\frac{\alpha-\beta}2\cos\frac{\alpha+\beta}2`,
+      },
+      {
+        id: 'H.sumtoprodcos',
+        title: r`סכום והפרש קוסינוסים למכפלה`,
+        tex: r`\cos\alpha+\cos\beta=2\cos\frac{\alpha+\beta}2\cos\frac{\alpha-\beta}2,\qquad \cos\alpha-\cos\beta=-2\sin\frac{\alpha+\beta}2\sin\frac{\alpha-\beta}2`,
+      },
+      {
+        id: 'H.cos2',
+        title: r`קוסינוס זווית כפולה — שתי הצורות הנוספות`,
+        tex: r`\cos2\alpha=2\cos^2\alpha-1=1-2\sin^2\alpha`,
+      },
+      {
+        id: 'H.tan2',
+        title: r`טנגנס זווית כפולה`,
+        tex: r`\tan2\alpha=\frac{2\tan\alpha}{1-\tan^2\alpha}`,
+      },
+    ],
+  },
+  {
+    group: 'טריגונומטריה — זהויות שמודפסות בחוברות התרגילים (אלצ עמ\' 15–17, כללית עמ\' 110)',
+    items: [
+      {
+        id: 'H.cotinv',
+        title: r`קוטנגנס הופכי לטנגנס`,
+        tex: r`\cot\alpha=\frac1{\tan\alpha}`,
+      },
+      {
+        id: 'H.tansq',
+        title: r`אחד ועוד טנגנס בריבוע`,
+        tex: r`1+\tan^2\alpha=\frac1{\cos^2\alpha}`,
+      },
+      {
+        id: 'H.cotsq',
+        title: r`אחד ועוד קוטנגנס בריבוע`,
+        tex: r`1+\cot^2\alpha=\frac1{\sin^2\alpha}`,
+      },
+      {
+        id: 'H.cotaddsub',
+        title: r`קוטנגנס של סכום / הפרש`,
+        tex: r`\cot(\alpha\pm\beta)=\frac{\cot\alpha\cot\beta\mp1}{\cot\beta\pm\cot\alpha}`,
+      },
+      {
+        id: 'H.cot2',
+        title: r`קוטנגנס זווית כפולה`,
+        tex: r`\cot2\alpha=\frac{\cot^2\alpha-1}{2\cot\alpha}`,
+      },
+      {
+        id: 'H.trigeq',
+        title: r`הפתרון הכללי של המשוואות הבסיסיות`,
+        tex: r`\sin x=\sin\alpha:\ x=\alpha+360^\circ k,\ 180^\circ-\alpha+360^\circ k;\quad \cos x=\cos\alpha:\ x=\pm\alpha+360^\circ k;\quad \tan x=\tan\alpha,\ \cot x=\cot\alpha:\ x=\alpha+180^\circ k`,
+      },
     ],
   },
 ];

@@ -13,6 +13,8 @@ export interface Section {
   page: number; // page in the lesson PDF
   title: string;
   body: string;
+  /** The drawings the teacher made in this section, in order: the n-th `<graph/>` in the body shows the n-th one. */
+  graphs?: Graph[];
 }
 
 export interface Technique {

@@ -55,6 +55,25 @@ describe('validateCourse', () => {
     expect(problems[0]).toContain('E1.a');
   });
 
+  test('reports a section whose <graph/> markers do not match its graphs', () => {
+    const c = fixture();
+    c.lessons[0].sections[0].body = '<p>a</p><graph/><p>b</p>';
+    const problems = validateCourse(c);
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain('L1.s1');
+    c.lessons[0].sections[0].graphs = [{ x: [-2, 2], marks: [{ from: 0, to: 1 }] }];
+    expect(validateCourse(c)).toEqual([]);
+  });
+
+  test('checks a section graph like a solution graph, naming the section', () => {
+    const c = fixture();
+    c.lessons[0].sections[0].body = '<p>a</p><graph/>';
+    c.lessons[0].sections[0].graphs = [{ x: [0, 4], y: [0, 4], curves: [{ f: x => x, label: 'y=x', at: 9 }] }];
+    const problems = validateCourse(c);
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain('L1.s1 graph 1');
+  });
+
   test('reports an exercise with no solution', () => {
     const c = fixture();
     c.groups[0].ex[0].sols = [];

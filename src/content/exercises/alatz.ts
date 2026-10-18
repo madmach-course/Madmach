@@ -1,12 +1,36 @@
-import type { ExerciseGroup } from '../types';
+import type { Curve, ExerciseGroup } from '../types';
 
 const r = String.raw;
 const EXERCISES_PDF = '/exercises/course exercises (חוברת מכינת אלצ).pdf';
 
+/* Chapter 5 (page 13): the booklet's drawing of the unit circle, shared by the five questions on it. */
+const D = Math.PI / 180;
+const circle = (): Curve[] => [
+  { f: x => Math.sqrt(1 - x * x), label: r`x^2+y^2=1`, at: -0.55, side: 'above' },
+  { f: x => -Math.sqrt(1 - x * x), label: r`r=1`, at: 0.55, side: 'below' },
+];
+/** The ray OA at `deg` degrees, drawn on from A to B on the tangent line x=1. */
+const rayToTangent = (deg: number, label: string): Curve => {
+  const m = Math.tan(deg * D);
+  return { f: x => (x >= 0 && x <= 1 ? m * x : NaN), label, at: Math.cos(deg * D) / 2, side: 'below', tone: 'b' };
+};
+const UNIT_CIRCLE_FIGURE = {
+  x: [-1.5, 1.5] as [number, number],
+  y: [-1.5, 1.5] as [number, number],
+  curves: [...circle(), rayToTangent(50, r`\alpha`)],
+  points: [
+    { x: 0, y: 0, label: 'O', side: 'below' as const },
+    { x: Math.cos(50 * D), y: Math.sin(50 * D), label: 'A', side: 'right' as const, tone: 'a' as const },
+    { x: Math.cos(50 * D), y: 0, label: 'C', side: 'below' as const },
+    { x: 1, y: 0, label: 'D', side: 'below' as const },
+    { x: 1, y: Math.tan(50 * D), label: 'B', side: 'right' as const, tone: 'a' as const },
+  ],
+};
+
 /**
  * Exercises from the אלצ booklet, grouped by its topic headings and placed under the lesson that teaches each.
  * Ids: E1–E999, G1–G99. `homework` is the lesson whose homework.md assigned the group (chapter 2 at lesson 1 except its
- * last page, chapter 3 equations at lesson 2, chapter 3 inequalities and chapter 4 at lesson 3).
+ * last page, chapter 3 equations at lesson 2, chapter 3 inequalities and chapter 4 at lesson 3, chapter 5 at lesson 4).
  */
 export const alatz: ExerciseGroup[] = [
   {
@@ -3826,6 +3850,319 @@ export const alatz: ExerciseGroup[] = [
           { t: r`<b>מקרה II — $0<x<1$:</b> הפונקציה יורדת, הופכים: $3x<2x+3 \Rightarrow x<3$. עם $0<x<1$: $0<x<1$.`, refs: ['L3.loglt1', 'L3.logineq'] },
           { t: r`מאחדים את המקרים (בסיס 1 אינו בתחום).`, refs: ['L1.andor'] },
         ], math: [r`$$0<x\ne1$$`, r`$$x>1:\quad 3x>2x+3 \;\Rightarrow\; x>3$$`, r`$$0<x<1:\quad 3x<2x+3 \;\Rightarrow\; 0<x<1$$`, r`<p class="eq">$0<x<1$ או $x>3$</p>`] }],
+      },
+    ],
+  },
+  {
+    id: 'G20',
+    lesson: 'L4',
+    homework: 'L4',
+    title: r`מעגל היחידה`,
+    pdf: EXERCISES_PDF,
+    page: 13,
+    ex: [
+      {
+        id: 'E138', num: r`1`, prob: r`מהו אורך רדיוס המעגל?`, graph: UNIT_CIRCLE_FIGURE,
+        sols: [{ id: 'E138.a', kind: 'L4', label: r`מעגל היחידה`, answer: r`$1$: הרדיוס הוא $OD=OA=1$`, steps: [
+          { t: r`המעגל חותך את ציר $x$ בנקודה $D=(1,0)$ ואת ציר $y$ בנקודה $(0,1)$, ולכן המרחק מהמרכז $O$ לכל נקודה עליו הוא $1$: $r=OD=OA=1$.`, refs: ['L4.unitcircle'] },
+        ], math: [r`$$r=OD=OA=1$$`] }],
+      },
+      {
+        id: 'E139', num: r`2`, prob: r`איך מכונה המעגל?`, graph: UNIT_CIRCLE_FIGURE,
+        sols: [{ id: 'E139.a', kind: 'L4', label: r`מעגל היחידה`, answer: r`מעגל היחידה — מעגל שמרכזו בראשית ורדיוסו $1$, משוואתו $x^2+y^2=1$`, steps: [
+          { t: r`מעגל שמרכזו בראשית הצירים $O$ ורדיוסו $1$ נקרא <b>מעגל היחידה</b>. משוואתו $x^2+y^2=1$, ועליו מגדירים את הפונקציות הטריגונומטריות לכל זווית.`, refs: ['L4.unitcircle'] },
+        ], math: [r`$$x^2+y^2=1$$`] }],
+      },
+      {
+        id: 'E140', num: r`3`, prob: r`איזה קטע שווה ל־$\sin\alpha$?`, graph: UNIT_CIRCLE_FIGURE,
+        sols: [{ id: 'E140.a', kind: 'L4', label: r`מול חלקי יתר`, answer: r`$\sin\alpha=AC$ — שיעור ה־$y$ של $A$`, steps: [
+          { t: r`במשולש $OAC$ הזווית $C$ ישרה ($AC$ מאונך לציר $x$), היתר הוא הרדיוס $OA=1$, והניצב שמול $\alpha$ הוא $AC$: $\sin\alpha=\dfrac{AC}{OA}=\dfrac{AC}{1}=AC$.`, refs: ['L4.rightdef'] },
+          { t: r`זהו בדיוק שיעור ה־$y$ של הנקודה $A=(\cos\alpha,\sin\alpha)$ על מעגל היחידה.`, refs: ['L4.unitcircle'] },
+        ], math: [r`$$\sin\alpha=\frac{AC}{OA}=\frac{AC}{1}=AC$$`] }],
+      },
+      {
+        id: 'E141', num: r`4`, prob: r`איזה קטע שווה ל־$\cos\alpha$?`, graph: UNIT_CIRCLE_FIGURE,
+        sols: [{ id: 'E141.a', kind: 'L4', label: r`ליד חלקי יתר`, answer: r`$\cos\alpha=OC$ — שיעור ה־$x$ של $A$`, steps: [
+          { t: r`באותו משולש $OAC$ הניצב שליד $\alpha$ הוא $OC$ והיתר $OA=1$: $\cos\alpha=\dfrac{OC}{OA}=OC$.`, refs: ['L4.rightdef'] },
+          { t: r`זהו שיעור ה־$x$ של הנקודה $A=(\cos\alpha,\sin\alpha)$: $C$ היא ההיטל של $A$ על ציר $x$.`, refs: ['L4.unitcircle'] },
+        ], math: [r`$$\cos\alpha=\frac{OC}{OA}=\frac{OC}{1}=OC$$`] }],
+      },
+      {
+        id: 'E142', num: r`5`, prob: r`איזה קטע שווה ל־$\tan\alpha$?`, graph: UNIT_CIRCLE_FIGURE,
+        sols: [{ id: 'E142.a', kind: 'L4', label: r`הגובה על המשיק`, answer: r`$\tan\alpha=BD$ — הגובה של נקודת החיתוך של הקרן עם המשיק $x=1$`, steps: [
+          { t: r`הישר $BD$ הוא המשיק למעגל בנקודה $D=(1,0)$, ולכן הוא מאונך לציר $x$: במשולש $OBD$ הזווית $D$ ישרה, הניצב שליד $\alpha$ הוא $OD=1$ והניצב שמול $\alpha$ הוא $BD$. לכן $\tan\alpha=\dfrac{BD}{OD}=\dfrac{BD}{1}=BD$.`, refs: ['L4.rightdef', 'L4.tanperiod'] },
+          { t: r`בדיקה דרך המשולש הקטן: $\tan\alpha=\dfrac{AC}{OC}=\dfrac{\sin\alpha}{\cos\alpha}$ — אותו יחס, כי המשולשים $OAC$ ו־$OBD$ דומים.`, refs: ['L4.tanratio'], why: r`הטנגנס הוא יחס, ולכן אפשר לקרוא אותו מכל משולש ישר־זווית עם הזווית $\alpha$; על המשיק $x=1$ הניצב ליד הוא $1$ והיחס הופך לאורך הקטע עצמו.` },
+        ], math: [r`$$\tan\alpha=\frac{BD}{OD}=\frac{BD}{1}=BD$$`, r`$$\tan\alpha=\frac{AC}{OC}=\frac{\sin\alpha}{\cos\alpha}$$`] }],
+      },
+    ],
+  },
+  {
+    id: 'G21',
+    lesson: 'L4',
+    homework: 'L4',
+    title: r`הפוך מעלות לרדיאנים`,
+    pdf: EXERCISES_PDF,
+    page: 15,
+    ex: [
+      {
+        id: 'E143', num: r`1`,
+        prob: r`$15^\circ,\ 30^\circ,\ 45^\circ,\ 75^\circ,\ 150^\circ,\ 180^\circ,\ 210^\circ,\ 300^\circ,\ 450^\circ,\ 720^\circ,\ 2160^\circ,\ -40^\circ,\ -120^\circ,\ -135^\circ,\ -315^\circ$`,
+        sols: [{ id: 'E143.a', kind: 'L4', label: r`כפל ב־$\tfrac{\pi}{180}$`,
+          answer: r`$15^\circ=\tfrac{\pi}{12},\ 30^\circ=\tfrac{\pi}{6},\ 45^\circ=\tfrac{\pi}{4},\ 75^\circ=\tfrac{5\pi}{12},\ 150^\circ=\tfrac{5\pi}{6},\ 180^\circ=\pi,\ 210^\circ=\tfrac{7\pi}{6},\ 300^\circ=\tfrac{5\pi}{3},\ 450^\circ=\tfrac{5\pi}{2},\ 720^\circ=4\pi,\ 2160^\circ=12\pi,\ -40^\circ=-\tfrac{2\pi}{9},\ -120^\circ=-\tfrac{2\pi}{3},\ -135^\circ=-\tfrac{3\pi}{4},\ -315^\circ=-\tfrac{7\pi}{4}$`,
+          steps: [
+            { t: r`$180^\circ=\pi$, ולכן כופלים כל זווית ב־$\tfrac{\pi}{180}$ ומצמצמים את השבר. $15^\circ=\tfrac{15\pi}{180}=\tfrac{\pi}{12}$, $30^\circ=\tfrac{\pi}{6}$, $45^\circ=\tfrac{\pi}{4}$, $75^\circ=5\cdot15^\circ=\tfrac{5\pi}{12}$.`, refs: ['L4.radians'] },
+            { t: r`נוח לכתוב זווית כמכפלה של זווית שכבר יודעים: $150^\circ=5\cdot30^\circ=\tfrac{5\pi}{6}$, $180^\circ=\pi$, $210^\circ=7\cdot30^\circ=\tfrac{7\pi}{6}$, $300^\circ=5\cdot60^\circ=\tfrac{5\pi}{3}$, $450^\circ=\tfrac{450\pi}{180}=\tfrac{5\pi}{2}$, $720^\circ=4\cdot180^\circ=4\pi$, $2160^\circ=12\cdot180^\circ=12\pi$.`, refs: ['L4.radians', 'L4.table'] },
+            { t: r`זווית שלילית נשארת שלילית, הסימן לא משתנה: $-40^\circ=-\tfrac{40\pi}{180}=-\tfrac{2\pi}{9}$, $-120^\circ=-\tfrac{2\pi}{3}$, $-135^\circ=-3\cdot45^\circ=-\tfrac{3\pi}{4}$, $-315^\circ=-7\cdot45^\circ=-\tfrac{7\pi}{4}$.`, refs: ['L4.radians'] },
+          ],
+          math: [
+            r`$$15^\circ=\frac{15\pi}{180}=\frac{\pi}{12},\quad 30^\circ=\frac{\pi}{6},\quad 45^\circ=\frac{\pi}{4},\quad 75^\circ=\frac{5\pi}{12}$$`,
+            r`$$150^\circ=\frac{5\pi}{6},\quad 180^\circ=\pi,\quad 210^\circ=\frac{7\pi}{6},\quad 300^\circ=\frac{5\pi}{3}$$`,
+            r`$$450^\circ=\frac{5\pi}{2},\quad 720^\circ=4\pi,\quad 2160^\circ=12\pi$$`,
+            r`$$-40^\circ=-\frac{2\pi}{9},\quad -120^\circ=-\frac{2\pi}{3},\quad -135^\circ=-\frac{3\pi}{4},\quad -315^\circ=-\frac{7\pi}{4}$$`,
+          ] }],
+      },
+    ],
+  },
+  {
+    id: 'G22',
+    lesson: 'L4',
+    homework: 'L4',
+    title: r`הפוך רדיאנים למעלות`,
+    pdf: EXERCISES_PDF,
+    page: 15,
+    ex: [
+      {
+        id: 'E144', num: r`2`,
+        prob: r`$\tfrac16\pi,\ \tfrac56\pi,\ \tfrac54\pi,\ \tfrac76\pi,\ \tfrac{13}6\pi,\ \tfrac7{12}\pi,\ \tfrac{11}4\pi,\ -\tfrac23\pi,\ -\tfrac74\pi,\ -\tfrac52\pi,\ -\tfrac{17}{12}\pi$`,
+        sols: [{ id: 'E144.a', kind: 'L4', label: r`מציבים $\pi=180^\circ$`,
+          answer: r`$\tfrac{\pi}{6}=30^\circ,\ \tfrac{5\pi}{6}=150^\circ,\ \tfrac{5\pi}{4}=225^\circ,\ \tfrac{7\pi}{6}=210^\circ,\ \tfrac{13\pi}{6}=390^\circ,\ \tfrac{7\pi}{12}=105^\circ,\ \tfrac{11\pi}{4}=495^\circ,\ -\tfrac{2\pi}{3}=-120^\circ,\ -\tfrac{7\pi}{4}=-315^\circ,\ -\tfrac{5\pi}{2}=-450^\circ,\ -\tfrac{17\pi}{12}=-255^\circ$`,
+          steps: [
+            { t: r`מציבים $\pi=180^\circ$: $\tfrac{\pi}{6}=\tfrac{180^\circ}{6}=30^\circ$, $\tfrac{5\pi}{6}=5\cdot30^\circ=150^\circ$, $\tfrac{5\pi}{4}=5\cdot45^\circ=225^\circ$, $\tfrac{7\pi}{6}=7\cdot30^\circ=210^\circ$.`, refs: ['L4.radians'] },
+            { t: r`$\tfrac{13\pi}{6}=13\cdot30^\circ=390^\circ$, $\tfrac{7\pi}{12}=7\cdot15^\circ=105^\circ$, $\tfrac{11\pi}{4}=11\cdot45^\circ=495^\circ$.`, refs: ['L4.radians'], why: r`$\tfrac{\pi}{12}=15^\circ$, כי $180:12=15$. זווית גדולה מ־$360^\circ$ נשארת כפי שהיא — רק מתרגמים יחידות.` },
+            { t: r`זוויות שליליות: $-\tfrac{2\pi}{3}=-2\cdot60^\circ=-120^\circ$, $-\tfrac{7\pi}{4}=-7\cdot45^\circ=-315^\circ$, $-\tfrac{5\pi}{2}=-5\cdot90^\circ=-450^\circ$, $-\tfrac{17\pi}{12}=-17\cdot15^\circ=-255^\circ$.`, refs: ['L4.radians'] },
+          ],
+          math: [
+            r`$$\frac{\pi}{6}=30^\circ,\quad \frac{5\pi}{6}=150^\circ,\quad \frac{5\pi}{4}=225^\circ,\quad \frac{7\pi}{6}=210^\circ$$`,
+            r`$$\frac{13\pi}{6}=390^\circ,\quad \frac{7\pi}{12}=105^\circ,\quad \frac{11\pi}{4}=495^\circ$$`,
+            r`$$-\frac{2\pi}{3}=-120^\circ,\quad -\frac{7\pi}{4}=-315^\circ,\quad -\frac{5\pi}{2}=-450^\circ,\quad -\frac{17\pi}{12}=-255^\circ$$`,
+          ] }],
+      },
+    ],
+  },
+  {
+    id: 'G23',
+    lesson: 'L4',
+    homework: 'L4',
+    title: r`הוכח`,
+    pdf: EXERCISES_PDF,
+    page: 15,
+    ex: [
+      {
+        id: 'E145', num: r`3`, prob: r`$\cos315^\circ\cdot\cos300^\circ=\cos240^\circ\cdot\cos225^\circ$`,
+        sols: [{ id: 'E145.a', kind: 'L4', label: r`לזווית חדה ולטבלה`, answer: r`הזהות נכונה: שני האגפים שווים $\tfrac{\sqrt2}{4}$`, steps: [
+          { t: r`אגף שמאל — שתי הזוויות ברבע הרביעי, שם הקוסינוס חיובי: $315^\circ=360^\circ-45^\circ$, ולכן $\cos315^\circ=\cos45^\circ=\tfrac{\sqrt2}{2}$; $300^\circ=360^\circ-60^\circ$, ולכן $\cos300^\circ=\cos60^\circ=\tfrac12$.`, refs: ['L4.negangle', 'L4.quadsign', 'L4.table'] },
+          { t: r`אגף ימין — שתי הזוויות ברבע השלישי, שם הקוסינוס שלילי: $240^\circ=180^\circ+60^\circ$, ולכן $\cos240^\circ=-\cos60^\circ=-\tfrac12$; $225^\circ=180^\circ+45^\circ$, ולכן $\cos225^\circ=-\cos45^\circ=-\tfrac{\sqrt2}{2}$.`, refs: ['L4.halfturn', 'L4.quadsign', 'L4.table'] },
+          { t: r`מכפילים: שמאל $\tfrac{\sqrt2}{2}\cdot\tfrac12=\tfrac{\sqrt2}{4}$, ימין $\left(-\tfrac12\right)\cdot\left(-\tfrac{\sqrt2}{2}\right)=\tfrac{\sqrt2}{4}$. האגפים שווים.`, refs: [], why: r`מינוס כפול מינוס נותן פלוס, ולכן שתי המכפלות חיוביות ושוות.` },
+        ], math: [
+          r`$$\cos315^\circ=\cos(360^\circ-45^\circ)=\cos45^\circ=\frac{\sqrt2}{2},\qquad \cos300^\circ=\cos60^\circ=\frac12$$`,
+          r`$$\cos240^\circ=\cos(180^\circ+60^\circ)=-\frac12,\qquad \cos225^\circ=\cos(180^\circ+45^\circ)=-\frac{\sqrt2}{2}$$`,
+          r`$$\frac{\sqrt2}{2}\cdot\frac12=\frac{\sqrt2}{4}=\left(-\frac12\right)\left(-\frac{\sqrt2}{2}\right)$$`,
+        ] }],
+      },
+      {
+        id: 'E146', num: r`4`, prob: r`$5\tan30^\circ+\tfrac23\sin240^\circ+\tfrac23\cos150^\circ=\sqrt3$`,
+        sols: [{ id: 'E146.a', kind: 'L4', label: r`לזווית חדה ולטבלה`, answer: r`הזהות נכונה: $\tfrac{5\sqrt3}{3}-\tfrac{\sqrt3}{3}-\tfrac{\sqrt3}{3}=\sqrt3$`, steps: [
+          { t: r`מהטבלה $\tan30^\circ=\tfrac1{\sqrt3}=\tfrac{\sqrt3}{3}$, ולכן $5\tan30^\circ=\tfrac{5\sqrt3}{3}$.`, refs: ['L4.table'] },
+          { t: r`$240^\circ=180^\circ+60^\circ$ ברבע השלישי, הסינוס שלילי: $\sin240^\circ=-\sin60^\circ=-\tfrac{\sqrt3}{2}$, ולכן $\tfrac23\sin240^\circ=\tfrac23\cdot\left(-\tfrac{\sqrt3}{2}\right)=-\tfrac{\sqrt3}{3}$.`, refs: ['L4.halfturn', 'L4.quadsign', 'L4.table'] },
+          { t: r`$150^\circ=180^\circ-30^\circ$ ברבע השני, הקוסינוס שלילי: $\cos150^\circ=-\cos30^\circ=-\tfrac{\sqrt3}{2}$, ולכן $\tfrac23\cos150^\circ=-\tfrac{\sqrt3}{3}$.`, refs: ['L4.supp', 'L4.quadsign', 'L4.table'] },
+          { t: r`מחברים: $\tfrac{5\sqrt3}{3}-\tfrac{\sqrt3}{3}-\tfrac{\sqrt3}{3}=\tfrac{3\sqrt3}{3}=\sqrt3$.`, refs: [] },
+        ], math: [
+          r`$$5\tan30^\circ=5\cdot\frac{\sqrt3}{3}=\frac{5\sqrt3}{3}$$`,
+          r`$$\frac23\sin240^\circ=\frac23\cdot\left(-\frac{\sqrt3}{2}\right)=-\frac{\sqrt3}{3},\qquad \frac23\cos150^\circ=\frac23\cdot\left(-\frac{\sqrt3}{2}\right)=-\frac{\sqrt3}{3}$$`,
+          r`$$\frac{5\sqrt3}{3}-\frac{\sqrt3}{3}-\frac{\sqrt3}{3}=\frac{3\sqrt3}{3}=\sqrt3$$`,
+        ] }],
+      },
+    ],
+  },
+  {
+    id: 'G24',
+    lesson: 'L4',
+    homework: 'L4',
+    title: r`חשב את ערכי הפונקציות הטריגונומטריות האחרות, אם נתון`,
+    pdf: EXERCISES_PDF,
+    page: 15,
+    ex: [
+      {
+        id: 'E147', num: r`5`, prob: r`$\sin\alpha=-\tfrac{8}{17}$, $\ 180^\circ<\alpha<270^\circ$`,
+        sols: [{ id: 'E147.a', kind: 'L4', label: r`מסינוס דרך הזהות הפיתגורית`, answer: r`$\cos\alpha=-\tfrac{15}{17},\quad \tan\alpha=\tfrac{8}{15},\quad \cot\alpha=\tfrac{15}{8}$`, steps: [
+          { t: r`מהזהות הפיתגורית: $\cos^2\alpha=1-\sin^2\alpha=1-\tfrac{64}{289}=\tfrac{225}{289}$, ולכן $\cos\alpha=\pm\tfrac{15}{17}$.`, refs: ['L4.pyth', 'L4.findothers'] },
+          { t: r`הזווית ברבע השלישי, ושם הקוסינוס שלילי: $\cos\alpha=-\tfrac{15}{17}$.`, refs: ['L4.quadsign'] },
+          { t: r`$\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=\dfrac{-\frac{8}{17}}{-\frac{15}{17}}=\tfrac{8}{15}$ (חיובי, כמו שצריך ברבע השלישי), ו־$\cot\alpha=\dfrac1{\tan\alpha}=\tfrac{15}{8}$.`, refs: ['L4.tanratio', 'H.cotinv'] },
+        ], math: [
+          r`$$\cos^2\alpha=1-\left(-\frac{8}{17}\right)^2=\frac{225}{289}\;\Rightarrow\;\cos\alpha=\pm\frac{15}{17}$$`,
+          r`$$180^\circ<\alpha<270^\circ\;\Rightarrow\;\cos\alpha=-\frac{15}{17}$$`,
+          r`$$\tan\alpha=\frac{-\frac{8}{17}}{-\frac{15}{17}}=\frac{8}{15},\qquad \cot\alpha=\frac{15}{8}$$`,
+        ] }],
+      },
+      {
+        id: 'E148', num: r`6`, prob: r`$\tan\alpha=-3$, $\ 270^\circ<\alpha<360^\circ$`,
+        sols: [{ id: 'E148.a', kind: 'L4', label: r`מטנגנס דרך $1+\tan^2$`, answer: r`$\cos\alpha=\tfrac1{\sqrt{10}}=\tfrac{\sqrt{10}}{10},\quad \sin\alpha=-\tfrac3{\sqrt{10}}=-\tfrac{3\sqrt{10}}{10},\quad \cot\alpha=-\tfrac13$`, steps: [
+          { t: r`מטנגנס לקוסינוס: $1+\tan^2\alpha=\dfrac1{\cos^2\alpha}$, כלומר $1+9=10=\dfrac1{\cos^2\alpha}$, ולכן $\cos^2\alpha=\tfrac1{10}$ ו־$\cos\alpha=\pm\tfrac1{\sqrt{10}}$.`, refs: ['L4.tansq', 'L4.findothers'] },
+          { t: r`הזווית ברבע הרביעי, ושם הקוסינוס חיובי: $\cos\alpha=\tfrac1{\sqrt{10}}=\tfrac{\sqrt{10}}{10}$.`, refs: ['L4.quadsign'] },
+          { t: r`הסינוס מהטנגנס: $\sin\alpha=\cos\alpha\cdot\tan\alpha=\tfrac1{\sqrt{10}}\cdot(-3)=-\tfrac{3}{\sqrt{10}}=-\tfrac{3\sqrt{10}}{10}$ (שלילי ברבע הרביעי, כצפוי). $\cot\alpha=\dfrac1{\tan\alpha}=-\tfrac13$.`, refs: ['L4.findothers', 'L4.tanratio', 'H.cotinv'] },
+        ], math: [
+          r`$$1+(-3)^2=\frac1{\cos^2\alpha}\;\Rightarrow\;\cos^2\alpha=\frac1{10}\;\Rightarrow\;\cos\alpha=\pm\frac1{\sqrt{10}}$$`,
+          r`$$270^\circ<\alpha<360^\circ\;\Rightarrow\;\cos\alpha=\frac1{\sqrt{10}}=\frac{\sqrt{10}}{10}$$`,
+          r`$$\sin\alpha=\cos\alpha\tan\alpha=-\frac{3}{\sqrt{10}}=-\frac{3\sqrt{10}}{10},\qquad \cot\alpha=\frac1{-3}=-\frac13$$`,
+        ] }],
+      },
+    ],
+  },
+  {
+    id: 'G25',
+    lesson: 'L4',
+    homework: 'L4',
+    title: r`הוכח את הזהויות הבאות`,
+    pdf: EXERCISES_PDF,
+    page: 15,
+    ex: [
+      {
+        id: 'E149', num: r`7`, prob: r`$(1+\tan^2\alpha)\cdot(1-\sin^2\alpha)=1$`,
+        sols: [{ id: 'E149.a', kind: 'L4', label: r`$1+\tan^2$ והפיתגורית`, answer: r`הזהות נכונה: $\tfrac1{\cos^2\alpha}\cdot\cos^2\alpha=1$`, steps: [
+          { t: r`הגורם הראשון: $1+\tan^2\alpha=\dfrac1{\cos^2\alpha}$.`, refs: ['L4.tansq', 'H.tansq'] },
+          { t: r`הגורם השני: $1-\sin^2\alpha=\cos^2\alpha$ מהזהות הפיתגורית.`, refs: ['L4.pyth'] },
+          { t: r`המכפלה: $\dfrac1{\cos^2\alpha}\cdot\cos^2\alpha=1$, וזה אגף ימין.`, refs: [] },
+        ], math: [r`$$(1+\tan^2\alpha)(1-\sin^2\alpha)=\frac1{\cos^2\alpha}\cdot\cos^2\alpha=1$$`] }],
+      },
+      {
+        id: 'E150', num: r`8`, prob: r`$\cos^4\alpha-\sin^4\alpha=\cos^2\alpha-\sin^2\alpha$`,
+        sols: [{ id: 'E150.a', kind: 'L4', label: r`הפרש ריבועים`, answer: r`הזהות נכונה: $(\cos^2\alpha-\sin^2\alpha)\cdot1$`, steps: [
+          { t: r`אגף שמאל הוא הפרש ריבועים: $\cos^4\alpha-\sin^4\alpha=(\cos^2\alpha)^2-(\sin^2\alpha)^2=(\cos^2\alpha-\sin^2\alpha)(\cos^2\alpha+\sin^2\alpha)$.`, refs: ['H.diffsq'] },
+          { t: r`הגורם השני הוא $1$ לפי הזהות הפיתגורית, ונשאר $\cos^2\alpha-\sin^2\alpha$ — אגף ימין.`, refs: ['L4.pyth'] },
+        ], math: [r`$$\cos^4\alpha-\sin^4\alpha=(\cos^2\alpha-\sin^2\alpha)(\cos^2\alpha+\sin^2\alpha)$$`, r`$$=(\cos^2\alpha-\sin^2\alpha)\cdot1=\cos^2\alpha-\sin^2\alpha$$`] }],
+      },
+      {
+        id: 'E151', num: r`9`, prob: r`$\cos^2\alpha-\cos^2\beta=\sin^2\beta-\sin^2\alpha$`,
+        sols: [{ id: 'E151.a', kind: 'L4', label: r`קוסינוס בריבוע לסינוס`, answer: r`הזהות נכונה: $(1-\sin^2\alpha)-(1-\sin^2\beta)=\sin^2\beta-\sin^2\alpha$`, steps: [
+          { t: r`מחליפים כל קוסינוס בריבוע לפי הזהות הפיתגורית: $\cos^2\alpha=1-\sin^2\alpha$ ו־$\cos^2\beta=1-\sin^2\beta$.`, refs: ['L4.pyth'] },
+          { t: r`$(1-\sin^2\alpha)-(1-\sin^2\beta)=1-\sin^2\alpha-1+\sin^2\beta=\sin^2\beta-\sin^2\alpha$ — אגף ימין.`, refs: [] },
+        ], math: [r`$$\cos^2\alpha-\cos^2\beta=(1-\sin^2\alpha)-(1-\sin^2\beta)$$`, r`$$=\sin^2\beta-\sin^2\alpha$$`] }],
+      },
+      {
+        id: 'E152', num: r`10`, prob: r`$\dfrac{\sin\alpha}{1-\cos\alpha}=\dfrac{1+\cos\alpha}{\sin\alpha}$`,
+        sols: [{ id: 'E152.a', kind: 'L4', label: r`הרחבה ב־$1+\cos\alpha$`, answer: r`הזהות נכונה: $\tfrac{\sin\alpha(1+\cos\alpha)}{\sin^2\alpha}=\tfrac{1+\cos\alpha}{\sin\alpha}$`, steps: [
+          { t: r`מרחיבים את אגף שמאל ב־$1+\cos\alpha$ (מונה ומכנה): $\dfrac{\sin\alpha(1+\cos\alpha)}{(1-\cos\alpha)(1+\cos\alpha)}$.`, refs: [], why: r`המטרה לקבל במכנה הפרש ריבועים $1-\cos^2\alpha$, שהופך לסינוס בריבוע. $1+\cos\alpha\ne0$ בתחום ההגדרה של הזהות (שם $\sin\alpha\ne0$).` },
+          { t: r`במכנה: $(1-\cos\alpha)(1+\cos\alpha)=1-\cos^2\alpha=\sin^2\alpha$.`, refs: ['H.diffsq', 'L4.pyth'] },
+          { t: r`מצמצמים $\sin\alpha$: $\dfrac{\sin\alpha(1+\cos\alpha)}{\sin^2\alpha}=\dfrac{1+\cos\alpha}{\sin\alpha}$ — אגף ימין.`, refs: [] },
+        ], math: [r`$$\frac{\sin\alpha}{1-\cos\alpha}=\frac{\sin\alpha(1+\cos\alpha)}{(1-\cos\alpha)(1+\cos\alpha)}=\frac{\sin\alpha(1+\cos\alpha)}{1-\cos^2\alpha}$$`, r`$$=\frac{\sin\alpha(1+\cos\alpha)}{\sin^2\alpha}=\frac{1+\cos\alpha}{\sin\alpha}$$`] }],
+      },
+      {
+        id: 'E153', num: r`11`, prob: r`$\tan^2\alpha-\sin^2\alpha=\tan^2\alpha\cdot\sin^2\alpha$`,
+        sols: [{ id: 'E153.a', kind: 'L4', label: r`טנגנס לסינוס וקוסינוס`, answer: r`הזהות נכונה: $\tfrac{\sin^2\alpha(1-\cos^2\alpha)}{\cos^2\alpha}=\tan^2\alpha\sin^2\alpha$`, steps: [
+          { t: r`מחליפים $\tan^2\alpha=\dfrac{\sin^2\alpha}{\cos^2\alpha}$ ומביאים למכנה משותף: $\dfrac{\sin^2\alpha}{\cos^2\alpha}-\sin^2\alpha=\dfrac{\sin^2\alpha-\sin^2\alpha\cos^2\alpha}{\cos^2\alpha}$.`, refs: ['L4.tanratio'] },
+          { t: r`מוציאים $\sin^2\alpha$ גורם משותף במונה: $\dfrac{\sin^2\alpha(1-\cos^2\alpha)}{\cos^2\alpha}$, ו־$1-\cos^2\alpha=\sin^2\alpha$.`, refs: ['L4.pyth'] },
+          { t: r`$\dfrac{\sin^2\alpha\cdot\sin^2\alpha}{\cos^2\alpha}=\dfrac{\sin^2\alpha}{\cos^2\alpha}\cdot\sin^2\alpha=\tan^2\alpha\cdot\sin^2\alpha$ — אגף ימין.`, refs: ['L4.tanratio'] },
+        ], math: [r`$$\tan^2\alpha-\sin^2\alpha=\frac{\sin^2\alpha-\sin^2\alpha\cos^2\alpha}{\cos^2\alpha}=\frac{\sin^2\alpha(1-\cos^2\alpha)}{\cos^2\alpha}$$`, r`$$=\frac{\sin^2\alpha}{\cos^2\alpha}\cdot\sin^2\alpha=\tan^2\alpha\sin^2\alpha$$`] }],
+      },
+      {
+        id: 'E154', num: r`12`, prob: r`$\tan\alpha+\cot\alpha=\dfrac1{\sin\alpha\cos\alpha}$`,
+        sols: [{ id: 'E154.a', kind: 'L4', label: r`מכנה משותף`, answer: r`הזהות נכונה: $\tfrac{\sin^2\alpha+\cos^2\alpha}{\sin\alpha\cos\alpha}=\tfrac1{\sin\alpha\cos\alpha}$`, steps: [
+          { t: r`כותבים טנגנס וקוטנגנס בסינוס וקוסינוס: $\tan\alpha+\cot\alpha=\dfrac{\sin\alpha}{\cos\alpha}+\dfrac{\cos\alpha}{\sin\alpha}$.`, refs: ['L4.tanratio', 'H.tan'] },
+          { t: r`מכנה משותף $\sin\alpha\cos\alpha$: $\dfrac{\sin^2\alpha+\cos^2\alpha}{\sin\alpha\cos\alpha}$.`, refs: [] },
+          { t: r`המונה הוא $1$ לפי הזהות הפיתגורית, ומתקבל $\dfrac1{\sin\alpha\cos\alpha}$ — אגף ימין.`, refs: ['L4.pyth'] },
+        ], math: [r`$$\tan\alpha+\cot\alpha=\frac{\sin\alpha}{\cos\alpha}+\frac{\cos\alpha}{\sin\alpha}=\frac{\sin^2\alpha+\cos^2\alpha}{\sin\alpha\cos\alpha}=\frac1{\sin\alpha\cos\alpha}$$`] }],
+      },
+      {
+        id: 'E155', num: r`13`, prob: r`$\dfrac{\tan\alpha\cdot\cot\alpha}{\tan\alpha+\cot\alpha}=\sin\alpha\cdot\cos\alpha$`,
+        sols: [{ id: 'E155.a', kind: 'L4', label: r`לפי תרגיל 12`, answer: r`הזהות נכונה: $\tfrac{1}{1/(\sin\alpha\cos\alpha)}=\sin\alpha\cos\alpha$`, steps: [
+          { t: r`במונה: $\tan\alpha\cdot\cot\alpha=1$, כי הקוטנגנס הופכי לטנגנס.`, refs: ['H.cotinv', 'L4.tanratio'] },
+          { t: r`במכנה: $\tan\alpha+\cot\alpha=\dfrac{\sin^2\alpha+\cos^2\alpha}{\sin\alpha\cos\alpha}=\dfrac1{\sin\alpha\cos\alpha}$ (כמו בתרגיל 12).`, refs: ['L4.tanratio', 'L4.pyth'] },
+          { t: r`$1$ חלקי $\dfrac1{\sin\alpha\cos\alpha}$ הוא $\sin\alpha\cos\alpha$ — אגף ימין.`, refs: [], why: r`חלוקה בשבר היא כפל בהופכי שלו.` },
+        ], math: [r`$$\frac{\tan\alpha\cot\alpha}{\tan\alpha+\cot\alpha}=\frac{1}{\frac{\sin^2\alpha+\cos^2\alpha}{\sin\alpha\cos\alpha}}=\frac{1}{\frac{1}{\sin\alpha\cos\alpha}}=\sin\alpha\cos\alpha$$`] }],
+      },
+    ],
+  },
+  {
+    id: 'G26',
+    lesson: 'L4',
+    homework: 'L4',
+    title: r`הוכיחו את הזהויות הבאות`,
+    pdf: EXERCISES_PDF,
+    page: 16,
+    ex: [
+      {
+        id: 'E156', num: r`14`, prob: r`$\dfrac{\sin3\alpha}{\sin\alpha}-\dfrac{\cos3\alpha}{\cos\alpha}=2$`,
+        sols: [{ id: 'E156.a', kind: 'L4', label: r`מכנה משותף ו־$\sin(3\alpha-\alpha)$`, answer: r`הזהות נכונה: $\tfrac{\sin(3\alpha-\alpha)}{\sin\alpha\cos\alpha}=\tfrac{2\sin\alpha\cos\alpha}{\sin\alpha\cos\alpha}=2$`, steps: [
+          { t: r`מכנה משותף $\sin\alpha\cos\alpha$: $\dfrac{\sin3\alpha\cos\alpha-\cos3\alpha\sin\alpha}{\sin\alpha\cos\alpha}$.`, refs: [] },
+          { t: r`המונה הוא בדיוק הנוסחה של סינוס ההפרש: $\sin3\alpha\cos\alpha-\cos3\alpha\sin\alpha=\sin(3\alpha-\alpha)=\sin2\alpha$.`, refs: ['H.sumangle'], why: r`$\sin(\alpha-\beta)=\sin\alpha\cos\beta-\cos\alpha\sin\beta$ עם $3\alpha$ במקום $\alpha$ ו־$\alpha$ במקום $\beta$. כך אין צורך לפתוח את $\sin3\alpha$ ו־$\cos3\alpha$.` },
+          { t: r`זווית כפולה: $\sin2\alpha=2\sin\alpha\cos\alpha$, ומצמצמים עם המכנה: $\dfrac{2\sin\alpha\cos\alpha}{\sin\alpha\cos\alpha}=2$.`, refs: ['L4.double', 'H.double'] },
+        ], math: [r`$$\frac{\sin3\alpha}{\sin\alpha}-\frac{\cos3\alpha}{\cos\alpha}=\frac{\sin3\alpha\cos\alpha-\cos3\alpha\sin\alpha}{\sin\alpha\cos\alpha}=\frac{\sin(3\alpha-\alpha)}{\sin\alpha\cos\alpha}$$`, r`$$=\frac{\sin2\alpha}{\sin\alpha\cos\alpha}=\frac{2\sin\alpha\cos\alpha}{\sin\alpha\cos\alpha}=2$$`] }],
+      },
+      {
+        id: 'E157', num: r`15`, prob: r`$\dfrac{\cos(\alpha-\beta)}{\cos\alpha\sin\beta}=\tan\alpha+\cot\beta$`,
+        sols: [{ id: 'E157.a', kind: 'L4', label: r`פותחים $\cos(\alpha-\beta)$`, answer: r`הזהות נכונה: $\tfrac{\cos\alpha\cos\beta+\sin\alpha\sin\beta}{\cos\alpha\sin\beta}=\cot\beta+\tan\alpha$`, steps: [
+          { t: r`קוסינוס ההפרש: $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$.`, refs: ['H.cosaddsub'] },
+          { t: r`מחלקים כל מחובר במכנה $\cos\alpha\sin\beta$ ומצמצמים: $\dfrac{\cos\alpha\cos\beta}{\cos\alpha\sin\beta}+\dfrac{\sin\alpha\sin\beta}{\cos\alpha\sin\beta}=\dfrac{\cos\beta}{\sin\beta}+\dfrac{\sin\alpha}{\cos\alpha}$.`, refs: [] },
+          { t: r`$\dfrac{\cos\beta}{\sin\beta}=\cot\beta$ ו־$\dfrac{\sin\alpha}{\cos\alpha}=\tan\alpha$, ולכן קיבלנו $\tan\alpha+\cot\beta$ — אגף ימין.`, refs: ['L4.tanratio', 'H.tan'] },
+        ], math: [r`$$\frac{\cos(\alpha-\beta)}{\cos\alpha\sin\beta}=\frac{\cos\alpha\cos\beta+\sin\alpha\sin\beta}{\cos\alpha\sin\beta}=\frac{\cos\beta}{\sin\beta}+\frac{\sin\alpha}{\cos\alpha}$$`, r`$$=\cot\beta+\tan\alpha$$`] }],
+      },
+    ],
+  },
+  {
+    id: 'G27',
+    lesson: 'L4',
+    homework: 'L4',
+    title: r`זהויות לזווית כפולה`,
+    pdf: EXERCISES_PDF,
+    page: 16,
+    ex: [
+      {
+        id: 'E158', num: r`16`, prob: r`$(\sin\alpha+\cos\alpha)^2=1+\sin2\alpha$`,
+        sols: [{ id: 'E158.a', kind: 'L4', label: r`פותחים ריבוע`, answer: r`הזהות נכונה: $\sin^2\alpha+2\sin\alpha\cos\alpha+\cos^2\alpha=1+\sin2\alpha$`, steps: [
+          { t: r`פותחים את הריבוע: $(\sin\alpha+\cos\alpha)^2=\sin^2\alpha+2\sin\alpha\cos\alpha+\cos^2\alpha$.`, refs: ['H.sq'] },
+          { t: r`$\sin^2\alpha+\cos^2\alpha=1$.`, refs: ['L4.pyth'] },
+          { t: r`$2\sin\alpha\cos\alpha=\sin2\alpha$, ומתקבל $1+\sin2\alpha$ — אגף ימין.`, refs: ['L4.double', 'H.double'] },
+        ], math: [r`$$(\sin\alpha+\cos\alpha)^2=\sin^2\alpha+\cos^2\alpha+2\sin\alpha\cos\alpha=1+\sin2\alpha$$`] }],
+      },
+      {
+        id: 'E159', num: r`17`, prob: r`$\sin14\alpha=2\sin7\alpha\cos7\alpha$`,
+        sols: [{ id: 'E159.a', kind: 'L4', label: r`זווית כפולה עם $7\alpha$`, answer: r`הזהות נכונה: $\sin(2\cdot7\alpha)=2\sin7\alpha\cos7\alpha$`, steps: [
+          { t: r`$14\alpha=2\cdot7\alpha$, ולכן $\sin14\alpha$ הוא סינוס של זווית כפולה, כשהזווית היא $7\alpha$: $\sin(2\cdot7\alpha)=2\sin7\alpha\cos7\alpha$ — אגף ימין.`, refs: ['L4.double', 'H.double'], why: r`הנוסחה $\sin2x=2\sin x\cos x$ נכונה לכל $x$, ובפרט ל־$x=7\alpha$.` },
+        ], math: [r`$$\sin14\alpha=\sin(2\cdot7\alpha)=2\sin7\alpha\cos7\alpha$$`] }],
+      },
+      {
+        id: 'E160', num: r`18`, prob: r`$\cos^2 2\beta=4\cos^4\beta-4\cos^2\beta+1$`,
+        sols: [{ id: 'E160.a', kind: 'L4', label: r`$\cos2\beta=2\cos^2\beta-1$ בריבוע`, answer: r`הזהות נכונה: $(2\cos^2\beta-1)^2=4\cos^4\beta-4\cos^2\beta+1$`, steps: [
+          { t: r`אגף ימין מכיל רק $\cos\beta$, ולכן בוחרים את הצורה של הזווית הכפולה שיש בה רק קוסינוס: $\cos2\beta=2\cos^2\beta-1$.`, refs: ['H.cos2'] },
+          { t: r`מעלים בריבוע: $(2\cos^2\beta-1)^2=4\cos^4\beta-4\cos^2\beta+1$ — אגף ימין.`, refs: ['H.sq'] },
+        ], math: [r`$$\cos^2 2\beta=(2\cos^2\beta-1)^2=4\cos^4\beta-4\cos^2\beta+1$$`] }],
+      },
+    ],
+  },
+  {
+    id: 'G28',
+    lesson: 'L4',
+    homework: 'L4',
+    title: r`זהויות לסכום והפרש פונקציות`,
+    pdf: EXERCISES_PDF,
+    page: 17,
+    ex: [
+      {
+        id: 'E161', num: r`19`, prob: r`$\dfrac{\cos\alpha-\cos3\alpha}{\sin\alpha+\sin3\alpha}=\tan\alpha$`,
+        sols: [{ id: 'E161.a', kind: 'L4', label: r`סכום והפרש למכפלה`, answer: r`הזהות נכונה: $\tfrac{2\sin2\alpha\sin\alpha}{2\sin2\alpha\cos\alpha}=\tan\alpha$`, steps: [
+          { t: r`המונה — הפרש קוסינוסים למכפלה: $\cos\alpha-\cos3\alpha=-2\sin\dfrac{\alpha+3\alpha}{2}\sin\dfrac{\alpha-3\alpha}{2}=-2\sin2\alpha\sin(-\alpha)=2\sin2\alpha\sin\alpha$.`, refs: ['H.sumtoprodcos', 'L4.negangle'], why: r`$\sin(-\alpha)=-\sin\alpha$, והמינוס שלפני הנוסחה מתבטל איתו.` },
+          { t: r`המכנה — סכום סינוסים למכפלה: $\sin\alpha+\sin3\alpha=2\sin\dfrac{\alpha+3\alpha}{2}\cos\dfrac{\alpha-3\alpha}{2}=2\sin2\alpha\cos(-\alpha)=2\sin2\alpha\cos\alpha$.`, refs: ['H.sumtoprodsin', 'L4.negangle'] },
+          { t: r`מצמצמים $2\sin2\alpha$: $\dfrac{\sin\alpha}{\cos\alpha}=\tan\alpha$ — אגף ימין.`, refs: ['L4.tanratio'] },
+        ], math: [r`$$\cos\alpha-\cos3\alpha=-2\sin2\alpha\sin(-\alpha)=2\sin2\alpha\sin\alpha$$`, r`$$\sin\alpha+\sin3\alpha=2\sin2\alpha\cos(-\alpha)=2\sin2\alpha\cos\alpha$$`, r`$$\frac{2\sin2\alpha\sin\alpha}{2\sin2\alpha\cos\alpha}=\frac{\sin\alpha}{\cos\alpha}=\tan\alpha$$`] }],
+      },
+      {
+        id: 'E162', num: r`20`, prob: r`$\dfrac{\sin\alpha+2\sin3\alpha+\sin5\alpha}{\cos\alpha+2\cos3\alpha+\cos5\alpha}=\tan3\alpha$`,
+        sols: [{ id: 'E162.a', kind: 'L4', label: r`מקבצים את הקיצוניים`, answer: r`הזהות נכונה: $\tfrac{2\sin3\alpha(\cos2\alpha+1)}{2\cos3\alpha(\cos2\alpha+1)}=\tan3\alpha$`, steps: [
+          { t: r`במונה מחברים את הראשון והאחרון: $\sin\alpha+\sin5\alpha=2\sin\dfrac{\alpha+5\alpha}{2}\cos\dfrac{\alpha-5\alpha}{2}=2\sin3\alpha\cos(-2\alpha)=2\sin3\alpha\cos2\alpha$.`, refs: ['H.sumtoprodsin', 'L4.negangle'], why: r`הזווית האמצעית $3\alpha$ היא ממוצע הקיצוניות $\alpha$ ו־$5\alpha$, ולכן הקיבוץ הזה מוציא $\sin3\alpha$ כגורם משותף.` },
+          { t: r`המונה כולו: $2\sin3\alpha\cos2\alpha+2\sin3\alpha=2\sin3\alpha(\cos2\alpha+1)$.`, refs: [] },
+          { t: r`במכנה באותה דרך: $\cos\alpha+\cos5\alpha=2\cos3\alpha\cos(-2\alpha)=2\cos3\alpha\cos2\alpha$, ועם $2\cos3\alpha$: $2\cos3\alpha(\cos2\alpha+1)$.`, refs: ['H.sumtoprodcos', 'L4.negangle'] },
+          { t: r`מצמצמים $2(\cos2\alpha+1)$: $\dfrac{\sin3\alpha}{\cos3\alpha}=\tan3\alpha$ — אגף ימין.`, refs: ['L4.tanratio'] },
+        ], math: [r`$$\sin\alpha+\sin5\alpha=2\sin3\alpha\cos2\alpha\;\Rightarrow\;\sin\alpha+2\sin3\alpha+\sin5\alpha=2\sin3\alpha(\cos2\alpha+1)$$`, r`$$\cos\alpha+\cos5\alpha=2\cos3\alpha\cos2\alpha\;\Rightarrow\;\cos\alpha+2\cos3\alpha+\cos5\alpha=2\cos3\alpha(\cos2\alpha+1)$$`, r`$$\frac{2\sin3\alpha(\cos2\alpha+1)}{2\cos3\alpha(\cos2\alpha+1)}=\frac{\sin3\alpha}{\cos3\alpha}=\tan3\alpha$$`] }],
       },
     ],
   },
