@@ -1,5 +1,6 @@
 import type { Course, Exercise, Lesson, LessonId, Solution } from '../content/types';
 import type { Progress } from './progress';
+import { toDay, weekStart } from './week';
 
 /** The exercises under a lesson, or in the "ללא שיעור" folder when `lesson` is null, in path order. */
 export function exercisesOf(course: Course, lesson: LessonId | null): Exercise[] {
@@ -55,4 +56,35 @@ export function windowAround(i: number, length: number, size: number): { start: 
   if (length <= size) return { start: 0, end: length };
   const start = Math.min(Math.max(0, i - Math.floor(size / 2)), length - size);
   return { start, end: start + size };
+}
+
+/** How the homework a lesson assigned stands: the exercises of every group whose `homework` is that lesson, wherever they sit on the path. */
+export interface HomeworkState { lesson: Lesson; done: number; total: number }
+
+function homeworkOf(course: Course, progress: Progress, lesson: Lesson): HomeworkState {
+  const xs = course.groups.filter(g => g.homework === lesson.id).flatMap(g => g.ex);
+  return { lesson, done: xs.filter(e => progress.done[e.id]).length, total: xs.length };
+}
+
+/** The lessons that assigned homework, latest date first (a later lesson number breaks a tie). */
+function homeworkLessons(course: Course): Lesson[] {
+  return course.lessons
+    .filter(l => course.groups.some(g => g.homework === l.id))
+    .sort((a, b) => b.date.localeCompare(a.date) || b.n - a.n);
+}
+
+/** The homework of the most recently dated lesson that assigned any, or null when no lesson has. */
+export function latestHomework(course: Course, progress: Progress): HomeworkState | null {
+  const l = homeworkLessons(course)[0];
+  return l ? homeworkOf(course, progress, l) : null;
+}
+
+/** Homework assigned by lessons given before this week (Sunday to Saturday, by `today`) that is not fully done, oldest first. */
+export function overdueHomework(course: Course, progress: Progress, today = new Date()): HomeworkState[] {
+  const day = toDay(weekStart(today));
+  return homeworkLessons(course)
+    .filter(l => l.date < day)
+    .reverse()
+    .map(l => homeworkOf(course, progress, l))
+    .filter(h => h.done < h.total);
 }

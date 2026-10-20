@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { Course } from '../content/types';
 import { Html } from './Html';
-import { refs } from './index';
+import { lookups } from './index';
 
 /** Hover preview for any `.chip[data-ref]` on the page (mouse only). */
-export function Popover() {
+export function Popover({ course }: { course: Course }) {
   const [hover, setHover] = useState<{ id: string; rect: DOMRect } | null>(null);
   const el = useRef<HTMLDivElement>(null);
 
@@ -27,7 +28,7 @@ export function Popover() {
     Object.assign(p.style, { left: `${x}px`, top: `${y}px`, transformOrigin: `${rect.right - x}px ${below ? '0' : '100%'}` });
   }, [hover]);
 
-  const r = hover && refs.get(hover.id);
+  const r = hover && lookups(course).refs.get(hover.id);
   return (
     <div ref={el} className={`popover material ${r ? 'show' : ''}`}>
       {r && (

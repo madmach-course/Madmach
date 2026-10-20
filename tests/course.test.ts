@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { courseProgress, defaultSolution, exercisesOf, firstOpenExercise, homeworkProgress, lessonProgress, sectionProgress, unreadCount, windowAround } from '../src/domain/course';
+import { courseProgress, defaultSolution, exercisesOf, firstOpenExercise, homeworkProgress, latestHomework, lessonProgress, overdueHomework, sectionProgress, unreadCount, windowAround } from '../src/domain/course';
 import { emptyProgress } from '../src/domain/progress';
 import { fixture } from './fixture';
 
@@ -82,5 +82,42 @@ describe('homework', () => {
     const p = { ...emptyProgress(), done: { E1: true, E3: true } };
     expect(homeworkProgress(c, p, 'L1')).toEqual({ done: 1, total: 1 });
     expect(lessonProgress(c, p, 'L1')).toEqual({ done: 2, total: 2 });
+  });
+});
+
+describe('homework on the cards', () => {
+  /** The fixture with homework: L1 (2026-10-09) assigned G1 (E1), and L2 (2026-10-14) assigned G3 (E3, E4), which sits under L1 on the path. */
+  const dated = () => {
+    const c = fixture();
+    c.groups[0].homework = 'L1';
+    const ex = (id: string) => ({ ...c.groups[0].ex[0], id, sols: [{ ...c.groups[0].ex[0].sols[0], id: `${id}.a` }] });
+    c.groups.push({ id: 'G3', lesson: 'L1', homework: 'L2', title: 'later', pdf: '/ex.pdf', page: 3, ex: [ex('E3'), ex('E4')] });
+    return c;
+  };
+  const wed = new Date(2026, 9, 21, 12); // Wednesday 2026-10-21; the week started on Sunday 2026-10-18
+
+  test('the latest homework is the one assigned by the most recently dated lesson, counted wherever its groups sit', () => {
+    const c = dated();
+    expect(latestHomework(c, { ...emptyProgress(), done: { E1: true, E3: true } })).toMatchObject({ lesson: { id: 'L2' }, done: 1, total: 2 });
+  });
+
+  test('a course whose lessons assigned no homework has no latest homework', () => {
+    expect(latestHomework(fixture(), emptyProgress())).toBeNull();
+    expect(latestHomework({ ...fixture(), lessons: [], groups: [] }, emptyProgress())).toBeNull();
+  });
+
+  test('homework from lessons given before this week that is not fully done is overdue, oldest first', () => {
+    const c = dated();
+    expect(overdueHomework(c, emptyProgress(), wed).map(h => [h.lesson.id, h.done, h.total])).toEqual([['L1', 0, 1], ['L2', 0, 2]]);
+    expect(overdueHomework(c, { ...emptyProgress(), done: { E1: true } }, wed).map(h => h.lesson.id)).toEqual(['L2']);
+    expect(overdueHomework(c, { ...emptyProgress(), done: { E1: true, E3: true, E4: true } }, wed)).toEqual([]);
+  });
+
+  test('homework from a lesson given this week is not overdue yet, and the week turns on Sunday', () => {
+    const c = dated();
+    c.lessons[1].date = '2026-10-18'; // the Sunday this week started
+    expect(overdueHomework(c, emptyProgress(), wed).map(h => h.lesson.id)).toEqual(['L1']);
+    expect(overdueHomework(c, emptyProgress(), new Date(2026, 9, 17, 23, 59)).map(h => h.lesson.id)).toEqual(['L1']); // Saturday before: L2 is in the future
+    expect(overdueHomework(c, emptyProgress(), new Date(2026, 9, 25, 0, 0)).map(h => h.lesson.id)).toEqual(['L1', 'L2']); // next Sunday: last week's L2 is due
   });
 });

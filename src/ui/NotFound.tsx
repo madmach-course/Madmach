@@ -1,18 +1,11 @@
-import type { ReactNode } from 'react';
-import { Link } from 'react-router';
+import { PlainPage } from './PlainPage';
 
-/** Shown for a URL that names nothing in the course; the link goes to wherever the student is up to. */
-export function NotFound({ sideToggle }: { sideToggle: ReactNode }) {
+/** Shown for a URL that names nothing in the app. */
+export function NotFound() {
   return (
-    <>
-      <header className="a-bar d-bar material">{sideToggle}<span className="t">הדף לא נמצא</span></header>
-      <div className="d-scroll">
-        <div className="a-content">
-          <h1>אין כאן כלום</h1>
-          <p className="sub">הכתובת הזאת לא מצביעה על שיעור או על תרגיל במסלול.</p>
-          <Link className="btn" replace to="/">למקום שבו עצרתי ←</Link>
-        </div>
-      </div>
-    </>
+    <PlainPage title="הדף לא נמצא">
+      <h1>אין כאן כלום</h1>
+      <p className="sub">הכתובת הזאת לא מצביעה על קורס, על שיעור או על תרגיל.</p>
+    </PlainPage>
   );
 }

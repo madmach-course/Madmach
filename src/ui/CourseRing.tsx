@@ -1,10 +1,10 @@
-import { course } from '../content/course';
+import type { Course } from '../content/types';
 import { courseProgress } from '../domain/course';
 import type { Progress } from '../domain/progress';
 import { Ring } from './Icons';
 
 /** How close the student is to finishing the whole path: a donut with the percentage beside it, in the top bar. */
-export function CourseRing({ progress }: { progress: Progress }) {
+export function CourseRing({ course, progress }: { course: Course; progress: Progress }) {
   const c = courseProgress(course, progress);
   const pct = c.total ? Math.round((100 * c.done) / c.total) : 0;
   const title = `${c.done} מתוך ${c.total} שלבים · ${c.sections.done}/${c.sections.total} נושאים · ${c.exercises.done}/${c.exercises.total} תרגילים`;

@@ -1,0 +1,39 @@
+# mechina — notes for `/add-lesson mechina`
+
+The prep course (סדנת רענון במתמטיקה) that runs before the semester. Read by the add-lesson skill; the app does not.
+
+## Teacher
+
+משה פרלשטיין — every lesson's `teacher`.
+
+## Lesson folders
+
+`data/mechina/lessons/lesson N/`. The slides PDF is `lesson N.pdf`, or a Hebrew name the teacher gave the file (`סדנת רענון 3.pdf`). A second PDF named `… original.pdf` or `…תעתיק…` is the handwriting or an AI transcript: the handwriting is the authority on the math, the transcript and the typed version are for Hebrew wording only. Say which was used in the lesson file's header comment.
+
+`homework.md` first line: `תאריך: YYYY-MM-DD` (the day the lesson was given), then a blank line, then the teacher's homework in their words: booklet name, chapter, printed pages, and what to skip or defer ("אל תפתרו עדיין אי-שיוויונים").
+
+## Booklets
+
+Two, named in homework.md as the first column spells them.
+
+| homework.md name | PDF under `data/mechina/exercises/` | Content |
+|---|---|---|
+| `חוברת מכינת אלצ` | `course exercises (חוברת מכינת אלצ).pdf` (19 pages) | `src/content/mechina/exercises/alatz.ts` |
+| `חוברת מכינה כללית` | `חוברת מכינה כללית.pdf` (172 pages) | `src/content/mechina/exercises/general/`, one file per topic |
+
+**Page offsets.** The אלצ booklet has no printed page numbers; homework.md names its chapters (פרק 2 אי-שיוויונות = PDF pages 3–6, פרק 3 = 6–9, פרק 4 = 9–12, פרק 5 = 13–17). The general booklet's printed page numbers are one more than the PDF page up to chapter 13 (homework "עמ' 70" is PDF page 69); from chapter 14 (trigonometry, printed 105) on they coincide. `general/_shared.ts` records this beside `GENERAL_PDF`.
+
+**Pages with nothing to ingest.** A page that holds only a table (אלצ 14, general 106), an explanation (general 69–70, 77–78) or the chapter's answers ("תשובות": general 76, 84) gets no group; its exercises, if any, join the neighbouring page's group. The answer pages are what step 4 compares against.
+
+## Id blocks
+
+Each exercise file owns a thousand-block, listed in `src/content/mechina/exercises/index.ts`: alatz E1–E999 / G1–G99, then general `equations` E1000+ / G100+, `higher` E2000+ / G200+, `inequalities` E3000+ / G300+, `exponential` E4000+ / G400+, `logs` E5000+ / G500+, `trig` E6000+ / G600+. A new topic file takes the next free thousand and is added to that list. Help-sheet ids are `H.<slug>`.
+
+## Help sheet
+
+`data/mechina/help sheets/נוסחאות עזר מכינת אלץ.pdf` → `src/content/mechina/help.ts`, listed in `course.ts` under `helpPdfs`. The teacher expects it in the exam ("כדאי להתרגל לעבוד עם אלה שבדף הנוסחאות"), so solutions cite its entries by id.
+
+## Quirks
+
+- The teacher defers parts of a chapter to a later lesson in homework.md ("תוכלו לחכות עם משוואות לשיעור הבא"); the deferred pages are uncovered on purpose until that lesson's homework.md assigns them. Say so in the report.
+- The exam is multiple choice ("מבחן אמריקאי"); identity proofs are not examined but are still ingested when assigned.

@@ -1,15 +1,34 @@
 import { describe, expect, test } from 'vitest';
 import { validateCourse } from '../src/domain/validate';
 import { fixture } from './fixture';
-import { course } from '../src/content/course';
+import { courses } from '../src/content';
 
 describe('validateCourse', () => {
-  test('the course content has no problems', () => {
-    expect(validateCourse(course)).toEqual([]);
+  test.each(courses.map(c => [c.slug, c] as const))('the %s course content has no problems', (_slug, c) => {
+    expect(validateCourse(c)).toEqual([]);
+  });
+
+  test('every registered course has a distinct slug and a title', () => {
+    expect(new Set(courses.map(c => c.slug)).size).toBe(courses.length);
+    for (const c of courses) { expect(c.slug).toMatch(/^[a-z0-9-]+$/); expect(c.title.trim()).not.toBe(''); }
   });
 
   test('the test fixture has no problems', () => {
     expect(validateCourse(fixture())).toEqual([]);
+  });
+
+  test('reports a lesson whose date is missing or not a real ISO day', () => {
+    for (const bad of ['', '14.10.2026', '2026-10-1', '2026-02-30', '2026-13-45', undefined]) {
+      const c = fixture();
+      (c.lessons[0] as { date?: string }).date = bad;
+      const problems = validateCourse(c);
+      expect(problems).toHaveLength(1);
+      expect(problems[0]).toContain('L1');
+      expect(problems[0]).toContain('date');
+    }
+    const c = fixture();
+    c.lessons[0].date = '2024-02-29';
+    expect(validateCourse(c)).toEqual([]);
   });
 
   test('reports a step reference that matches no technique or help-sheet entry', () => {

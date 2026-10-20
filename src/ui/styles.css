@@ -240,6 +240,38 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .done-row{display:flex;align-items:center;gap:10px;padding:4px 0;font-weight:600;width:auto}
 .nav-row{display:flex;justify-content:space-between;margin-top:22px}
 
+/* a page outside a course: the home, an empty course, not found */
+.page{display:flex;flex-direction:column;height:100%}
+.tbtn.home{display:inline-grid;place-items:center;padding:6px}
+.a-brand .a-app{margin-top:6px}
+
+/* home: a card per course */
+.home-in{max-width:880px;margin:0 auto;padding:36px 32px 120px}
+.home-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:22px}
+.home-head h1{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:2px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:14px;padding:20px 22px;border-radius:18px;background:var(--surface);color:var(--text);box-shadow:0 0 0 1px var(--sep),var(--shadow);transition:transform 160ms cubic-bezier(.2,.9,.3,1),box-shadow 160ms}
+.card:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--sep),var(--shadow-lg)}
+.card:active{transform:scale(.985)}
+.card-head{display:flex;align-items:center;gap:16px}
+.card-ring{position:relative;flex:none;display:grid;place-items:center}
+.card-ring .ring{grid-area:1/1}
+.card-ring .pct{grid-area:1/1;font-size:12px;font-weight:700;color:var(--text-2);font-variant-numeric:tabular-nums}
+.card-titles{min-width:0}
+.card h2{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin-top:2px}
+.card-lines{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-2);min-height:22px}
+.card .line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card .line .k{font-weight:600;color:var(--text)}
+.card .line.muted{color:var(--text-3)}
+.card .line.err{color:var(--orange)}
+.card .line .warn{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;background:var(--orange-soft);color:var(--orange);font-weight:600;font-size:13px}
+.card .line .ok{color:var(--green);font-weight:600}
+@media (max-width:600px){
+  .home-in{padding:24px 16px 80px}
+  .cards{grid-template-columns:1fr}
+  .a-content{padding-left:16px;padding-right:16px}
+}
+
 /* layout */
 .D{display:grid;grid-template-columns:270px 1fr;height:100%;transition:grid-template-columns 380ms cubic-bezier(.32,.72,0,1)}
 .D.noside{grid-template-columns:0px 1fr}
@@ -263,7 +295,8 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .d-start:hover{background:var(--btn-bg-hover)}
 
 @media (prefers-reduced-motion: reduce){
-  .D,.d-desk,.chev,.a-fh .chev{transition:none}
+  .D,.d-desk,.chev,.a-fh .chev,.card{transition:none}
+  .card:hover{transform:none}
   .g-curve,.g-mark,.g-later{animation:none}
   *{animation-duration:1ms !important}
   button:active{transform:none}

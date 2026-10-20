@@ -1,9 +1,9 @@
-import type { Exercise } from '../content/types';
+import type { Course, Exercise } from '../content/types';
 import { defaultSolution, isUnread } from '../domain/course';
 import type { Progress } from '../domain/progress';
 import { Graph } from './Graph';
 import { Html } from './Html';
-import { groupOf, kindLabel, lessonN, refs } from './index';
+import { kindLabel, lessonN, lookups } from './index';
 
 /** Per-session view state of solutions: which one is picked, how far it is revealed, which "למה?" are open. */
 export interface SolutionUI {
@@ -13,6 +13,7 @@ export interface SolutionUI {
 }
 
 interface Props {
+  course: Course;
   ex: Exercise;
   progress: Progress;
   ui: SolutionUI;
@@ -22,14 +23,15 @@ interface Props {
   onRef: (refId: string) => void;
 }
 
-function Chip({ id, onRef }: { id: string; onRef: (id: string) => void }) {
-  const r = refs.get(id)!;
+function Chip({ course, id, onRef }: { course: Course; id: string; onRef: (id: string) => void }) {
+  const r = lookups(course).refs.get(id)!;
   return r.kind === 'technique'
     ? <button className="chip" data-ref={id} onClick={() => onRef(id)}><span className="k">שיעור {r.lesson!.n}</span><Html html={r.title} /></button>
     : <button className="chip help" data-ref={id} onClick={() => onRef(id)}><span className="k">∑ נוסחאות</span><Html html={r.title} /></button>;
 }
 
-export function SolutionView({ ex, progress, ui, setUI, onMode, onRead, onRef }: Props) {
+export function SolutionView({ course, ex, progress, ui, setUI, onMode, onRead, onRef }: Props) {
+  const { groupOf, refs } = lookups(course);
   const s = ex.sols.find(x => x.id === ui.active[ex.id]) ?? defaultSolution(ex, progress);
   const stage = ui.stage[s.id] ?? 0;
   const reveal = (n: 0 | 1 | 2) => setUI(u => ({ ...u, stage: { ...u.stage, [s.id]: n } }));
@@ -41,7 +43,7 @@ export function SolutionView({ ex, progress, ui, setUI, onMode, onRead, onRef }:
         <div className="sol-tabs">
           {ex.sols.map(x => (
             <button key={x.id} className={`sol-tab ${x.id === s.id ? 'on' : ''}`} onClick={() => setUI(u => ({ ...u, active: { ...u.active, [ex.id]: x.id } }))}>
-              {kindLabel(x)} · {x.label}{isUnread(x, progress) && <span className="dot" />}
+              {kindLabel(course, x)} · {x.label}{isUnread(x, progress) && <span className="dot" />}
             </button>
           ))}
         </div>
@@ -51,7 +53,7 @@ export function SolutionView({ ex, progress, ui, setUI, onMode, onRead, onRef }:
           <b>פתרון כללי.</b> {groupOf.get(ex.id)!.lesson ? 'נכתב לפני שהנושא נלמד בשיעור.' : 'הנושא עוד לא נלמד בשיעור.'} המרצה עשוי ללמד דרך אחרת — אחרי השיעור יתווסף פתרון לפי השיטה שלו.
         </div>
       )}
-      {unread && <div className="new-note"><span className="pill new">חדש</span> פתרון שנוסף אחרי שיעור {lessonN(s.addedAfter!)}.</div>}
+      {unread && <div className="new-note"><span className="pill new">חדש</span> פתרון שנוסף אחרי שיעור {lessonN(course, s.addedAfter!)}.</div>}
       <div className="sol-bar">
         <div className="seg mode-seg">
           <button className={progress.mode === 'explain' ? 'on' : ''} onClick={() => onMode('explain')}>עם הסברים</button>
@@ -78,7 +80,7 @@ export function SolutionView({ ex, progress, ui, setUI, onMode, onRead, onRef }:
                     <Html html={st.t} />
                     {(st.why || st.refs.length > 0) && (
                       <div className="step-refs">
-                        {st.refs.map(id => <Chip key={id} id={id} onRef={onRef} />)}
+                        {st.refs.map(id => <Chip key={id} course={course} id={id} onRef={onRef} />)}
                         <button className={`why-btn ${open ? 'on' : ''}`} onClick={() => setUI(u => ({ ...u, why: { ...u.why, [key]: !open } }))}>{open ? 'הסתרה' : 'למה?'}</button>
                       </div>
                     )}

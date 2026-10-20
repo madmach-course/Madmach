@@ -1,5 +1,6 @@
 .DS_Store
 node_modules/
 dist/
-# personal progress, written by the dev server
+# personal progress, written by the dev server, one file per course
+progress/
 progress.json

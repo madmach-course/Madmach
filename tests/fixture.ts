@@ -3,14 +3,15 @@ import type { Course } from '../src/content/types';
 /** A minimal course that passes validation; tests break one thing at a time. */
 export function fixture(): Course {
   return {
+    slug: 'test', title: 'קורס לדוגמה', code: '000',
     lessons: [
       {
-        id: 'L1', n: 1, title: 'one', teacher: 't', subtitle: '', pdf: '/lessons/lesson 1.pdf',
+        id: 'L1', n: 1, date: '2026-10-09', title: 'one', teacher: 't', subtitle: '', pdf: '/lessons/lesson 1.pdf',
         sections: [{ id: 'L1.s1', page: 1, title: 'sec', body: '<p>$x>1$</p>' }],
         techniques: [{ id: 'L1.flip', section: 'L1.s1', title: 'flip', rule: '$a>b$' }],
       },
       {
-        id: 'L2', n: 2, title: 'two', teacher: 't', subtitle: '', pdf: '/lessons/lesson 2.pdf',
+        id: 'L2', n: 2, date: '2026-10-14', title: 'two', teacher: 't', subtitle: '', pdf: '/lessons/lesson 2.pdf',
         sections: [{ id: 'L2.s1', page: 1, title: 'sec', body: '<p>text</p>' }],
         techniques: [{ id: 'L2.domain', section: 'L2.s1', title: 'domain', rule: 'rule' }],
       },

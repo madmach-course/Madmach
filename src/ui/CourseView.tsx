@@ -1,0 +1,110 @@
+import { useEffect, useRef, useState } from 'react';
+import { Navigate, useLocation, useNavigate } from 'react-router';
+import type { Course, ExerciseGroup, LessonId } from '../content/types';
+import { exercisesOf, firstOpenExercise } from '../domain/course';
+import { tickNow } from '../domain/progress';
+import { defaultPanels, formatRoute, landingRoute, sectionAfter, type Panels, type Route } from '../domain/route';
+import { Desk } from './Desk';
+import { EmptyCourse } from './EmptyCourse';
+import { SidebarIcon } from './Icons';
+import { LessonView } from './LessonView';
+import { Popover } from './Popover';
+import { Sidebar } from './Sidebar';
+import type { SolutionUI } from './SolutionView';
+import { flash, lookups, reduceMotion } from './index';
+import { useProgress } from './useProgress';
+
+interface Props { course: Course; route: Route | null } // route null → land wherever the student is up to
+
+/** One course: its learning path in the sidebar and the lesson or exercise the URL names. Every navigation replaces the URL (no history), and a refresh comes back to the same place. */
+export function CourseView({ course, route }: Props) {
+  const { exerciseById, groupOf, lessonById, refs } = lookups(course);
+  const { load, progress, saveError, update } = useProgress(course.slug);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [side, setSide] = useState(true);
+  const [col, setCol] = useState<{ ex: string; lesson: LessonId } | null>(null); // a lesson column opened for a technique from another lesson
+  const [sol, setSol] = useState<SolutionUI>({ active: {}, stage: {}, why: {} });
+  const [popped, setPopped] = useState<string | null>(null);
+  const [jump, setJump] = useState(0); // bumped when the sidebar asks the full lesson to scroll to a section
+  const [pendingFlash, setPendingFlash] = useState<{ id: string; delay: number } | null>(null);
+  const lastPanels = useRef<Panels>(defaultPanels); // the panels the next exercise opens with
+
+  useEffect(() => { if (route?.type === 'exercise') lastPanels.current = route.panels; });
+
+  useEffect(() => {
+    if (!pendingFlash) return;
+    const t = setTimeout(() => flash(pendingFlash.id), pendingFlash.delay);
+    return () => clearTimeout(t);
+  }, [pendingFlash]);
+
+  if (load.status === 'loading') return null;
+  if (load.status === 'error' || !progress) return <div className="a-content"><h1>ההתקדמות לא נטענה</h1><p className="sub">{load.status === 'error' ? load.message : ''}</p></div>;
+
+  if (!route) {
+    const landing = landingRoute(course, progress, lastPanels.current);
+    return landing ? <Navigate replace to={formatRoute(course, landing)} /> : <EmptyCourse course={course} />;
+  }
+  const url = formatRoute(course, route);
+  if (url !== location.pathname + location.search) return <Navigate replace to={url} />; // e.g. a stale lesson segment
+
+  const go = (r: Route) => navigate(formatRoute(course, r), { replace: true });
+  const openExercise = (id: string) => { go({ type: 'exercise', ex: id, panels: lastPanels.current }); setPopped(null); };
+  const openLesson = (id: LessonId) => go({ type: 'lesson', lesson: id, section: null });
+  const openSection = (id: LessonId, section: string) => { go({ type: 'lesson', lesson: id, section }); setJump(j => j + 1); };
+  const openGroup = (g: ExerciseGroup) => openExercise(firstOpenExercise(g.ex, progress).id);
+  const setPanels = (change: Partial<Panels>) => { if (route.type === 'exercise') go({ ...route, panels: { ...route.panels, ...change } }); };
+  const goRef = (id: string) => {
+    if (route.type !== 'exercise') return;
+    const r = refs.get(id)!;
+    if (r.kind === 'technique') { setCol({ ex: route.ex, lesson: r.lesson!.id }); setPendingFlash({ id: `d-tech-${id}`, delay: route.panels.lesson || reduceMotion() ? 0 : 400 }); setPanels({ lesson: true }); }
+    else { setPendingFlash({ id: `d-help-${id}`, delay: route.panels.help || reduceMotion() ? 0 : 400 }); setPanels({ help: true }); }
+  };
+
+  const sideToggle = <button className="tbtn" title="הצגה / הסתרה של המסלול" onClick={() => setSide(!side)}><SidebarIcon /></button>;
+  // a tick records when it was made; folding is just on or off
+  const toggle = (key: 'done' | 'sections' | 'folded', id: string) =>
+    update(p => ({ ...p, [key]: { ...p[key], [id]: p[key][id] ? false : key === 'folded' ? true : tickNow() } }));
+  const toggleDone = (id: string) => setPopped(toggle('done', id)?.done[id] ? id : null);
+  const toggleSection = (id: string) => {
+    const studied = !!toggle('sections', id)?.sections[id];
+    setPopped(studied ? id : null);
+    // on the full lesson, ticking a section moves the URL on to the next one, so a refresh resumes there
+    if (studied && route.type === 'lesson') {
+      const lesson = lessonById.get(route.lesson)!;
+      if (lesson.sections.some(s => s.id === id)) go({ ...route, section: sectionAfter(lesson, id) });
+    }
+  };
+
+  return (
+    <div className={`D ${side ? '' : 'noside'}`}>
+      <Sidebar course={course} route={route} progress={progress} onSection={openSection} onGroup={openGroup} onFold={id => toggle('folded', id)} />
+      <main className="d-main">
+        {route.type === 'lesson' ? (
+          <LessonView course={course} lesson={lessonById.get(route.lesson)!} section={route.section} jump={jump} sideToggle={sideToggle} progress={progress} popped={popped}
+            onStart={id => openExercise(firstOpenExercise(exercisesOf(course, id), progress).id)} onToggleSection={toggleSection} />
+        ) : (
+          <Desk
+            course={course}
+            ex={exerciseById.get(route.ex)!}
+            col={col?.ex === route.ex ? col.lesson : groupOf.get(route.ex)!.lesson}
+            lessonOpen={route.panels.lesson} help={route.panels.help} progress={progress} popped={popped} sol={sol} setSol={setSol}
+            sideToggle={sideToggle}
+            onGo={openExercise}
+            onFullLesson={openLesson}
+            onToggleDone={toggleDone}
+            onToggleSection={toggleSection}
+            onLessonOpen={lesson => setPanels({ lesson })}
+            onHelp={help => setPanels({ help })}
+            onMode={mode => update(p => ({ ...p, mode }))}
+            onRead={id => update(p => ({ ...p, read: { ...p.read, [id]: true } }))}
+            onRef={goRef}
+          />
+        )}
+        {saveError && <div className="save-error">השמירה נכשלה: {saveError}</div>}
+      </main>
+      <Popover course={course} />
+    </div>
+  );
+}
+

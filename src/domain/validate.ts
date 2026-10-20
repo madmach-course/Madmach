@@ -2,6 +2,13 @@ import type { Course, Graph } from '../content/types';
 import { tracePolylines } from './graph';
 import { mathErrors } from './math';
 
+/** An ISO day that exists on the calendar, e.g. `2026-10-14` but not `2026-02-30`. */
+const isDay = (d: string | undefined) => {
+  if (typeof d !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+  const t = new Date(`${d}T00:00:00Z`);
+  return !Number.isNaN(t.getTime()) && t.toISOString().slice(0, 10) === d;
+};
+
 /** Every way the course content can be broken, one human-readable line each. Empty means valid. */
 export function validateCourse(course: Course): string[] {
   const problems: string[] = [];
@@ -45,6 +52,7 @@ export function validateCourse(course: Course): string[] {
   const taughtIn = new Map(course.lessons.flatMap(l => l.techniques.map(t => [t.id, l] as const)));
 
   for (const l of course.lessons) {
+    if (!isDay(l.date)) problems.push(`${l.id}: date "${l.date}" is not a valid day (YYYY-MM-DD)`);
     for (const s of l.sections) {
       math(`${s.id} title`, s.title); math(`${s.id} body`, s.body);
       const slots = s.body.split('<graph/>').length - 1, drawn = s.graphs?.length ?? 0;

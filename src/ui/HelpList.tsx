@@ -1,9 +1,9 @@
-import { course } from '../content/course';
+import type { Course } from '../content/types';
 import { Html } from './Html';
 import { pdfHref } from './index';
 
 /** The re-authored help sheet; each entry is anchored as `${prefix}-help-${id}`. */
-export function HelpList({ prefix }: { prefix: string }) {
+export function HelpList({ course, prefix }: { course: Course; prefix: string }) {
   return (
     <div className="help compact">
       {course.help.map(g => (

@@ -1,6 +1,6 @@
 /*
  * Course content model. Every text field is HTML in which `$…$` is inline math
- * and `$$…$$` is display math (KaTeX). Ids are stable: progress.json refers to them.
+ * and `$$…$$` is display math (KaTeX). Ids are stable: a course's progress file refers to them.
  */
 
 export type LessonId = `L${number}`;
@@ -27,10 +27,11 @@ export interface Technique {
 export interface Lesson {
   id: LessonId;
   n: number;
+  date: string; // the day the lesson was given, ISO `YYYY-MM-DD`, from the first line of the lesson folder's homework.md
   title: string;
   teacher: string;
   subtitle: string;
-  pdf: string; // path served by the dev server, e.g. "/lessons/lesson 1.pdf"
+  pdf: string; // path served by the dev server, e.g. "/data/mechina/lessons/lesson 1/lesson 1.pdf"
   sections: Section[];
   techniques: Technique[];
 }
@@ -141,7 +142,17 @@ export interface ExerciseGroup {
   ex: Exercise[];
 }
 
-export interface Course {
+/**
+ * A course the student is taking. The slug names its data folder (`data/<slug>/`), its content folder
+ * (`src/content/<slug>/`), its URL segment and its progress file, so it is short, lower-case and permanent.
+ */
+export interface CourseInfo {
+  slug: string;
+  title: string; // Hebrew
+  code?: string; // the university's course code; the prep course has none
+}
+
+export interface Course extends CourseInfo {
   lessons: Lesson[];
   help: HelpGroup[];
   helpPdfs: string[]; // the help-sheet PDFs the entries come from

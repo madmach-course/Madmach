@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
-import { course } from '../content/course';
-import type { Exercise, LessonId } from '../content/types';
+import type { Course, Exercise, LessonId } from '../content/types';
 import { exercisesOf, unreadIn, windowAround } from '../domain/course';
 import type { Progress } from '../domain/progress';
 import { Graph } from './Graph';
@@ -10,9 +9,10 @@ import { CourseRing } from './CourseRing';
 import { BookIcon, CheckIcon } from './Icons';
 import { LessonFlow } from './LessonFlow';
 import { SolutionView, type SolutionUI } from './SolutionView';
-import { groupOf, lessonById, lessonN, pdfHref } from './index';
+import { lessonN, lookups, pdfHref } from './index';
 
 interface Props {
+  course: Course;
   ex: Exercise;
   col: LessonId | null; // lesson shown in the lesson column
   lessonOpen: boolean; // the lesson column is unfolded
@@ -38,6 +38,7 @@ const ROADMAP = 12;
 
 /** Practice: lesson (folded on request) | one exercise | help sheet (folded unless opened). */
 export function Desk(p: Props) {
+  const { course } = p, { groupOf, lessonById } = lookups(course);
   const g = groupOf.get(p.ex.id)!;
   const xs = exercisesOf(course, g.lesson), i = xs.indexOf(p.ex), lesson = p.col ? lessonById.get(p.col) : undefined;
   const w = windowAround(i, xs.length, ROADMAP); // the roadmap shows only the exercises around this one
@@ -59,7 +60,7 @@ export function Desk(p: Props) {
           {w.end < xs.length && <button className="c-more" title={`${xs.length - w.end} תרגילים נוספים`} onClick={() => p.onGo(xs[w.end].id)}>{xs.length - w.end}+</button>}
         </div>
         <button className={`tbtn ${p.help ? 'on' : ''}`} onClick={() => p.onHelp(!p.help)}>∑ דף נוסחאות</button>
-        <CourseRing progress={p.progress} />
+        <CourseRing course={course} progress={p.progress} />
       </header>
       <div className={`d-desk ${p.help ? 'help-open' : ''} ${p.lessonOpen ? '' : 'lesson-closed'}`}>
         <section className="c-col c-lesson" key={p.col ?? 'none'} inert={!p.lessonOpen}>
@@ -75,7 +76,7 @@ export function Desk(p: Props) {
           </div>
         </section>
         <section className="c-col c-ex" key={p.ex.id}>
-          <div className="c-colh"><b>{g.title}</b>{g.homework && <span className="chip hw" title="המרצה נתן את הקבוצה הזאת כשיעורי בית"><span className="k">שיעורי בית</span> שיעור {lessonN(g.homework)}</span>}<span className="src">תרגיל {i + 1} מתוך {xs.length}</span></div>
+          <div className="c-colh"><b>{g.title}</b>{g.homework && <span className="chip hw" title="המרצה נתן את הקבוצה הזאת כשיעורי בית"><span className="k">שיעורי בית</span> שיעור {lessonN(course, g.homework)}</span>}<span className="src">תרגיל {i + 1} מתוך {xs.length}</span></div>
           <Html as="div" className="c-prob" html={p.ex.prob} />
           {p.ex.graph && <Graph g={p.ex.graph} />}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -84,7 +85,7 @@ export function Desk(p: Props) {
             </label>
             <a className="src" href={pdfHref(g.pdf, g.page)} target="_blank" rel="noopener">תרגיל {p.ex.num} במקור ↗</a>
           </div>
-          <SolutionView ex={p.ex} progress={p.progress} ui={p.sol} setUI={p.setSol} onMode={p.onMode} onRead={p.onRead} onRef={p.onRef} />
+          <SolutionView course={course} ex={p.ex} progress={p.progress} ui={p.sol} setUI={p.setSol} onMode={p.onMode} onRead={p.onRead} onRef={p.onRef} />
           <div className="nav-row">
             <button className="btn" disabled={i === 0} onClick={() => p.onGo(xs[i - 1].id)}>→ הקודם</button>
             <button className="btn" disabled={i === xs.length - 1} onClick={() => p.onGo(xs[i + 1].id)}>הבא ←</button>
@@ -93,7 +94,7 @@ export function Desk(p: Props) {
         <aside className="c-col c-help">
           <div className="d-help-in">
             <div className="c-colh"><b>∑ דף נוסחאות</b><button className="btn ghost" onClick={() => p.onHelp(false)}>קיפול ←</button></div>
-            <HelpList prefix="d" />
+            <HelpList course={course} prefix="d" />
           </div>
         </aside>
       </div>

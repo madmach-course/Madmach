@@ -1,16 +1,17 @@
 import { useState, type ReactNode } from 'react';
-import { course } from '../content/course';
-import type { ExerciseGroup, Lesson, LessonId } from '../content/types';
+import { Link } from 'react-router';
+import type { Course, ExerciseGroup, Lesson, LessonId } from '../content/types';
 import { homeworkProgress, lessonProgress, sectionProgress, unreadCount, unreadIn } from '../domain/course';
 import type { Progress } from '../domain/progress';
 import type { Route } from '../domain/route';
 import { Html } from './Html';
-import { BookIcon, CheckIcon, ChevronIcon, FolderIcon, MoonIcon, PencilIcon, Ring, SunIcon } from './Icons';
-import { groupOf, lessonN } from './index';
+import { BookIcon, CheckIcon, ChevronIcon, FolderIcon, HomeIcon, MoonIcon, PencilIcon, Ring, SunIcon } from './Icons';
+import { lessonN, lookups } from './index';
 import { useTheme } from './useTheme';
 
 interface Props {
-  route: Route | null;
+  course: Course;
+  route: Route;
   progress: Progress;
   onSection: (lesson: LessonId, section: string) => void;
   onGroup: (g: ExerciseGroup) => void;
@@ -39,20 +40,21 @@ function Folder({ icon, label, count, title, open, holdsRoute, dot, onToggle, ch
 }
 
 /** The learning path: each lesson is a header with two folders, its sections and its exercise groups, then the "ללא שיעור" folder. A lesson folds to its header from the header. */
-export function Sidebar({ route, progress, onSection, onGroup, onFold }: Props) {
+export function Sidebar({ course, route, progress, onSection, onGroup, onFold }: Props) {
+  const { groupOf } = lookups(course);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const count = (g: ExerciseGroup) => `${g.ex.filter(e => progress.done[e.id]).length}/${g.ex.length}`;
-  const groupOn = (g: ExerciseGroup) => route?.type === 'exercise' && groupOf.get(route.ex) === g;
+  const groupOn = (g: ExerciseGroup) => route.type === 'exercise' && groupOf.get(route.ex) === g;
   const folder = course.groups.filter(g => g.lesson === null);
   // a group the teacher assigned as homework: "ש״ב" when it was assigned at its own lesson, otherwise with that lesson's number
-  const hwTag = (g: ExerciseGroup) => g.homework ? (g.homework === g.lesson ? 'ש״ב' : `ש״ב ${lessonN(g.homework)}`) : undefined;
+  const hwTag = (g: ExerciseGroup) => g.homework ? (g.homework === g.lesson ? 'ש״ב' : `ש״ב ${lessonN(course, g.homework)}`) : undefined;
   const { theme, toggle } = useTheme();
 
   const lessonBody = (l: Lesson) => {
     const sp = sectionProgress(l, progress), p = lessonProgress(course, progress, l.id), hw = homeworkProgress(course, progress, l.id);
     const groups = course.groups.filter(g => g.lesson === l.id);
-    const onLesson = route?.type === 'lesson' && route.lesson === l.id;
-    const onPractice = route?.type === 'exercise' && groupOf.get(route.ex)!.lesson === l.id;
+    const onLesson = route.type === 'lesson' && route.lesson === l.id;
+    const onPractice = route.type === 'exercise' && groupOf.get(route.ex)!.lesson === l.id;
     return <>
       <Folder icon={<BookIcon />} label="השיעור" count={`${sp.done}/${sp.total}`} open={open[`${l.id}:lesson`]} holdsRoute={onLesson} onToggle={v => setOpen({ ...open, [`${l.id}:lesson`]: v })}>
         {l.sections.map((s, i) => {
@@ -73,12 +75,13 @@ export function Sidebar({ route, progress, onSection, onGroup, onFold }: Props) 
     <nav className="a-side">
       <div className="a-brand">
         <div className="a-brand-row">
-          <div className="a-app">מתמטיקה</div>
+          <Link className="tbtn home" to="/" replace title="לכל הקורסים" aria-label="לכל הקורסים"><HomeIcon /></Link>
           <button className="tbtn theme" title={theme === 'dark' ? 'מצב בהיר' : 'מצב כהה'} aria-label={theme === 'dark' ? 'מצב בהיר' : 'מצב כהה'} onClick={toggle}>
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
         </div>
-        <div className="a-sub">סדנת רענון · המכללה למנהל</div>
+        <div className="a-app">{course.title}</div>
+        {course.code && <div className="a-sub">{course.code}</div>}
       </div>
       {course.lessons.map(l => {
         const p = lessonProgress(course, progress, l.id), sp = sectionProgress(l, progress), un = unreadCount(course, progress, l.id);
