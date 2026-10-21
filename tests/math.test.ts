@@ -10,6 +10,11 @@ describe('renderMathHtml', () => {
   it('renders display math as its own block', () => {
     expect(renderMathHtml('<p>לכן:</p>$$x=1$$')).toMatch(/<div class="md" dir="ltr">/);
   });
+
+  it('isolates Hebrew text inside math so a digit after it is not pulled into the right-to-left run', () => {
+    expect(renderMathHtml('$$x=1\\ \\text{או}\\ 2x=3$$')).toContain('\u2067או\u2069');
+    expect(renderMathHtml('$$x=1\\ \\text{or}\\ 2x=3$$')).not.toContain('\u2067');
+  });
 });
 
 describe('plainText', () => {

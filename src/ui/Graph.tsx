@@ -69,7 +69,7 @@ function Plane({ g, y, w }: { g: Spec; y: [number, number]; w: number }) {
     d: tracePolylines(c.f, g.x, y, pointXs).map(l => 'M' + l.map(([a, b]) => `${px(a).toFixed(1)} ${py(b).toFixed(1)}`).join('L')),
   }));
   const labels: ReactNode[] = [];
-  curves.forEach((c, i) => labels.push(<Label key={`c${i}`} x={px(c.at)} y={py(c.f(c.at))} tex={c.label} className={tone(c.tone, 'a')}
+  curves.forEach((c, i) => c.label && labels.push(<Label key={`c${i}`} x={px(c.at)} y={py(c.f(c.at))} tex={c.label} className={tone(c.tone, 'a')}
     shift={c.side === 'above' ? 'translate(6px, calc(-100% - 4px))' : 'translate(6px, 4px)'} />));
   (g.lines ?? []).forEach((l, i) => l.label && labels.push(<Label key={`l${i}`} x={R} y={py(l.y)} tex={l.label} shift="translate(-100%, calc(-100% - 3px))" className="tone-text2" />));
   (g.points ?? []).forEach((p, i) => p.label && labels.push(<Label key={`p${i}`} x={px(p.x)} y={py(p.y)} tex={p.label} shift={SHIFT[p.side ?? 'above']} className={tone(p.tone, 'text')} />));

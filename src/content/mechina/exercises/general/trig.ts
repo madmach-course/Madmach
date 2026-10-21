@@ -6,7 +6,8 @@ const r = String.raw;
 /**
  * General booklet, chapter 14: trigonometry, assigned at lesson 4 ("פרק 14 טריגונומטריה (עמ' 105-113)").
  * Ids: E6000–E6999, G600–G699. In this chapter the printed page number equals the PDF page (105–113).
- * The equations on pages 112–113 wait for lesson 5, as the teacher said ("תוכלו לחכות עם משוואות לשיעור הבא").
+ * The equations on pages 112–113 were deferred at lesson 4 ("תוכלו לחכות עם משוואות לשיעור הבא") and assigned again at
+ * lesson 5; they live in trig-equations*.ts (E7000+ / G700+).
  * Three parts: pages 105–108 (unit circle, radians, the table, numeric identities, "find the others"),
  * pages 109–110 (the 25 identities to prove) and pages 110–111 (expressions, computations, simplifying, the tg/ctg identities).
  */

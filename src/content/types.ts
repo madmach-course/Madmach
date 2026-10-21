@@ -89,7 +89,7 @@ export type Tone = 'a' | 'b' | 'in' | 'out';
 
 export interface Curve {
   f: (x: number) => number; // NaN or ±Infinity where undefined; the drawing breaks there
-  label: string;
+  label: string; // empty: no label (a helper ray whose point carries the label)
   at: number; // the x where the label sits beside the curve
   side?: 'above' | 'below'; // which side of the curve the label is on (default below)
   tone?: Tone; // default a

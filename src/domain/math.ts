@@ -7,7 +7,11 @@ const INLINE = /\$([^$]+?)\$/g;
 const TIGHT = /^[,.;:!?)\]"']/;
 
 // a plain | renders as a short divides-sign in the system font; draw it as a text bar instead
-const prepare = (tex: string) => tex.replace(/(?<!\\)\|/g, '\\text{|}');
+const BAR = /(?<!\\)\|/g;
+// Hebrew inside \text{…} is wrapped in a bidi isolate (RLI … PDI): without it the browser's bidi algorithm pulls a digit
+// that follows the Hebrew word into its right-to-left run, so "\text{או} 2x" would show as "2 אוx"
+const HEBREW_TEXT = /\\text\{([^{}]*[\u0590-\u05FF][^{}]*)\}/g;
+const prepare = (tex: string) => tex.replace(BAR, '\\text{|}').replace(HEBREW_TEXT, '\\text{\u2067$1\u2069}');
 
 export function renderTex(tex: string, display: boolean): string {
   return katex.renderToString(prepare(tex), { displayMode: display, throwOnError: false, strict: false });
