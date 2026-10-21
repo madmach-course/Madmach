@@ -4,7 +4,7 @@ Where this repo publishes work, and its triage labels: `.agent/config.md`.
 
 ## The app
 
-`npm run dev` runs the study app: a home with a card per course, and a course view. `npm run check` typechecks and runs the tests, including the content validator.
+`npm run dev` runs the study app: a home with a card per course, and a course view. `npm run check` typechecks and runs the tests, including the content validator. `npm run freeze-ids` records new content ids in `src/content/frozen-ids.json`; the check fails on a pushed id that is gone or means something else, because students' clones keep progress keyed by id. Students pull `main` (`README.md` is their setup guide): work on a branch and merge into `main` only once the lesson and its homework are checked.
 
 Everything is per course, keyed by the course slug (`mechina`, `infi-1`, …):
 

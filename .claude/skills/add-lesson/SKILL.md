@@ -8,7 +8,7 @@ The app (`npm run dev`) shows content from `src/content/<slug>/`, typed by `src/
 
 Four rules hold across every step:
 
-- **Ids are permanent.** `progress/<slug>.json` stores completed exercises and read solutions by id. Never rename or reuse an id, and never delete one that the progress file refers to. An exercise that is not the teacher's homework and is not completed may be removed. Each exercise file owns an id block (the notes file says which); new ids continue that block (`E14`, `E203`, `G21`, `L3.s4`, …). Solution ids are the exercise id plus a letter: `g` for the generic solution, `a`, `b`, … for lesson-based ones.
+- **Ids are permanent.** `progress/<slug>.json` stores completed exercises and read solutions by id. Never rename, reuse or delete an id: other students' clones carry progress keyed by it, and what they have completed is unknowable here. Each exercise file owns an id block (the notes file says which); new ids continue that block (`E14`, `E203`, `G21`, `L3.s4`, …). Every pushed id is listed in `src/content/frozen-ids.json` with what it stands for; `npm run freeze-ids` adds new ids to the list and refuses to drop any. The one hand edit allowed there is correcting an entry's page or printed number when the item itself is unchanged; report it. Solution ids are the exercise id plus a letter: `g` for the generic solution, `a`, `b`, … for lesson-based ones.
 - **Solutions are only ever added.** A better or newer method becomes a new solution next to the old one, because the student may already have read the old one. The one edit allowed in place is fixing an outright mistake, such as a wrong sign or a wrong answer. Report every such fix.
 - **Content is in Hebrew**, matching the teacher's terms, with math in LaTeX inside `$…$`.
 - **Only the teacher's homework goes in.** Each lesson folder's `homework.md` names the booklet chapters and pages the teacher assigned. Exercises from those pages are added, every one of them, and nothing else from the booklets.
@@ -40,6 +40,7 @@ When the course has no notes file yet, scaffold it from the template below, say 
 
 ## Id blocks
 <which file owns which E/G thousand-block; where the list lives>
+Pushed ids are frozen: `npm run freeze-ids` after adding content; `src/content/frozen-ids.json` is edited by hand only to correct an entry's page or number.
 
 ## Help sheet
 <PDF → content file; where it is listed>
@@ -96,7 +97,7 @@ Verify every answer independently before writing it: substitute a point from eac
 
 ## 5. Check and look
 
-Run `npm run check`. The validator (`src/domain/validate.ts`, run by `tests/validate.test.ts`) reports an undated lesson, dangling refs, math KaTeX cannot render, a lesson solution using a later lesson's technique, a lesson-based solution in the folder, missing labels, answers, steps or math lines, duplicate ids, and graph curves, points, lines or marks that fall outside their window. Fix everything it reports.
+Run `npm run freeze-ids`, then `npm run check`. The frozen-ids test (`tests/frozen-ids.test.ts`) reports an id that was removed or now stands for a different item: a mistake to undo, unless the item is the same and only its page or printed number was corrected, in which case fix that entry and report it. The validator (`src/domain/validate.ts`, run by `tests/validate.test.ts`) reports an undated lesson, dangling refs, math KaTeX cannot render, a lesson solution using a later lesson's technique, a lesson-based solution in the folder, missing labels, answers, steps or math lines, duplicate ids, and graph curves, points, lines or marks that fall outside their window. Fix everything it reports.
 
 Then run the app, open the course and the new lesson, plus one solution in each view ("עם הסברים" and "מתמטיקה בלבד"). Done when the check is green and both render.
 

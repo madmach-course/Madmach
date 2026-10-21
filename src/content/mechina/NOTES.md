@@ -29,6 +29,8 @@ Two, named in homework.md as the first column spells them.
 
 Each exercise file owns a thousand-block, listed in `src/content/mechina/exercises/index.ts`: alatz E1–E999 / G1–G99, then general `equations` E1000+ / G100+, `higher` E2000+ / G200+, `inequalities` E3000+ / G300+, `exponential` E4000+ / G400+, `logs` E5000+ / G500+, `trig` E6000+ / G600+. A new topic file takes the next free thousand and is added to that list. Help-sheet ids are `H.<slug>`.
 
+**Pushed ids are frozen.** Other students clone this repo, and each clone's `progress/mechina.json` names exercises, solutions, sections and lessons by id. `src/content/frozen-ids.json` lists every id that has been pushed, with what it stands for; `tests/frozen-ids.test.ts` fails when one is removed or reused for something else, and when a new id is not listed yet. After adding content run `npm run freeze-ids`, which adds the new ids and refuses to drop any. The one hand edit allowed is correcting an entry's page or printed number when the item itself is unchanged. Never edit the list to make a removal or a reused id pass: that is how a student's ticks silently stop meaning anything.
+
 ## Help sheet
 
 `data/mechina/help sheets/נוסחאות עזר מכינת אלץ.pdf` → `src/content/mechina/help.ts`, listed in `course.ts` under `helpPdfs`. The teacher expects it in the exam ("כדאי להתרגל לעבוד עם אלה שבדף הנוסחאות"), so solutions cite its entries by id.
