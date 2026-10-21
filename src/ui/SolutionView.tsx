@@ -65,7 +65,7 @@ export function SolutionView({ course, ex, progress, ui, setUI, onMode, onRead, 
         <button className="btn primary" onClick={() => reveal(1)}>הצגת התשובה</button>
       ) : (
         <>
-          <div className="answer"><span className="lbl">תשובה</span><Html className="val" html={s.answer} /></div>
+          <div className="answer"><span className="lbl">תשובה</span><Html className="val" html={s.answer} /><button className="btn ghost fold" title="הסתרת התשובה" onClick={() => reveal(0)}>הסתרה</button></div>
           {s.graph && <Graph g={s.graph} />}
           {stage === 1 && <button className="btn" onClick={() => reveal(2)}>הצגת הפתרון המלא</button>}
           {stage === 2 && progress.mode === 'math' && (
@@ -106,9 +106,10 @@ export function SolutionView({ course, ex, progress, ui, setUI, onMode, onRead, 
           )}
         </>
       )}
-      {stage === 2 && s.addedAfter && (
+      {stage === 2 && (
         <div className="sol-foot">
-          {unread ? <button className="btn primary" onClick={() => { setUI(u => ({ ...u, active: { ...u.active, [ex.id]: s.id } })); onRead(s.id); }}>קראתי ✓</button> : <span className="src">סומן כנקרא</span>}
+          {s.addedAfter && (unread ? <button className="btn primary" onClick={() => { setUI(u => ({ ...u, active: { ...u.active, [ex.id]: s.id } })); onRead(s.id); }}>קראתי ✓</button> : <span className="src">סומן כנקרא</span>)}
+          <button className="btn ghost" onClick={() => reveal(1)}>קיפול הפתרון המלא</button>
         </div>
       )}
     </div>

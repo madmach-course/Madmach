@@ -49,7 +49,12 @@ export function CourseView({ course, route }: Props) {
   if (url !== location.pathname + location.search) return <Navigate replace to={url} />; // e.g. a stale lesson segment
 
   const go = (r: Route) => navigate(formatRoute(course, r), { replace: true });
-  const openExercise = (id: string) => { go({ type: 'exercise', ex: id, panels: lastPanels.current }); setPopped(null); };
+  // moving to another exercise folds every answer and solution again, so coming back shows nothing until asked
+  const openExercise = (id: string) => {
+    if (route.type !== 'exercise' || route.ex !== id) setSol(u => ({ active: u.active, stage: {}, why: {} }));
+    go({ type: 'exercise', ex: id, panels: lastPanels.current });
+    setPopped(null);
+  };
   const openLesson = (id: LessonId) => go({ type: 'lesson', lesson: id, section: null });
   const openSection = (id: LessonId, section: string) => { go({ type: 'lesson', lesson: id, section }); setJump(j => j + 1); };
   const openGroup = (g: ExerciseGroup) => openExercise(firstOpenExercise(g.ex, progress).id);

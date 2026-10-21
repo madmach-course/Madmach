@@ -31,3 +31,22 @@ export function mathErrors(html: string, wholeFieldIsTex = false): string[] {
   }
   return errors;
 }
+
+const ENTITIES: Record<string, string> = { '&nbsp;': '\u00a0', '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"' };
+
+/** The text of authored HTML for the clipboard: tags dropped, paragraphs and line breaks kept as newlines, every math segment left as its $…$ / $$…$$ source. */
+export function plainText(html: string): string {
+  const math: string[] = [];
+  const keep = (m: string) => { math.push(m); return `\u0000${math.length - 1}\u0000`; }; // tags are stripped outside math only: `$a<b$` holds no tag
+  const text = (html || '')
+    .replace(DISPLAY, m => `\n${keep(m)}\n`)
+    .replace(INLINE, keep)
+    .replace(/<br\s*\/?>|<\/p>|<p[^>]*>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&[a-z]+;/g, e => ENTITIES[e] ?? e)
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ ?\n ?/g, '\n')
+    .replace(/\n{2,}/g, '\n')
+    .trim();
+  return text.replace(/\u0000(\d+)\u0000/g, (_, i) => math[+i]);
+}

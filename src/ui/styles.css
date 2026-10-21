@@ -73,6 +73,8 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 @keyframes flash{0%,30%{background:var(--flash);box-shadow:0 0 0 6px var(--flash)}100%{}}
 .src{font-size:13px;color:var(--text-2)}
 .src:hover{color:var(--accent)}
+.ex-links{display:flex;gap:14px;align-items:center}
+.copy.on{color:var(--green)}
 .ring{flex:none;display:block}
 .ring .bg{stroke:var(--sep)} .ring .fg{stroke:var(--green);transition:stroke-dashoffset 400ms}
 
@@ -111,6 +113,8 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .answer{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2);margin-bottom:10px;flex-wrap:wrap}
 .answer .lbl{font-size:12px;font-weight:700;color:var(--text-2)}
 .answer .val{font-size:18px}
+.answer .fold{margin-inline-start:auto;font-size:13px;font-weight:600;color:var(--text-2)}
+.answer .fold:hover{color:var(--accent)}
 .steps{list-style:none;margin:6px 0 0;padding:0;counter-reset:s}
 .step{position:relative;padding:10px 40px 10px 0;border-top:1px solid var(--sep)}
 .step::before{counter-increment:s;content:counter(s);position:absolute;right:0;top:12px;width:26px;height:26px;border-radius:50%;background:var(--surface-2);font-size:13px;font-weight:700;display:grid;place-items:center;color:var(--text-2)}

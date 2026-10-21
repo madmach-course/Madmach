@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { renderMathHtml } from '../src/domain/math';
+import { plainText, renderMathHtml } from '../src/domain/math';
 
 describe('renderMathHtml', () => {
   it('boxes each inline segment, and marks one that punctuation follows so the mark can hug the box', () => {
@@ -9,5 +9,12 @@ describe('renderMathHtml', () => {
 
   it('renders display math as its own block', () => {
     expect(renderMathHtml('<p>לכן:</p>$$x=1$$')).toMatch(/<div class="md" dir="ltr">/);
+  });
+});
+
+describe('plainText', () => {
+  it('drops tags and entities, keeps math as its source, and puts display math on its own line', () => {
+    expect(plainText('אם $a<b$, איזו טענה <b>בהכרח</b>&nbsp;מתקיימת?<br>א. $-a<-b$ <p>ב. $$x>1$$</p>'))
+      .toBe('אם $a<b$, איזו טענה בהכרח\u00a0מתקיימת?\nא. $-a<-b$\nב.\n$$x>1$$');
   });
 });

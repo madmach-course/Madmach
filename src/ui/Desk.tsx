@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { Course, Exercise, LessonId } from '../content/types';
 import { exercisesOf, unreadIn, windowAround } from '../domain/course';
+import { plainText } from '../domain/math';
 import type { Progress } from '../domain/progress';
 import { Graph } from './Graph';
 import { HelpList } from './HelpList';
@@ -83,7 +84,10 @@ export function Desk(p: Props) {
             <label className="done-row">
               <button className={`check ${p.progress.done[p.ex.id] ? 'on' : ''} ${p.popped === p.ex.id ? 'pop' : ''}`} aria-label="סימון כהושלם" onClick={() => p.onToggleDone(p.ex.id)}><CheckIcon /></button> סיימתי
             </label>
-            <a className="src" href={pdfHref(g.pdf, g.page)} target="_blank" rel="noopener">תרגיל {p.ex.num} במקור ↗</a>
+            <span className="ex-links">
+              <CopyButton key={p.ex.id} text={plainText(p.ex.prob)} />
+              <a className="src" href={pdfHref(g.pdf, g.page)} target="_blank" rel="noopener">תרגיל {p.ex.num} במקור ↗</a>
+            </span>
           </div>
           <SolutionView course={course} ex={p.ex} progress={p.progress} ui={p.sol} setUI={p.setSol} onMode={p.onMode} onRead={p.onRead} onRef={p.onRef} />
           <div className="nav-row">
@@ -99,5 +103,16 @@ export function Desk(p: Props) {
         </aside>
       </div>
     </>
+  );
+}
+
+/** Copies the exercise's text (math as $…$) and says so for a moment. */
+function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => { if (!copied) return; const t = setTimeout(() => setCopied(false), 1500); return () => clearTimeout(t); }, [copied]);
+  return (
+    <button className={`src copy ${copied ? 'on' : ''}`} title="העתקת התרגיל כטקסט" onClick={() => navigator.clipboard.writeText(text).then(() => setCopied(true))}>
+      {copied ? 'הועתק ✓' : 'העתקה ⎘'}
+    </button>
   );
 }
