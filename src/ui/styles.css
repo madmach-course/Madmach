@@ -144,6 +144,7 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .g-axes path{fill:var(--text-2)}
 .g-axes text{fill:var(--text-2);font-size:11px;font-variant-numeric:tabular-nums}
 .g-axes .var{font-style:italic;font-size:13px;fill:var(--text)}
+.g-axes .name{font-size:11px;font-weight:600;fill:var(--text-2)}
 .g-ref{stroke:var(--text-3);stroke-width:1.25;stroke-dasharray:5 4}
 /* a curve draws itself in, as if sketched; marks follow, then the rest fades in */
 .g-curve{fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;animation:draw 800ms cubic-bezier(.25,.6,.2,1) both}
@@ -241,6 +242,10 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .c-ex .c-colh{background:var(--surface)}
 .c-placeholder{color:var(--text-2);padding:30px 6px}
 .c-prob{font-size:26px;text-align:center;padding:30px 12px;border-radius:16px;background:var(--surface-2);margin:10px 0 14px}
+/* a left-to-right course states its problems in prose: smaller, left-aligned, with its paragraphs kept */
+[dir=ltr] .c-prob{font-size:19px;text-align:start;padding:22px 26px;line-height:1.55}
+[dir=ltr] .c-prob p{margin:0 0 10px}
+[dir=ltr] .c-prob p:last-child{margin-bottom:0}
 .done-row{display:flex;align-items:center;gap:10px;padding:4px 0;font-weight:600;width:auto}
 .nav-row{display:flex;justify-content:space-between;margin-top:22px}
 

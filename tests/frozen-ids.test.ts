@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { courses } from '../src/content';
+import { courses as all } from '../src/content';
 import { compareFrozen, contentIds, type FrozenIds } from '../src/domain/frozen';
 import frozen from '../src/content/frozen-ids.json';
 
@@ -9,6 +9,8 @@ import frozen from '../src/content/frozen-ids.json';
  * correcting an entry whose page or printed number was mistyped, when the item itself is the same.
  */
 const frozenOf = (slug: string): FrozenIds => (frozen as Record<string, FrozenIds>)[slug] ?? {};
+// a private course is on this machine only: no clone keeps progress for it, so nothing of it is frozen
+const courses = all.filter(c => !c.private);
 
 describe('frozen ids', () => {
   test.each(courses.map(c => [c.slug, c] as const))('every pushed id of %s still means what it meant', (slug, c) => {

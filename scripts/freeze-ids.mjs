@@ -11,6 +11,7 @@ try {
   const after = {};
   let added = 0;
   for (const c of courses) {
+    if (c.private) continue; // on this machine only: no clone's progress refers to it
     after[c.slug] = freeze(before[c.slug] ?? {}, contentIds(c));
     added += Object.keys(after[c.slug]).length - Object.keys(before[c.slug] ?? {}).length;
   }

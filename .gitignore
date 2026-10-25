@@ -4,3 +4,6 @@ dist/
 # personal progress, written by the dev server, one file per course
 progress/
 progress.json
+# courses that live on this machine only (see src/content/index.ts)
+src/content/private/
+data/private/

@@ -52,10 +52,12 @@ export function Graph({ g }: { g: Spec }) {
 
 function Plane({ g, y, w }: { g: Spec; y: [number, number]; w: number }) {
   const [x0, x1] = g.x, [y0, y1] = y;
-  const u = (w - PAD.l - PAD.r) / (x1 - x0); // px per unit, on both axes
-  const h = PAD.t + PAD.b + (y1 - y0) * u;
+  const u = (w - PAD.l - PAD.r) / (x1 - x0); // px per unit on x, and on y too unless the chart names its axes
+  // a metrics chart (named axes) is as tall as a card allows and lets y take its own scale; a math drawing keeps one scale on both axes
+  const uy = g.axes ? ((w - PAD.l - PAD.r) * 0.55) / (y1 - y0) : u;
+  const h = PAD.t + PAD.b + (y1 - y0) * uy;
   const px = (v: number) => PAD.l + (v - x0) * u;
-  const py = (v: number) => PAD.t + (y1 - v) * u;
+  const py = (v: number) => PAD.t + (y1 - v) * uy;
   const L = PAD.l, R = w - PAD.r, T = PAD.t, B = h - PAD.b;
   const ax = py(Math.min(Math.max(0, y0), y1)), ay = px(Math.min(Math.max(0, x0), x1)); // where the axes lie
   const originShown = x0 <= 0 && 0 <= x1 && y0 <= 0 && 0 <= y1;
@@ -89,10 +91,10 @@ function Plane({ g, y, w }: { g: Spec; y: [number, number]; w: number }) {
         <g className="g-axes">
           <line x1={L - 8} x2={R + 8} y1={ax} y2={ax} />
           <path d={`M${R + 12} ${ax}l-8 -4v8z`} />
-          <text className="var" x={R + 16} y={ax + 15}>x</text>
+          {g.axes ? <text className="name" x={R + 8} y={ax + 30} textAnchor="end">{g.axes.x}</text> : <text className="var" x={R + 16} y={ax + 15}>x</text>}
           <line x1={ay} x2={ay} y1={B + 8} y2={T - 8} />
           <path d={`M${ay} ${T - 12}l-4 8h8z`} />
-          <text className="var" x={ay + 8} y={T - 10}>y</text>
+          <text className={g.axes ? 'name' : 'var'} x={ay + 8} y={T - 10}>{g.axes?.y ?? 'y'}</text>
           {xTicks.filter(v => v !== 0 || !originShown).map(v => <g key={v}><line x1={px(v)} x2={px(v)} y1={ax - 3} y2={ax + 3} /><text x={px(v)} y={ax + 15} textAnchor="middle">{fmt(v)}</text></g>)}
           {yTicks.filter(v => v !== 0 || !originShown).map(v => <g key={v}><line x1={ay - 3} x2={ay + 3} y1={py(v)} y2={py(v)} /><text x={ay - 7} y={py(v) + 4} textAnchor="end">{fmt(v)}</text></g>)}
           {originShown && <text x={ay - 6} y={ax + 15} textAnchor="end">0</text>}

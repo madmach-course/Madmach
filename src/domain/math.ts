@@ -1,8 +1,8 @@
 import katex from 'katex';
 
-/* Text fields hold HTML in which $$…$$ is display math and $…$ is inline math. */
-const DISPLAY = /\$\$([\s\S]+?)\$\$/g;
-const INLINE = /\$([^$]+?)\$/g;
+/* Text fields hold HTML in which $$…$$ is display math and $…$ is inline math; `\$` inside math is a dollar sign (prices), not a delimiter. */
+const DISPLAY = /(?<!\\)\$\$([\s\S]+?)(?<!\\)\$\$/g;
+const INLINE = /(?<!\\)\$((?:\\.|[^$\\])+?)(?<!\\)\$/g;
 // punctuation right after an inline segment hugs its box instead of floating in the margin
 const TIGHT = /^[,.;:!?)\]"']/;
 

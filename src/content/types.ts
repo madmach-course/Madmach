@@ -78,6 +78,11 @@ export interface Graph {
   /** The visible window; the axes cross at the origin, or at the nearest edge when the origin is outside. */
   x: [number, number];
   y?: [number, number];
+  /**
+   * A metrics-style chart (time on x, a quantity on y): the axes are named instead of $x$, $y$, and the y axis takes its own
+   * scale so that 24 hours against 600 MB/s still fits one card. Without it the plane is square-ruled, as a math drawing is.
+   */
+  axes?: { x: string; y: string };
   curves?: Curve[]; // plane only
   lines?: HLine[]; // plane only
   points?: Point[]; // plane only
@@ -150,6 +155,10 @@ export interface CourseInfo {
   slug: string;
   title: string; // Hebrew
   code?: string; // the university's course code; the prep course has none
+  /** The language the content is written in; the course view is laid out right-to-left unless it is `en`. Default `he`. */
+  lang?: 'he' | 'en';
+  /** A course that lives only on this machine (`src/content/private/<slug>/`, gitignored): no classmate has it, so its ids are not frozen. */
+  private?: true;
 }
 
 export interface Course extends CourseInfo {

@@ -82,7 +82,7 @@ export function CourseView({ course, route }: Props) {
   };
 
   return (
-    <div className={`D ${side ? '' : 'noside'}`}>
+    <div className={`D ${side ? '' : 'noside'}`} dir={course.lang === 'en' ? 'ltr' : undefined}>
       <Sidebar course={course} route={route} progress={progress} onSection={openSection} onGroup={openGroup} onFold={id => toggle('folded', id)} />
       <main className="d-main">
         {route.type === 'lesson' ? (
