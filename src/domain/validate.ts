@@ -1,4 +1,4 @@
-import type { Course, Graph } from '../content/types';
+import type { Course, Graph, LessonId } from '../content/types';
 import { tracePolylines } from './graph';
 import { mathErrors } from './math';
 
@@ -97,5 +97,88 @@ export function validateCourse(course: Course): string[] {
       }
     }
   }
+
+  if (course.sheet) sheetProblems(course, problems, { math, graph, lessonExists, lessonN, seen });
   return problems;
+}
+
+interface Helpers {
+  math: (where: string, html: string | undefined) => void;
+  graph: (where: string, g: Graph | undefined) => void;
+  lessonExists: (id: string, where: string) => void;
+  lessonN: Map<string, number>;
+  seen: Set<string>; // the course's other ids
+}
+
+/** The techniques sheet: well-formed ideas in lesson order, a map whose rows reach every idea, and 1–3 ideas on every lesson-based solution. */
+function sheetProblems(course: Course, problems: string[], { math, graph, lessonExists, lessonN, seen }: Helpers) {
+  const sheet = course.sheet!;
+  const n = (l: LessonId) => lessonN.get(l) ?? 0;
+  const ideas = new Map<string, LessonId>();
+  const families = new Set<string>();
+  for (const f of sheet.families) {
+    if (!/^[a-z0-9-]+$/.test(f.id)) problems.push(`family ${f.id}: its id is a lower-case slug`);
+    if (families.has(f.id)) problems.push(`family ${f.id}: id is used more than once`);
+    families.add(f.id);
+    if (f.title.includes('$')) problems.push(`family ${f.id}: the title shows as plain text, so it cannot hold math`);
+    if (!f.ideas.length) problems.push(`family ${f.id}: has no ideas`);
+    f.ideas.forEach((i, k) => {
+      if (k > 0 && n(i.lesson) < n(f.ideas[k - 1].lesson)) problems.push(`family ${f.id}: ${i.id} comes after an idea of a later lesson; ideas are in lesson order`);
+      if (!/^I\.[a-z0-9-]+$/.test(i.id)) problems.push(`${i.id}: an idea's id is "I." and a lower-case slug`);
+      if (ideas.has(i.id) || seen.has(i.id)) problems.push(`${i.id}: id is used more than once`);
+      ideas.set(i.id, i.lesson);
+      lessonExists(i.lesson, i.id);
+      if (i.title.includes('$')) problems.push(`${i.id}: the title shows as plain text in the table of contents, so it cannot hold math`);
+      if (!i.why.trim()) problems.push(`${i.id}: has no "why"`);
+      if (i.steps && !i.steps.length) problems.push(`${i.id}: has an empty list of general steps; leave it out instead`);
+      if (!i.example.steps.length) problems.push(`${i.id}: the full example has no steps`);
+      if (!i.example.answer.trim()) problems.push(`${i.id}: the full example has no answer`);
+      if (i.more.length < 2 || i.more.length > 3) problems.push(`${i.id}: has ${i.more.length} short examples; it takes 2–3`);
+      math(`${i.id} why`, i.why);
+      i.steps?.forEach((t, k) => math(`${i.id} step ${k + 1}`, t));
+      math(`${i.id} example`, i.example.prob); math(`${i.id} example answer`, i.example.answer);
+      i.example.steps.forEach((t, k) => math(`${i.id} example step ${k + 1}`, t));
+      graph(`${i.id} example`, i.example.graph);
+      i.more.forEach((m, k) => {
+        lessonExists(m.lesson, `${i.id} short example ${k + 1}`);
+        if (n(m.lesson) < n(i.lesson)) problems.push(`${i.id} short example ${k + 1}: is from lesson ${n(m.lesson)}, before the idea's lesson ${n(i.lesson)}`);
+        math(`${i.id} short example ${k + 1}`, m.prob); math(`${i.id} short example ${k + 1} move`, m.move);
+      });
+    });
+  }
+
+  const reached = new Set<string>();
+  sheet.map.forEach((t, a) => {
+    if (t.title.includes('$')) problems.push(`map topic ${a + 1}: the title shows as plain text, so it cannot hold math`);
+    if (!t.rows.length) problems.push(`map topic "${t.title}": has no rows`);
+    t.rows.forEach((r, b) => {
+      const where = `map "${t.title}" row ${b + 1}`;
+      lessonExists(r.lesson, where);
+      if (!r.ideas.length) problems.push(`${where}: names no idea`);
+      if (!r.pitfall.trim()) problems.push(`${where}: has no pitfall`);
+      math(`${where} ask`, r.ask); math(`${where} pitfall`, r.pitfall);
+      for (const id of r.ideas) {
+        reached.add(id);
+        const l = ideas.get(id);
+        if (!l) problems.push(`${where}: idea "${id}" is not on the sheet`);
+        else if (n(l) > n(r.lesson)) problems.push(`${where}: is a lesson ${n(r.lesson)} question but uses "${id}", which starts in lesson ${n(l)}`);
+      }
+    });
+  });
+  for (const id of ideas.keys()) if (!reached.has(id)) problems.push(`${id}: no row of the map leads to it`);
+
+  const sols = new Map(course.groups.flatMap(g => g.ex.flatMap(e => e.sols.map(s => [s.id, s] as const))));
+  for (const [id, tagged] of Object.entries(sheet.tags)) {
+    const s = sols.get(id);
+    if (!s) { problems.push(`tags: "${id}" is not a solution`); continue; }
+    if (s.kind === 'generic') { problems.push(`${id}: is generic, so it names no idea`); continue; }
+    if (tagged.length < 1 || tagged.length > 3) problems.push(`${id}: names ${tagged.length} ideas; a solution names 1–3`);
+    if (new Set(tagged).size !== tagged.length) problems.push(`${id}: names an idea twice`);
+    for (const t of tagged) {
+      const l = ideas.get(t);
+      if (!l) problems.push(`${id}: idea "${t}" is not on the sheet`);
+      else if (n(l) > n(s.kind)) problems.push(`${id}: follows lesson ${n(s.kind)} but names "${t}", which starts in lesson ${n(l)}`);
+    }
+  }
+  for (const s of sols.values()) if (s.kind !== 'generic' && !(s.id in sheet.tags)) problems.push(`${s.id}: a lesson-based solution names no idea of the sheet (add it to the sheet's tags)`);
 }

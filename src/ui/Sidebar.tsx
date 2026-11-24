@@ -5,7 +5,7 @@ import { homeworkProgress, lessonProgress, sectionProgress, unreadCount, unreadI
 import type { Progress } from '../domain/progress';
 import type { Route } from '../domain/route';
 import { Html } from './Html';
-import { BookIcon, CheckIcon, ChevronIcon, FolderIcon, HomeIcon, MoonIcon, PencilIcon, Ring, SunIcon } from './Icons';
+import { BookIcon, CheckIcon, ChevronIcon, FolderIcon, HomeIcon, ListIcon, MoonIcon, PencilIcon, Ring, SunIcon } from './Icons';
 import { lessonN, lookups } from './index';
 import { useTheme } from './useTheme';
 
@@ -16,6 +16,7 @@ interface Props {
   onSection: (lesson: LessonId, section: string) => void;
   onGroup: (g: ExerciseGroup) => void;
   onFold: (id: LessonId) => void;
+  onIdea: (id: string | null) => void;
 }
 
 function Row({ on, icon, label, count, dot, tag, onClick }: { on: boolean; icon: ReactNode; label: ReactNode; count?: string; dot?: boolean; tag?: string; onClick: () => void }) {
@@ -39,8 +40,8 @@ function Folder({ icon, label, count, title, open, holdsRoute, dot, onToggle, ch
   );
 }
 
-/** The learning path: each lesson is a header with two folders, its sections and its exercise groups, then the "ללא שיעור" folder. A lesson folds to its header from the header. */
-export function Sidebar({ course, route, progress, onSection, onGroup, onFold }: Props) {
+/** The learning path: the techniques sheet when the course has one (its map, then a folder per family of ideas), then each lesson as a header with two folders, its sections and its exercise groups, then the "ללא שיעור" folder. A lesson folds to its header from the header. */
+export function Sidebar({ course, route, progress, onSection, onGroup, onFold, onIdea }: Props) {
   const { groupOf } = lookups(course);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const count = (g: ExerciseGroup) => `${g.ex.filter(e => progress.done[e.id]).length}/${g.ex.length}`;
@@ -83,6 +84,24 @@ export function Sidebar({ course, route, progress, onSection, onGroup, onFold }:
         <div className="a-app">{course.title}</div>
         {course.code && <div className="a-sub">{course.code}</div>}
       </div>
+      {course.sheet && (() => {
+        const { map, families } = course.sheet;
+        const current = route.type === 'sheet' ? route.idea : undefined; // null: the map
+        const count = families.reduce((n, f) => n + f.ideas.length, 0);
+        return (
+          <div className="a-book">
+            <Folder icon={<ListIcon />} label="דף טכניקות" count={String(count)} open={open.sheet} holdsRoute={route.type === 'sheet'} onToggle={v => setOpen({ ...open, sheet: v })}>
+              <Row on={current === null} icon={null} label="מפה: מאיפה מתחילים" count={String(map.reduce((n, t) => n + t.rows.length, 0))} onClick={() => onIdea(null)} />
+              {families.map(f => (
+                // one folder per family, open by default only where the current idea is
+                <Folder key={f.id} icon={null} label={f.title} count={String(f.ideas.length)} open={open[`sheet:${f.id}`]} holdsRoute={f.ideas.some(i => i.id === current)} onToggle={v => setOpen({ ...open, [`sheet:${f.id}`]: v })}>
+                  {f.ideas.map(i => <Row key={i.id} on={current === i.id} icon={null} label={i.title} onClick={() => onIdea(i.id)} />)}
+                </Folder>
+              ))}
+            </Folder>
+          </div>
+        );
+      })()}
       {course.lessons.map(l => {
         const p = lessonProgress(course, progress, l.id), sp = sectionProgress(l, progress), un = unreadCount(course, progress, l.id);
         const folded = !!progress.folded[l.id];

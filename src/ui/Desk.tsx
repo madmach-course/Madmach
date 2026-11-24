@@ -32,6 +32,7 @@ interface Props {
   onMode: (mode: Progress['mode']) => void;
   onRead: (solutionId: string) => void;
   onRef: (refId: string) => void;
+  onIdea: (id: string) => void;
 }
 
 /** How many exercises the roadmap in the top bar shows at once; the rest are folded into a count at each end. */
@@ -89,7 +90,7 @@ export function Desk(p: Props) {
               <a className="src" href={pdfHref(g.pdf, g.page)} target="_blank" rel="noopener">תרגיל {p.ex.num} במקור ↗</a>
             </span>
           </div>
-          <SolutionView course={course} ex={p.ex} progress={p.progress} ui={p.sol} setUI={p.setSol} onMode={p.onMode} onRead={p.onRead} onRef={p.onRef} />
+          <SolutionView course={course} ex={p.ex} progress={p.progress} ui={p.sol} setUI={p.setSol} onMode={p.onMode} onRead={p.onRead} onRef={p.onRef} onIdea={p.onIdea} />
           <div className="nav-row">
             <button className="btn" disabled={i === 0} onClick={() => p.onGo(xs[i - 1].id)}>→ הקודם</button>
             <button className="btn" disabled={i === xs.length - 1} onClick={() => p.onGo(xs[i + 1].id)}>הבא ←</button>

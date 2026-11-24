@@ -10,7 +10,7 @@ It runs on your computer. Nothing is sent anywhere and nobody else sees what you
 3. Open a terminal (Terminal on a Mac, **Command Prompt** on Windows, not PowerShell, which blocks `npm` by default) and run:
 
 ```sh
-git clone https://github.com/almog1337/Madmach.git
+git clone https://github.com/madmach-course/Madmach.git
 cd Madmach
 npm install
 ```

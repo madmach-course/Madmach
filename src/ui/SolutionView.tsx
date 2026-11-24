@@ -4,6 +4,7 @@ import type { Progress } from '../domain/progress';
 import { Graph } from './Graph';
 import { Html } from './Html';
 import { kindLabel, lessonN, lookups } from './index';
+import { ideasOf } from './SheetView';
 
 /** Per-session view state of solutions: which one is picked, how far it is revealed, which "למה?" are open. */
 export interface SolutionUI {
@@ -21,6 +22,7 @@ interface Props {
   onMode: (mode: Progress['mode']) => void;
   onRead: (solutionId: string) => void;
   onRef: (refId: string) => void;
+  onIdea: (id: string) => void;
 }
 
 function Chip({ course, id, onRef }: { course: Course; id: string; onRef: (id: string) => void }) {
@@ -30,12 +32,13 @@ function Chip({ course, id, onRef }: { course: Course; id: string; onRef: (id: s
     : <button className="chip help" data-ref={id} onClick={() => onRef(id)}><span className="k">∑ נוסחאות</span><Html html={r.title} /></button>;
 }
 
-export function SolutionView({ course, ex, progress, ui, setUI, onMode, onRead, onRef }: Props) {
+export function SolutionView({ course, ex, progress, ui, setUI, onMode, onRead, onRef, onIdea }: Props) {
   const { groupOf, refs } = lookups(course);
   const s = ex.sols.find(x => x.id === ui.active[ex.id]) ?? defaultSolution(ex, progress);
   const stage = ui.stage[s.id] ?? 0;
   const reveal = (n: 0 | 1 | 2) => setUI(u => ({ ...u, stage: { ...u.stage, [s.id]: n } }));
   const unread = isUnread(s, progress);
+  const ideas = (course.sheet?.tags[s.id] ?? []).map(id => ideasOf(course).get(id)?.idea).filter(i => !!i);
 
   return (
     <div className="sol">
@@ -68,6 +71,9 @@ export function SolutionView({ course, ex, progress, ui, setUI, onMode, onRead, 
           <div className="answer"><span className="lbl">תשובה</span><Html className="val" html={s.answer} /><button className="btn ghost fold" title="הסתרת התשובה" onClick={() => reveal(0)}>הסתרה</button></div>
           {s.graph && <Graph g={s.graph} />}
           {stage === 1 && <button className="btn" onClick={() => reveal(2)}>הצגת הפתרון המלא</button>}
+          {stage === 2 && ideas.length > 0 && (
+            <div className="sol-ideas"><span className="lbl">רעיון</span>{ideas.map(i => <button key={i.id} className="chip idea" title="פתיחה בדף הטכניקות" onClick={() => onIdea(i.id)}>{i.title}</button>)}</div>
+          )}
           {stage === 2 && progress.mode === 'math' && (
             <div className="mathsol">{s.math.map((line, i) => <Html as="div" className="ml" key={i} html={line} />)}</div>
           )}

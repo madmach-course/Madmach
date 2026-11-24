@@ -314,3 +314,71 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
   .material{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 .save-error{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:#fff1f0;color:#b3261e;box-shadow:var(--shadow-lg);font-size:14px;z-index:50}
+
+/* the techniques sheet ("דף טכניקות"): the map, then the ideas in families */
+.a-book{margin:2px 0 4px}
+.mb .sub{max-width:620px}
+.mb-toc{margin:22px 0 8px;padding:14px 16px;border-radius:14px;background:var(--surface);box-shadow:0 0 0 1px var(--sep);display:grid;gap:10px}
+.mb-toc-h{font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px}
+.mb-toc-ms{display:flex;flex-wrap:wrap;gap:6px}
+.mb-toc-ms button{font-size:14px;padding:3px 11px;border-radius:999px;background:var(--surface-2)}
+.mb-toc-ms button:hover{background:var(--accent-soft);color:var(--accent)}
+.mb-toc-ms button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.mb-lesson{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:15px;font-weight:600;color:var(--text-2);margin:34px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--sep)}
+.mb-lesson>span:first-child{font-size:24px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.mb-card{margin:16px 0;padding:20px 22px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow);scroll-margin-top:16px}
+.mb-card h3{font-size:21px;font-weight:700;letter-spacing:-.01em;margin:0 0 8px}
+.mb-card .k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--text-2);margin-inline-end:8px}
+.mb-when{color:var(--text-2);font-size:15px}
+.mb-example{margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);border-inline-start:3px solid var(--accent)}
+.mb-example .k,.mb-ex .k{color:var(--accent)}
+.mb-steps{list-style:none;margin:8px 0 0;padding:0;counter-reset:s}
+.mb-steps>li{position:relative;padding-block:12px;padding-inline:40px 0;border-top:1px solid var(--sep)}
+.mb-steps>li:first-child{border-top:0}
+.mb-steps>li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:13px;width:26px;height:26px;border-radius:50%;background:var(--text);color:var(--bg);font-size:13px;font-weight:700;display:grid;place-items:center}
+.mb-ex{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--surface-2);font-size:15px}
+.mb-answer{margin:6px 0 4px;padding:12px 14px;border-radius:12px;background:var(--green-soft)}
+.mb-answer .k{color:var(--green)}
+.mb-pit{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--orange-soft)}
+.mb-pit .k{color:var(--orange)}
+.mb-pit ul{margin:4px 0 0;padding-inline-start:20px}
+.mb-pit li{margin:3px 0;font-size:15px}
+.mb-refs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.mb-refs .chip:hover{background:var(--btn-bg)}
+.sh-l{display:inline-block;font-size:11px;font-weight:600;color:var(--text-2);background:var(--surface-2);border-radius:999px;padding:1px 8px;margin-inline-end:8px;vertical-align:middle;letter-spacing:0}
+.mb-card h3 .sh-l{margin-inline-start:6px}
+.sh-map{scroll-margin-top:16px}
+.sh-topic{margin:16px 0;padding:6px 18px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.sh-topic h3{font-size:15px;font-weight:700;color:var(--text-2);margin:10px 0 2px}
+.sh-topic ul{list-style:none;margin:0;padding:0}
+.sh-row{padding:12px 0;border-top:1px solid var(--sep);display:grid;gap:7px}
+.sh-topic h3+ul .sh-row:first-child{border-top:0}
+.sh-ask{font-size:15.5px}
+.sh-chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.sh-link{display:inline-flex;align-items:center;gap:4px}
+.sh-arrow{color:var(--text-2);font-size:13px}
+.chip.idea{font-weight:600}
+.chip.idea:hover,.chip.idea.on{background:var(--accent);color:#fff}
+.sh-pit{font-size:14px;color:var(--text-2)}
+.sh-pit .k{display:inline-block;font-size:12px;font-weight:700;color:var(--orange);margin-inline-end:8px}
+.sh-why{font-size:16px}
+.sh-why .k{color:var(--accent)!important}
+.sh-ex-steps>li::before{background:var(--accent-soft);color:var(--accent)}
+.sh-more{margin-top:14px}
+.sh-more ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.sh-more li{padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:15px}
+.sh-prob{display:inline}
+.sh-move{margin-top:4px;color:var(--text)}
+.sol-ideas{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px}
+.sol-ideas .lbl{font-size:12px;font-weight:700;color:var(--text-2);margin-inline-end:2px}
+/* the cheat-sheet view: only the ideas, their steps and the short examples */
+.mb.bare .mb-ex-only{display:none}
+.mb.bare .mb-card{padding:16px 20px}
+.mb.bare .mb-steps>li{padding-block:8px}
+.mb.bare .mb-steps>li::before{top:9px}
+@media (max-width:600px){
+  .mb-card{padding:16px 14px;border-radius:14px}
+  .mb-steps>li{padding-inline-start:34px}
+  /* inline math cannot wrap: a formula wider than the card scrolls inside its own box */
+  .mb-card .m{max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+}

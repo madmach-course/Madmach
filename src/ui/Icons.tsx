@@ -2,6 +2,7 @@ const svg = { width: 16, height: 16, viewBox: '0 0 16 16', fill: 'none', stroke:
 
 export const BookIcon = () => <svg {...svg}><path d="M2 3.5C2 3 2.4 2.5 3 2.5h4v11H3c-.6 0-1-.4-1-1v-9zM14 3.5c0-.5-.4-1-1-1H9v11h4c.6 0 1-.4 1-1v-9z" /></svg>;
 export const PencilIcon = () => <svg {...svg}><path d="M11 2.5l2.5 2.5L6 12.5H3.5V10L11 2.5z" /></svg>;
+export const ListIcon = () => <svg {...svg}><path d="M6 4h8M6 8h8M6 12h8" /><path d="M2.2 3.2l.8.8 1.5-1.6M2.2 7.2l.8.8 1.5-1.6M2.2 11.2l.8.8 1.5-1.6" /></svg>;
 export const FolderIcon = () => <svg {...svg}><path d="M1.5 4c0-.6.4-1 1-1h3.6l1.4 1.5h6c.6 0 1 .4 1 1V12c0 .6-.4 1-1 1h-11c-.6 0-1-.4-1-1V4z" /></svg>;
 export const SidebarIcon = () => <svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="1" y="1.5" width="16" height="13" rx="2.5" /><path d="M12 1.5v13" /></svg>;
 export const ChevronIcon = () => <svg {...svg} className="chev"><path d="M6 3.5L10.5 8 6 12.5" /></svg>;

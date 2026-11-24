@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import type { Idea, Sheet } from '../src/content/types';
 import { validateCourse } from '../src/domain/validate';
 import { fixture } from './fixture';
 import { courses } from '../src/content';
@@ -38,6 +39,57 @@ describe('validateCourse', () => {
     expect(problems).toHaveLength(1);
     expect(problems[0]).toContain('E1.a');
     expect(problems[0]).toContain('L1.nope');
+  });
+
+  describe('the techniques sheet', () => {
+    const idea = (change: Partial<Idea> = {}): Idea => ({
+      id: 'I.flip', lesson: 'L1', title: 'הפיכה', why: '$a>b$',
+      example: { prob: '$x>1$', steps: ['$1$'], answer: '$x$' },
+      more: [{ lesson: 'L1', prob: 'p', move: 'm' }, { lesson: 'L2', prob: 'p', move: 'm' }], ...change,
+    });
+    const withSheet = (change: Partial<Sheet> = {}) => {
+      const c = fixture();
+      c.sheet = {
+        map: [{ title: 'נושא', rows: [{ lesson: 'L1', ask: 'a', ideas: ['I.flip'], pitfall: 'p' }] }],
+        families: [{ id: 'order', title: 'סדר', ideas: [idea()] }],
+        tags: { 'E1.a': ['I.flip'] },
+        ...change,
+      };
+      return c;
+    };
+
+    test('a well-formed sheet has no problems', () => {
+      expect(validateCourse(withSheet())).toEqual([]);
+    });
+
+    test('every lesson-based solution names 1–3 known ideas of its lesson or earlier, and a generic one names none', () => {
+      expect(validateCourse(withSheet({ tags: {} }))).toEqual([expect.stringContaining('E1.a')]);
+      expect(validateCourse(withSheet({ tags: { 'E1.a': [] } }))).toEqual([expect.stringContaining('1–3')]);
+      expect(validateCourse(withSheet({ tags: { 'E1.a': ['I.nope'] } }))).toEqual([expect.stringContaining('I.nope')]);
+      expect(validateCourse(withSheet({ tags: { 'E1.a': ['I.flip'], 'E2.g': ['I.flip'] } }))).toEqual([expect.stringContaining('generic')]);
+      expect(validateCourse(withSheet({ tags: { 'E1.a': ['I.flip'], 'E9.x': ['I.flip'] } }))).toEqual([expect.stringContaining('E9.x')]);
+      const later = withSheet({ families: [{ id: 'order', title: 'סדר', ideas: [idea({ lesson: 'L2', more: [{ lesson: 'L2', prob: 'p', move: 'm' }, { lesson: 'L2', prob: 'p', move: 'm' }] })] }] });
+      later.sheet!.map[0].rows[0].lesson = 'L2';
+      expect(validateCourse(later)).toEqual([expect.stringContaining('starts in lesson 2')]);
+    });
+
+    test('every idea is reached from the map, and a row names only ideas of its lesson or earlier', () => {
+      expect(validateCourse(withSheet({ map: [{ title: 'נושא', rows: [{ lesson: 'L1', ask: 'a', ideas: ['I.nope'], pitfall: 'p' }] }] })))
+        .toEqual([expect.stringContaining('I.nope'), expect.stringContaining('no row of the map')]);
+    });
+
+    test('reports math in a title, a short example from before the idea, the wrong number of short examples, and a malformed id', () => {
+      const one = (i: Partial<Idea>) => validateCourse(withSheet({ families: [{ id: 'order', title: 'סדר', ideas: [idea(i)] }] }));
+      expect(one({ title: '$x$' })).toEqual([expect.stringContaining('title')]);
+      expect(one({ more: [{ lesson: 'L1', prob: 'p', move: 'm' }] })).toEqual([expect.stringContaining('2–3')]);
+      expect(one({ example: { prob: 'p', steps: [String.raw`$\frac{1$`], answer: 'a' } })).toEqual([expect.stringContaining('I.flip example step 1')]);
+      expect(one({ id: 'flip' })[0]).toContain('"I."');
+      const c = withSheet();
+      c.sheet!.families[0].ideas = [idea({ id: 'I.late', lesson: 'L2', more: [{ lesson: 'L1', prob: 'p', move: 'm' }, { lesson: 'L2', prob: 'p', move: 'm' }] }), idea()];
+      c.sheet!.map[0].rows[0].ideas = ['I.flip'];
+      c.sheet!.map[0].rows.push({ lesson: 'L2', ask: 'a', ideas: ['I.late'], pitfall: 'p' });
+      expect(validateCourse(c)).toEqual([expect.stringContaining('before the idea'), expect.stringContaining('lesson order')]);
+    });
   });
 
   test('reports math that KaTeX cannot render, naming where it is', () => {

@@ -8,6 +8,7 @@ import { Desk } from './Desk';
 import { EmptyCourse } from './EmptyCourse';
 import { SidebarIcon } from './Icons';
 import { LessonView } from './LessonView';
+import { SheetView } from './SheetView';
 import { Popover } from './Popover';
 import { Sidebar } from './Sidebar';
 import type { SolutionUI } from './SolutionView';
@@ -57,6 +58,7 @@ export function CourseView({ course, route }: Props) {
   };
   const openLesson = (id: LessonId) => go({ type: 'lesson', lesson: id, section: null });
   const openSection = (id: LessonId, section: string) => { go({ type: 'lesson', lesson: id, section }); setJump(j => j + 1); };
+  const openIdea = (id: string | null) => { go({ type: 'sheet', idea: id }); setJump(j => j + 1); };
   const openGroup = (g: ExerciseGroup) => openExercise(firstOpenExercise(g.ex, progress).id);
   const setPanels = (change: Partial<Panels>) => { if (route.type === 'exercise') go({ ...route, panels: { ...route.panels, ...change } }); };
   const goRef = (id: string) => {
@@ -83,9 +85,11 @@ export function CourseView({ course, route }: Props) {
 
   return (
     <div className={`D ${side ? '' : 'noside'}`} dir={course.lang === 'en' ? 'ltr' : undefined}>
-      <Sidebar course={course} route={route} progress={progress} onSection={openSection} onGroup={openGroup} onFold={id => toggle('folded', id)} />
+      <Sidebar course={course} route={route} progress={progress} onSection={openSection} onGroup={openGroup} onFold={id => toggle('folded', id)} onIdea={openIdea} />
       <main className="d-main">
-        {route.type === 'lesson' ? (
+        {route.type === 'sheet' ? (
+          <SheetView course={course} idea={route.idea} jump={jump} sideToggle={sideToggle} progress={progress} onIdea={openIdea} onExercise={openExercise} />
+        ) : route.type === 'lesson' ? (
           <LessonView course={course} lesson={lessonById.get(route.lesson)!} section={route.section} jump={jump} sideToggle={sideToggle} progress={progress} popped={popped}
             onStart={id => openExercise(firstOpenExercise(exercisesOf(course, id), progress).id)} onToggleSection={toggleSection} />
         ) : (
@@ -104,6 +108,7 @@ export function CourseView({ course, route }: Props) {
             onMode={mode => update(p => ({ ...p, mode }))}
             onRead={id => update(p => ({ ...p, read: { ...p.read, [id]: true } }))}
             onRef={goRef}
+            onIdea={openIdea}
           />
         )}
         {saveError && <div className="save-error">השמירה נכשלה: {saveError}</div>}

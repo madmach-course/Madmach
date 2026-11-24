@@ -47,13 +47,72 @@ export interface HelpGroup {
   items: HelpEntry[];
 }
 
+/*
+ * The techniques sheet ("דף טכניקות"). It has two layers: a map from each kind of question to the ideas that solve it, and the
+ * ideas themselves, grouped in families. An idea is a move that recurs across kinds of questions and lessons (bound each factor,
+ * a root gives the factor $x-a$, unfold the definition into conditions), not the procedure of one exercise. The sheet stands apart
+ * from the lessons' `techniques`, which stay what solution steps cite. It keeps no progress, so its ids are not frozen.
+ */
+export type IdeaId = string; // `I.${slug}`
+
+export interface Sheet {
+  map: MapTopic[]; // shown first: where to start when a question is unfamiliar
+  families: IdeaFamily[];
+  /** The ideas each lesson-based solution applies, keyed by solution id: 1–3, the main one first. Generic solutions have none. */
+  tags: Record<string, IdeaId[]>;
+}
+
+/** The map's rows on one topic (functions, composition and inverse, limits…). */
+export interface MapTopic {
+  title: string; // plain text
+  rows: MapRow[];
+}
+
+/** One kind of question. */
+export interface MapRow {
+  lesson: LessonId; // the lesson whose homework asks it
+  ask: string; // how the question is worded
+  ideas: IdeaId[]; // the ideas that solve it, in the order the solution uses them
+  pitfall: string; // the one mistake it most often invites
+}
+
+export interface IdeaFamily {
+  id: string; // a lower-case slug
+  title: string; // plain text
+  ideas: Idea[]; // in the order of the lesson that introduced them
+}
+
+export interface Idea {
+  id: IdeaId;
+  lesson: LessonId; // the first lesson that uses it
+  title: string; // shown as plain text in the table of contents, so no `$…$`
+  why: string; // why it works, in a sentence or two: what lets it be applied to a question not seen before
+  /** The general steps, when the idea is a standard procedure (a proof by the definition, the sign chart). */
+  steps?: string[];
+  example: IdeaExample; // the one example worked in full
+  more: ShortExample[]; // 2–3 more, each only the key move, from other kinds of question and sometimes other lessons
+}
+
+export interface IdeaExample {
+  prob: string; // an exercise of the booklet that was not assigned as homework, with its number and page
+  steps: string[];
+  answer: string;
+  graph?: Graph; // wherever the example calls for a drawing
+}
+
+export interface ShortExample {
+  lesson: LessonId; // the lesson whose kind of question it is
+  prob: string;
+  move: string; // how the idea enters, in a line or two
+}
+
 export interface Step {
   t: string;
   refs: RefId[];
   why?: string;
 }
 
-/** Which lesson's methods a solution follows, or `generic` for a topic not yet taught. */
+/** Which lesson's techniques a solution follows, or `generic` for a topic not yet taught. */
 export type SolutionKind = LessonId | 'generic';
 
 export interface Solution {
@@ -166,4 +225,6 @@ export interface Course extends CourseInfo {
   help: HelpGroup[];
   helpPdfs: string[]; // the help-sheet PDFs the entries come from
   groups: ExerciseGroup[];
+  /** The techniques sheet; a course without one shows no "דף טכניקות". */
+  sheet?: Sheet;
 }

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { emptyProgress } from '../src/domain/progress';
 import { courseUrl, formatRoute, landingRoute, parsePlace, parseRoute, sectionAfter, type Route } from '../src/domain/route';
+import type { Sheet } from '../src/content/types';
 import { fixture } from './fixture';
 
 const panels = { lesson: true, help: false };
@@ -51,6 +52,31 @@ describe('URL ↔ route', () => {
       const [pathname, search = ''] = url.split('?');
       expect(parseRoute(c, pathname, search)).toEqual(route);
     }
+  });
+});
+
+describe('the techniques booklet', () => {
+  const sheet: Sheet = {
+    map: [],
+    families: [{ id: 'algebra', title: 'אלגברה', ideas: [{ id: 'I.root-factor', lesson: 'L1', title: 'שורש', why: '', example: { prob: '', steps: [], answer: '' }, more: [] }] }],
+    tags: {},
+  };
+
+  test('a course with a sheet has /sheet and /sheet/<slug>, and formatting round-trips', () => {
+    const c = { ...fixture(), sheet };
+    const routes: [Route, string][] = [
+      [{ type: 'sheet', idea: null }, '/test/sheet'],
+      [{ type: 'sheet', idea: 'I.root-factor' }, '/test/sheet/root-factor'],
+    ];
+    for (const [route, url] of routes) {
+      expect(formatRoute(c, route)).toBe(url);
+      expect(parseRoute(c, url)).toEqual(route);
+    }
+  });
+
+  test('an unknown idea, or a course without a sheet, is not found', () => {
+    expect(parseRoute({ ...fixture(), sheet }, '/test/sheet/nope')).toBeNull();
+    expect(parseRoute(fixture(), '/test/sheet')).toBeNull();
   });
 });
 

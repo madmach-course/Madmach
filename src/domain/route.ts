@@ -11,7 +11,8 @@ export const defaultPanels: Panels = { lesson: true, help: false };
 /** A place in the app that a URL names. */
 export type Route =
   | { type: 'lesson'; lesson: LessonId; section: string | null } // the full lesson, scrolled to a section when given
-  | { type: 'exercise'; ex: string; panels: Panels };
+  | { type: 'exercise'; ex: string; panels: Panels }
+  | { type: 'sheet'; idea: string | null }; // the techniques sheet, scrolled to an idea when given
 
 /*
  * Every URL names its course first; ids are unique within a course.
@@ -21,12 +22,15 @@ export type Route =
  * /mechina/lesson/1/content/3           the full lesson 1, at section L1.s3
  * /mechina/lesson/1/exercise/E5?lesson  exercise E5 (a lesson-1 exercise) with the lesson column open
  * /mechina/extra/exercise/E12           an exercise from the "ללא שיעור" folder
+ * /infi-1/sheet                         the techniques sheet ("דף טכניקות")
+ * /infi-1/sheet/root-factor             the sheet, at idea I.root-factor
  */
 const paths = {
   course: '/:course',
   lesson: '/:course/lesson/:n/content/:s?',
   exercise: '/:course/lesson/:n/exercise/:ex',
   extra: '/:course/extra/exercise/:ex',
+  sheet: '/:course/sheet/:i?',
 };
 
 const sectionNumber = (id: string) => /\.s(\d+)$/.exec(id)?.[1];
@@ -66,6 +70,13 @@ export function parseRoute(course: Course, pathname: string, search = ''): Route
     return s ? { type: 'lesson', lesson: l.id, section: s.id } : null;
   }
 
+  const sheet = matchPath(paths.sheet, pathname);
+  if (sheet && sheet.params.course === course.slug && course.sheet) {
+    if (sheet.params.i === undefined) return { type: 'sheet', idea: null };
+    const id = `I.${sheet.params.i}`;
+    return course.sheet.families.some(f => f.ideas.some(x => x.id === id)) ? { type: 'sheet', idea: id } : null;
+  }
+
   const m = matchPath(paths.exercise, pathname) ?? matchPath(paths.extra, pathname);
   const ex = m?.params.course === course.slug ? m.params.ex : undefined;
   if (ex && course.groups.some(g => g.ex.some(e => e.id === ex))) {
@@ -85,6 +96,7 @@ export function formatRoute(course: Course, route: Route): string {
     const l = course.lessons.find(x => x.id === route.lesson)!;
     return generatePath(paths.lesson, { course: c, n: String(l.n), s: route.section ? sectionNumber(route.section) ?? null : null });
   }
+  if (route.type === 'sheet') return generatePath(paths.sheet, { course: c, i: route.idea ? route.idea.slice(2) : null });
   const g = course.groups.find(x => x.ex.some(e => e.id === route.ex))!;
   const lesson = g.lesson ? course.lessons.find(x => x.id === g.lesson)! : null;
   const path = lesson ? generatePath(paths.exercise, { course: c, n: String(lesson.n), ex: route.ex }) : generatePath(paths.extra, { course: c, ex: route.ex });
