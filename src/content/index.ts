@@ -11,7 +11,7 @@ import { mechina } from './mechina/course';
 const privateCourses: Course[] = Object.values(import.meta.glob<{ default?: Course } & Record<string, Course>>('./private/*/course.ts', { eager: true }))
   .flatMap(m => Object.values(m).filter((v): v is Course => typeof v === 'object' && v !== null && 'slug' in v));
 
-/** Every course in the app, in the order the home shows them: the semester's three, then the prep course that runs alongside them, then any private course. Each one's content lives in `src/content/<slug>/`. */
+/** Every course in the app, in the order the home shows them (those marked `archived` go under the home's collapsed "ארכיון"): the semester's three, then the prep course, then any private course. Each one's content lives in `src/content/<slug>/`. */
 export const courses: Course[] = [infi1, bdida1, introDs, mechina, ...privateCourses];
 
 export const courseBySlug = (slug: string): Course | undefined => courses.find(c => c.slug === slug);

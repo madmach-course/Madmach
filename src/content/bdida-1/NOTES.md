@@ -1,0 +1,66 @@
+# bdida-1 — notes for `/add-lesson bdida-1`
+
+מתמטיקה בדידה 1 (617011). Read by the add-lesson skill; the app does not. Moodle: course id 970 (needs the student's login).
+
+## Teacher
+מר גלעד קוגן — every lesson's `teacher`: his slides are what each lesson is built from. The student attends the parallel lecture of יפית נתני (Fridays 08:00, same week numbering), and her Moodle page "טבלת התקדמות ומטלות" gives each lecture's topic and homework. Her lecture N and Gilad's slides "הרצאה מס N" cover the same topics. The tutorial is with גב' רונית גבריאלי (Fri 11:00), and the workshop (סדנת בדידה 1, 615044) is with her too (Sun 20:30).
+
+## Lesson folders
+`data/bdida-1/lessons/lesson N/` holds `הרצאה מס N.pptx` (Gilad's slides, Moodle folder "מצגות", id 10937, numbered by week), `הרצאה מס N.pdf` (the same slides exported from PowerPoint, which is what `pdf` points at) and `homework.md`.
+- Export a new week's slides with PowerPoint over AppleScript (`open` the pptx, `save active presentation in … as save as PDF`, inside `with timeout of 300 seconds`). Keynote refuses scripting on this machine (-609), and PowerPoint's first run stopped on a dialog the student had to clear.
+- **The slides are the authority on what was taught** (and their order). Sections follow the slides; the textbook is not ingested beyond what the slides teach. Each section whose material is in the textbook carries `book: { pdf, page, label }` (`BookRef` in `types.ts`), linking the chapter PDF page, with the printed page in the label (`"חוברת פרק 1ב, עמ' 50"`). Gilad cites the booklet by printed page ("ע"מ 50 בחוברת", "תרגיל 5 ע"מ 27").
+- Some slides are photos of booklet pages (lecture 4, slides 3–20: chapter 1b; lecture 5, slides 2–5): read them from the slide image and link the booklet page they show.
+- Slides end with a PowerPoint template slide ("PowerPoint 2013 / עצב מצגות…"): nothing to ingest.
+- Slides hold worked examples from booklet exercises and from past exams ("שאלות מבחינות", multiple choice): these are sections, not exercises.
+
+`homework.md` first line: `תאריך: YYYY-MM-DD` (the Friday the lecture was given), a blank line, `נושא: …` (the table's topic column), a blank line, then the homework in the table's words. Lectures 1–5 are 2026-11-06 … 2026-12-04, weekly.
+
+## Booklets
+The textbook is רפאל ברכאן's course booklet, one PDF per chapter (Moodle "חוברת הקורס"). The homework names its exercise sets as "תרגיל מס' N – <chapter> (עמ' P)": set N starts on printed page P.
+
+| homework.md name | PDF under `data/bdida-1/exercises/` | Content file |
+|---|---|---|
+| `תרגיל מס' 1/2/3 – תחשיב הפסוקים` | `פרק 1 חלק א - מבוא ללוגיקה מתמטית - תחשיב הפסוקים.pdf` (36 pages) | `exercises/set1.ts`, `set2.ts`, `set3.ts` |
+| `תרגיל מס' 4/5 – תחשיב הפרדיקטים` | `פרק 1 חלק ב - מבוא ללוגיקה מתמטית - תחשיב הפרדיקטים (תשעט).pdf` (26 pages) | `exercises/set4.ts`, `set5.ts` |
+| (שיטות הוכחה, not yet assigned) | `פרק 1 חלק ג - מבוא ללוגיקה מתמטית - שיטות הוכחה.pdf` (23 pages) | — |
+| `תרגיל מס' 7 – מבוא לתורת הקבוצות` | `פרק 2 - מבוא לתורת הקבוצות.pdf` (41 pages) | `exercises/set7.ts` |
+
+Later chapters on Moodle (3 יחסים בינאריים, 4 אינדוקציה ורקורסיה, the induction workshop appendix) are downloaded when a lecture reaches them.
+
+**Page offsets.** Printed pages run on across the chapter PDFs: 1a printed = PDF page (1–36); 1b printed − 36 (37–62); 1c printed − 62 (63–85); 2 printed − 85 (86–126). Set 1 starts printed 13 (1a PDF 13), set 2 printed 27 (1a PDF 27), set 3 printed 36 (1a PDF 36), set 4 printed 56 (1b PDF 20), set 5 printed 61 (1b PDF 25), set 7 printed 106 (2 PDF 21). The footers' digits come out scrambled in `pdftotext` (RTL), and 1a/1c/2 have no usable text for "תרגיל"; read page numbers from the image.
+**Only what is assigned.** The table names questions and sub-parts ("1 (א'–י')", "בשאלות 1, 2, 3 … הסעיפים האי־זוגיים בלבד"): only those go in, one exercise per assigned sub-part. "כל השאלות" (set 3) means every question on the set.
+**Pages with nothing to ingest.** The booklet's explanation pages, except as `book` links from sections.
+
+## Answers
+`data/bdida-1/exercises/answers/` holds the course's posted solutions (Moodle section "מטלות שבועיות (לא להגשה) ופתרונותיהן"): `פתרונות נבחרים לתרגיל בית מספר 1/2/3/7.pdf` (selected questions only) and `פתרון - גליון מס 4/5.pdf`. Compare answers against them in step 4 and report disagreements. Solutions to sets 8–12 and induction are also on Moodle, for later.
+The online quizzes ("מטלה מקוונת", Moodle assign 13539…) are not homework sets and are not ingested.
+
+## Id blocks
+Exercise set N owns its own file `exercises/set<N>.ts` and the block E(N−1)·1000+ / G(N−1)·100+: set 1 E1–E999 / G1–G99, set 2 E1000+ / G100+, set 3 E2000+ / G200+, set 4 E3000+ / G300+, set 5 E4000+ / G400+, set 7 E6000+ / G600+. `exercises/index.ts` lists them. Solution ids are the exercise id plus a letter.
+Pushed ids are frozen: `npm run freeze-ids` after adding content; `src/content/frozen-ids.json` is edited by hand only to correct an entry's page or number.
+
+## Help sheet
+`data/bdida-1/help sheets/דף נוסחאות.pdf` (6 pages; Moodle "דף נוסחאות (זה גם הדף המורחב)", the exam's formula sheet): logical identities, the 7 inference rules of propositional calculus, predicate-calculus identities and rules, and the later chapters. → `src/content/bdida-1/help.ts`, `H.<slug>` entries; listed in `helpPdfs` in `course.ts`. Its pages are numbered like the booklet ("13" on the first page). Ingest each part when a lesson reaches it.
+
+## Techniques sheet
+None yet.
+
+## Quirks
+- The booklet and slides write T/F for truth values and ≡ for logical equivalence; keep the teacher's names for the rules (כלל הבליעה, דה־מורגן, M.P., M.T., H.S., D.S., רזולוציה).
+- "ברירת המחדל היא לנסות להפריך" (lecture 5): for a predicate-calculus claim, first try a counterexample on a small domain, and only then prove with the inference rules (booklet printed 50).
+- A group's `title` shows as plain text in the sidebar, not rendered: no `$…$` in it.
+- Lecture 5 opens by repeating the end of lecture 4 (finite-domain nesting, the negation MC) before the prove-or-refute material; L5 keeps it as a short review section rather than duplicating L4.
+- Lecture 4 slide 21's "עמ' 55 שאלה 3" is the in-text exercise on printed page 55 (1b PDF 19), not set 4's question 3.
+- Same-level connectives are read left to right: $p\to(p\to q)\to q$ is $(p\to(p\to q))\to q$. The posted answers agree.
+
+## Slide typos (corrected in the content, keep the correction)
+- Lecture 2 slides 23–24 and lecture 3 slides 5–6: $p\downarrow p\equiv p$ and $p\uparrow p\equiv p$; both are $\neg p$.
+- Lecture 1 slide 17: the parenthesization of the worked example (the truth table follows the corrected form).
+- Lecture 4 slide 22: $2\mid x$ where $2\nmid x$ is meant.
+- Lecture 4 exercise 5 (MC, answer ג): true only if "a proper divisor" is read as $s<n$; $s=n$ also divides $n$ (the section says so).
+- Lecture 5 slide 21: "$\{\{1\}\}\subseteq\{\{1,2\}\}$" where $\not\subseteq$ is meant.
+
+## Writing content
+- `exercises/_shared.ts`: `book1a/book1b/book2(printed)` build a section's `book` link from the printed page; `st`, `sol`, `ex` build steps, solutions and exercises; `r` is `String.raw`, so every template that holds TeX must be tagged `r` (a plain template eats `\f`, `\t`, `\n` in `\frac`, `\to`, `\neg`).
+- Truth tables are computed, never typed: `truthTable(vars, cols)` returns the `$$\begin{array}{cc|ccc}…$$` from the connectives `imp/iff/xor/nand/nor`, with rows in the booklet's order (all-T first).
+- `src/domain/math.ts` keeps a `|` in an array's column spec as the vertical rule (elsewhere a plain `|` becomes a text bar); tables rely on it.

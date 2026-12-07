@@ -41,6 +41,7 @@ export function LessonFlow({ lesson, prefix, progress, popped, onToggleSection }
             </div>
           ))}
           <a className="src" href={pdfHref(lesson.pdf, s.page)} target="_blank" rel="noopener">עמוד {s.page} במקור ↗</a>
+          {s.book && <a className="src src-book" href={pdfHref(s.book.pdf, s.book.page)} target="_blank" rel="noopener">{s.book.label} ↗</a>}
         </section>
       ))}
     </div>

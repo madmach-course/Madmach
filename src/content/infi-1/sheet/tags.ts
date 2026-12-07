@@ -163,4 +163,61 @@ export const tags: Record<string, string[]> = {
   'E7013.g': ['I.conjugate', 'I.check-hypotheses'],
   'E7014.g': ['I.conjugate', 'I.root-factor'],
   'E7015.g': ['I.conjugate', 'I.check-hypotheses'],
+
+  // L4 additions to earlier exercises: c/0 and one-sided limits
+  'E6003.a': ['I.c-over-zero', 'I.one-sided'],
+  'E6005.a': ['I.one-sided', 'I.c-over-zero'],
+  'E7009.a': ['I.one-sided', 'I.check-hypotheses'],
+
+  // G706–G708 claim 15, the sandwich theorem, the summary question
+  'E7016.g': ['I.isolate-by-laws', 'I.check-hypotheses'],
+  'E7017.g': ['I.sandwich'],
+  'E7018.g': ['I.sandwich', 'I.bound-factors'],
+  'E7019.g': ['I.sandwich'],
+  'E7020.g': ['I.collect-conditions', 'I.one-sided', 'I.isolate-by-laws'],
+
+  // G800–G801 one-sided limits, and by the definition
+  'E8000.g': ['I.split-cases', 'I.one-sided'],
+  'E8001.g': ['I.one-sided', 'I.conjugate'],
+  'E8002.g': ['I.split-cases', 'I.one-sided'],
+  'E8003.g': ['I.one-sided'],
+  'E8004.g': ['I.eps-delta', 'I.one-sided', 'I.bound-factors'],
+  'E8005.g': ['I.eps-delta', 'I.one-sided'],
+  'E8006.g': ['I.eps-delta', 'I.bound-factors'],
+
+  // G802–G803 infinite one-sided limits
+  'E8007.g': ['I.c-over-zero'],
+  'E8008.g': ['I.c-over-zero', 'I.sign-chart'],
+  'E8009.g': ['I.root-factor', 'I.c-over-zero'],
+
+  // G804 find M
+  'E8010.g': ['I.bound-factors', 'I.root-factor'],
+
+  // G805 by the definition: infinite limits and limits at infinity
+  'E8011.g': ['I.eps-delta', 'I.one-sided'],
+  'E8012.g': ['I.def-infinity'],
+  'E8013.g': ['I.def-infinity'],
+  'E8014.g': ['I.def-infinity'],
+  'E8015.g': ['I.def-infinity'],
+  'E8016.g': ['I.def-infinity', 'I.bound-factors'],
+  'E8017.g': ['I.def-infinity', 'I.bound-factors'],
+  'E8018.g': ['I.def-infinity'],
+  'E8019.g': ['I.def-infinity'],
+
+  // G806 limits at infinity
+  'E8020.g': ['I.highest-power'],
+  'E8021.g': ['I.highest-power'],
+  'E8022.g': ['I.highest-power'],
+  'E8023.g': ['I.highest-power'],
+  'E8024.g': ['I.infinity-arithmetic', 'I.conjugate', 'I.highest-power'],
+  'E8025.g': ['I.infinity-arithmetic'],
+  'E8026.g': ['I.check-hypotheses', 'I.highest-power'],
+
+  // G807 asymptotes
+  'E8027.g': ['I.collect-conditions', 'I.c-over-zero', 'I.highest-power'],
+  'E8028.g': ['I.c-over-zero', 'I.root-factor', 'I.highest-power'],
+
+  // G808 a bound at infinity
+  'E8029.g': ['I.bound-factors'],
+  'E8030.g': ['I.conjugate', 'I.bound-factors'],
 };

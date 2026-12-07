@@ -5,6 +5,7 @@ import { compose } from './families/compose';
 import { definition } from './families/definition';
 import { disprove } from './families/disprove';
 import { graph } from './families/graph';
+import { infinity } from './families/infinity';
 import { solve } from './families/solve';
 import { map } from './map';
 import { tags } from './tags';
@@ -12,6 +13,6 @@ import { tags } from './tags';
 /** The techniques sheet ("דף טכניקות"): the map of kinds of question, then the ideas in families, then which solution applies which. */
 export const sheet: Sheet = {
   map,
-  families: [definition, disprove, solve, bound, algebra, graph, compose],
+  families: [definition, disprove, solve, bound, algebra, graph, compose, infinity],
   tags,
 };

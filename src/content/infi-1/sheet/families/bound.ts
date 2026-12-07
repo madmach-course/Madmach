@@ -100,6 +100,11 @@ export const bound: IdeaFamily = {
           prob: r`הוכיחו על פי ההגדרה: $\lim_{x\to3}\dfrac{3x-5}{x^2-4}=\dfrac45$. (תרגיל 4.13, עמ' 94)`,
           move: r`$\left\vert\tfrac{3x-5}{x^2-4}-\tfrac45\right\vert=\tfrac{|x-3|\cdot|4x-3|}{5|x^2-4|}$. מגבילים $\delta\le\tfrac12$ (רחוק מהאפס $2$ של המכנה): $\tfrac52<x<\tfrac72$, ולכן המונה $|4x-3|<11$ והמכנה $x^2-4>\tfrac94$. יחד: $<\tfrac{44}{45}|x-3|$.`,
         },
+        {
+          lesson: 'L4',
+          prob: r`הוכיחו על פי ההגדרה: $\lim_{x\to\infty}\dfrac x{x+1}=1$. (תרגיל 5.10, עמ' 136)`,
+          move: r`$\left\vert\tfrac x{x+1}-1\right\vert=\tfrac1{|x+1|}$. את המכנה חוסמים מלמטה בעזרת $x>M>0$: $x+1>M$, ולכן $\tfrac1{x+1}<\tfrac1M\le\varepsilon$, ו־$M=\tfrac1\varepsilon$.`,
+        },
       ],
     },
     {
@@ -124,8 +129,48 @@ export const bound: IdeaFamily = {
         },
         {
           lesson: 'L3',
-          prob: r`הוכיחו שאם בסביבת $x=1$ מתקיים $0\le f(x)\le c$, עבור $c$ קבוע ממשי, אז $\lim_{x\to1}\left[(x-1)^4f(x)\right]=0$. (תרגיל 8, עמ' 113)`,
-          move: r`$(x-1)^4\to0$, ו־$|f(x)|\le c$ בסביבה, ולכן $(x-1)^4f(x)\to0$. אין צורך לדעת אם ל־$f$ יש גבול.`,
+          prob: r`חשבו $\lim_{x\to0}(x\arctan x)$. (תרגיל 4.1, עמ' 111)`,
+          move: r`$x\to0$, ו־$|\arctan x|<\tfrac\pi2$ לכל $x$: אפיסה כפול חסומה, ולכן הגבול $0$.`,
+        },
+      ],
+    },
+    {
+      id: 'I.sandwich',
+      lesson: 'L4',
+      title: r`סנדוויץ': חוסמים משני הצדדים באותו גבול`,
+      why: r`כשאי אפשר לחשב את $h$ ישירות (גורם בלי גבול, פונקציה שמוגדרת אחרת ברציונליים), חוסמים אותה בין שתי פונקציות פשוטות שיש להן אותו גבול $L$. אז $h$ לכודה ביניהן ונאלצת לשאוף ל־$L$. המשפט גם מוכיח שהגבול <b>קיים</b>, ושמירת הסדר לא נותנת את זה. כופלים אי־שוויון רק בגורם שהסימן שלו ידוע.`,
+      steps: [
+        r`<b>חסם מלמעלה ומלמטה</b> בסביבה נקובה: $f(x)\le h(x)\le g(x)$. מקורות: $-1\le\sin,\cos\le1$ כפול גורם חיובי, מכנה $\ge$ קבוע, ו־$0$ ו־$x^2$ לפונקציה בענפים.`,
+        r`<b>שני החסמים לאותו גבול:</b> $\lim f=\lim g=L$, בדרך כלל בהצבה.`,
+        r`<b>מסקנה:</b> לפי משפט הסנדוויץ', $\lim h=L$.`,
+      ],
+      example: {
+        prob: r`הוכיחו בעזרת משפט הסנדוויץ' ש־$\lim_{x\to0}x^2\sin\left(\dfrac1x\right)=0$. (דוגמה 2, עמ' 110)`,
+        steps: [
+          r`<b>חסם.</b> לכל $x\ne0$: $-1\le\sin\tfrac1x\le1$. כופלים ב־$x^2>0$, והכיוון נשמר: $-x^2\le x^2\sin\tfrac1x\le x^2$.`,
+          r`<b>אותו גבול.</b> $\lim_{x\to0}(-x^2)=0$ וגם $\lim_{x\to0}x^2=0$.`,
+          r`<b>מסקנה.</b> לפי משפט הסנדוויץ', $\lim_{x\to0}x^2\sin\tfrac1x=0$, אף ש־$\lim\sin\tfrac1x$ לא קיים.`,
+        ],
+        answer: r`$0$`,
+        graph: {
+          x: [-0.3, 0.3], y: [-0.1, 0.1],
+          curves: [
+            { f: x => (x === 0 ? NaN : x * x * Math.sin(1 / x)), label: r`x^2\sin\tfrac1x`, at: 0.25, side: 'below' },
+            { f: x => x * x, label: r`x^2`, at: -0.25, side: 'above', tone: 'b' },
+            { f: x => -x * x, label: r`-x^2`, at: -0.25, side: 'below', tone: 'b' },
+          ],
+        },
+      },
+      more: [
+        {
+          lesson: 'L4',
+          prob: r`חשבו $\lim_{x\to0}\left[\left(\sqrt[3]{x-8}+2\right)\cos\left(\dfrac1x\right)\right]$. (תרגיל 7.3, עמ' 112)`,
+          move: r`כשהסימן של הגורם לא ידוע חוסמים בערך מוחלט: $-|u|\le u\cos\tfrac1x\le|u|$, עם $u=\sqrt[3]{x-8}+2\to0$. שני החסמים $\to0$, ולכן הגבול $0$.`,
+        },
+        {
+          lesson: 'L4',
+          prob: r`הוכיחו את משפט הסנדוויץ' באינסוף: אם $f(x)\le h(x)\le g(x)$ לכל $x>a$ ו־$\lim_{x\to\infty}f=\lim_{x\to\infty}g=L$, אז $\lim_{x\to\infty}h=L$. (תרגיל 5.18, עמ' 136)`,
+          move: r`לאותו $\varepsilon$ לוקחים $M_1$ של $f$ ו־$M_2$ של $g$, ו־$M=\max\{M_1,M_2,a\}$: לכל $x>M$, $L-\varepsilon<f(x)\le h(x)\le g(x)<L+\varepsilon$. באינסוף לוקחים $\max$, לא $\min$.`,
         },
       ],
     },

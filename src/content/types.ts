@@ -15,6 +15,17 @@ export interface Section {
   body: string;
   /** The drawings the teacher made in this section, in order: the n-th `<graph/>` in the body shows the n-th one. */
   graphs?: Graph[];
+  /**
+   * Where the textbook teaches the same material, when the lesson PDF (slides) is not the textbook itself: shown
+   * as a second link under the section. The slides stay the authority on what was taught; this is the fuller source.
+   */
+  book?: BookRef;
+}
+
+export interface BookRef {
+  pdf: string; // path served by the dev server, e.g. "/data/bdida-1/exercises/<chapter>.pdf"
+  page: number; // page in that PDF
+  label: string; // the link's text, with the printed page as the teacher cites it, e.g. "חוברת, עמ' 50"
 }
 
 export interface Technique {
@@ -218,6 +229,8 @@ export interface CourseInfo {
   lang?: 'he' | 'en';
   /** A course that lives only on this machine (`src/content/private/<slug>/`, gitignored): no classmate has it, so its ids are not frozen. */
   private?: true;
+  /** A course no longer in use: the home lists it under a collapsed "ארכיון" instead of with the current courses. Its URL and progress stay. */
+  archived?: true;
 }
 
 export interface Course extends CourseInfo {

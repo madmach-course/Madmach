@@ -1,0 +1,13 @@
+import type { ExerciseGroup } from '../../types';
+import { set1 } from './set1';
+import { set2 } from './set2';
+import { set3 } from './set3';
+import { set4 } from './set4';
+import { set5 } from './set5';
+import { set7 } from './set7';
+
+/**
+ * Every exercise group, in the booklet's order. Exercise set N owns the file `set<N>.ts` and the ids E(N−1)·1000+ / G(N−1)·100+:
+ * set 1 E1–E999 / G1–G99, set 2 E1000+ / G100+, set 3 E2000+ / G200+, set 4 E3000+ / G300+, set 5 E4000+ / G400+, set 7 E6000+ / G600+.
+ */
+export const groups: ExerciseGroup[] = [...set1, ...set2, ...set3, ...set4, ...set5, ...set7];

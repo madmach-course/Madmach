@@ -50,9 +50,11 @@ function CourseCard({ course }: { course: Course }) {
   );
 }
 
-/** The root: a card per course. */
+/** The root: a card per current course, and the archived ones folded away below them. */
 export function Home({ courses }: { courses: Course[] }) {
   const { theme, toggle } = useTheme();
+  const current = courses.filter(c => !c.archived);
+  const archived = courses.filter(c => c.archived);
   return (
     <div className="page home">
       <div className="d-scroll">
@@ -67,8 +69,16 @@ export function Home({ courses }: { courses: Course[] }) {
             </button>
           </header>
           <div className="cards">
-            {courses.map(c => <CourseCard key={c.slug} course={c} />)}
+            {current.map(c => <CourseCard key={c.slug} course={c} />)}
           </div>
+          {archived.length > 0 && (
+            <details className="archive">
+              <summary>ארכיון · {archived.length}</summary>
+              <div className="cards">
+                {archived.map(c => <CourseCard key={c.slug} course={c} />)}
+              </div>
+            </details>
+          )}
         </div>
       </div>
     </div>

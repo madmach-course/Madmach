@@ -260,6 +260,83 @@ export const map: MapTopic[] = [
         ideas: ['I.root-factor', 'I.conjugate', 'I.check-hypotheses'],
         pitfall: r`להפריד לשני גבולות שאף אחד מהם לא קיים. עושים קודם מכנה משותף, ובשורש שלישי כופלים ב־$a^2+ab+b^2$, לא ב־$a+b$.`,
       },
+      {
+        lesson: 'L4',
+        ask: r`חשבו את הגבול אם הוא קיים; אם לא, נמקו: גורם אחד שואף למספר $\ne0$ והשני בלי גבול ($\sqrt[3]{x-8}\sin\tfrac1x$).`,
+        ideas: ['I.isolate-by-laws', 'I.check-hypotheses'],
+        pitfall: r`לענות $0$ כאילו זו אפיסה כפול חסומה: המשפט דורש גורם ששואף ל־$0$, ו־$\sqrt[3]{x-8}\to-2$. התשובה היא "לא קיים" (טענה 15).`,
+      },
+      {
+        lesson: 'L4',
+        ask: r`"היעזרו במשפט הסנדוויץ' על מנת להוכיח ש־…", "הוכיחו שאם $0\le f(x)\le c$ אז $\lim_{x\to1}(x-1)^4f(x)=0$".`,
+        ideas: ['I.sandwich', 'I.bound-factors'],
+        pitfall: r`לכפול אי־שוויון בגורם שמחליף סימן: $-1\le\sin\tfrac1x\le1$ כפול $x$ מתהפך ל־$x<0$. כופלים בגורם חיובי ($x^2$, $(x-1)^4$) או חוסמים ב־$\pm|u|$.`,
+      },
+      {
+        lesson: 'L4',
+        ask: r`שאלה מסכמת: "קבעו את תחום ההגדרה של $f$, $g$, $h$, ובדקו האם קיימים $\lim f$, $\lim h$, $\lim x^2g$, $\lim fg$".`,
+        ideas: ['I.collect-conditions', 'I.one-sided', 'I.isolate-by-laws'],
+        pitfall: r`לצמצם את $\tfrac{\left\vert x^2-x\right\vert}x$ ל־$|x-1|$: $|x|$ לא מתבטל עם $x$, ומימין ומשמאל יוצאים סימנים שונים.`,
+      },
+    ],
+  },
+  {
+    title: r`גבולות חד־צדדיים, אינסופיים ובאינסוף`,
+    rows: [
+      {
+        lesson: 'L4',
+        ask: r`"חשבו את $\lim_{x\to a^+}f$, $\lim_{x\to a^-}f$ ו־$\lim_{x\to a}f$ (אם הם קיימים)", כשיש $|\ \cdot\ |$, ענפים, $[x]$ או שורש.`,
+        ideas: ['I.split-cases', 'I.one-sided'],
+        pitfall: r`$\sqrt{(x+5)^2}=x+5$: זה $|x+5|$, ומשמאל ל־$-5$ הוא $-(x+5)$. וב־$[x]$ משמאל לשלם $n$ הערך הוא $n-1$, לא $n$.`,
+      },
+      {
+        lesson: 'L4',
+        ask: r`"הוכיחו על פי ההגדרה: $\lim_{x\to a^+}f(x)=L$" (או משמאל).`,
+        ideas: ['I.eps-delta', 'I.one-sided'],
+        pitfall: r`להשאיר $|x-a|$: מימין הוא $x-a$ ומשמאל $a-x$, וזה מה שמאפשר להוציא שורש: $\sqrt{x-1}<\sqrt\delta$ נותן $\delta=\varepsilon^2$.`,
+      },
+      {
+        lesson: 'L4',
+        ask: r`"חשבו את הגבולות החד־צדדיים" כשהמכנה מתאפס והמונה לא ($\tfrac c0$).`,
+        ideas: ['I.root-factor', 'I.c-over-zero', 'I.sign-chart'],
+        pitfall: r`לכתוב $\infty$ בלי לבדוק כל צד: ב־$\tfrac1{x-3}$ הצדדים מנוגדים ואין גבול, וב־$\tfrac1{(x-3)^2}$ שניהם $\infty$.`,
+      },
+      {
+        lesson: 'L4',
+        ask: r`"מצאו מספר חיובי $M$ כך שלכל $x>M$ מתקיים $f(x)>100$".`,
+        ideas: ['I.bound-factors', 'I.root-factor'],
+        pitfall: r`לחסום בכיוון הלא נכון: כשרוצים ש־$f$ תהיה <b>גדולה</b> חוסמים אותה מלמטה: $\sin x\ge-1$ במונה, ומכנה חיובי.`,
+      },
+      {
+        lesson: 'L4',
+        ask: r`"הוכיחו על פי ההגדרה": $\lim_{x\to a}f=\pm\infty$, $\lim_{x\to\pm\infty}f=L$ או $\lim_{x\to\pm\infty}f=\pm\infty$.`,
+        ideas: ['I.def-infinity', 'I.bound-factors'],
+        pitfall: r`ב־$-\infty$ לבחור $N>0$: צריך $N<0$ ו־$x<N$, ומתוך $x^2>M+5$ לוקחים את $x<-\sqrt{M+5}$.`,
+      },
+      {
+        lesson: 'L4',
+        ask: r`"חשבו את הגבול" ב־$\pm\infty$ של פונקציה רציונלית או מנה של שורשים.`,
+        ideas: ['I.highest-power'],
+        pitfall: r`$\sqrt{x^2}=x$ ב־$-\infty$: שם זה $|x|=-x$, ולכן $\lim_{x\to-\infty}\tfrac{5x-9}{\sqrt{x^2+3x-1}}=-5$ ולא $5$.`,
+      },
+      {
+        lesson: 'L4',
+        ask: r`"חשבו את הגבול" ב־$\pm\infty$ כשיש הפרש ($\infty-\infty$), או שורש זוגי של ביטוי ששואף ל־$-\infty$.`,
+        ideas: ['I.infinity-arithmetic', 'I.conjugate', 'I.highest-power'],
+        pitfall: r`לכתוב $\infty-\infty=0$. מנגד, $-\infty-\infty=-\infty$ מוגדר ואין צורך בצמוד; ושורש רביעי של $x^3+\dots$ ב־$-\infty$ לא מוגדר, ולכן הגבול לא קיים.`,
+      },
+      {
+        lesson: 'L4',
+        ask: r`"מצאו את האסימפטוטות האנכיות ואת האופקיות".`,
+        ideas: ['I.collect-conditions', 'I.c-over-zero', 'I.highest-power'],
+        pitfall: r`להכריז על אסימפטוטה בכל אפס של המכנה: אם אחרי צמצום הגבול סופי (כמו $\tfrac{x^2-1}{x-1}$ ב־$1$) אין שם אסימפטוטה.`,
+      },
+      {
+        lesson: 'L4',
+        ask: r`"הוכיחו: אם $x>200$ אז $\left\vert f(x)-L\right\vert<\tfrac1{100}$", גם כש־$f$ הפרש של שני שורשים.`,
+        ideas: ['I.conjugate', 'I.bound-factors'],
+        pitfall: r`לסמוך על המספרים שבשאלה: בהפרש השורשים (8.2) החסם הוא $\tfrac1x$, ו־$x>100$ נותן רק $\tfrac1{100}$, לא $\tfrac1{1000}$. מציבים נקודה כדי לבדוק.`,
+      },
     ],
   },
 ];

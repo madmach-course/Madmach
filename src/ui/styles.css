@@ -73,6 +73,7 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 @keyframes flash{0%,30%{background:var(--flash);box-shadow:0 0 0 6px var(--flash)}100%{}}
 .src{font-size:13px;color:var(--text-2)}
 .src:hover{color:var(--accent)}
+.src-book{margin-inline-start:16px}
 .ex-links{display:flex;gap:14px;align-items:center}
 .copy.on{color:var(--green)}
 .ring{flex:none;display:block}
@@ -242,6 +243,8 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .c-ex .c-colh{background:var(--surface)}
 .c-placeholder{color:var(--text-2);padding:30px 6px}
 .c-prob{font-size:26px;text-align:center;padding:30px 12px;border-radius:16px;background:var(--surface-2);margin:10px 0 14px}
+/* inline math cannot wrap: a formula wider than the problem box scrolls inside its own chip instead of spilling past both edges */
+.c-prob .m{max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
 /* a left-to-right course states its problems in prose: smaller, left-aligned, with its paragraphs kept */
 [dir=ltr] .c-prob{font-size:19px;text-align:start;padding:22px 26px;line-height:1.55}
 [dir=ltr] .c-prob p{margin:0 0 10px}
@@ -259,6 +262,9 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .home-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:22px}
 .home-head h1{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:2px 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.archive{margin-top:32px}
+.archive>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:14px;user-select:none}
+.archive>summary:hover{color:var(--text)}
 .card{display:flex;flex-direction:column;gap:14px;padding:20px 22px;border-radius:18px;background:var(--surface);color:var(--text);box-shadow:0 0 0 1px var(--sep),var(--shadow);transition:transform 160ms cubic-bezier(.2,.9,.3,1),box-shadow 160ms}
 .card:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--sep),var(--shadow-lg)}
 .card:active{transform:scale(.985)}

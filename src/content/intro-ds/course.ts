@@ -5,6 +5,7 @@ export const introDs: Course = {
   slug: 'intro-ds',
   code: '1600001',
   title: 'יסודות מדע הנתונים',
+  archived: true,
   lessons: [],
   help: [],
   helpPdfs: [],

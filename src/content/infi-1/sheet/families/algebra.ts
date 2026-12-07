@@ -64,9 +64,9 @@ export const algebra: IdeaFamily = {
           move: r`$5$ מאפס את המונה, ולכן $(x-5)$ גורם שלו: $x^2-25=(x-5)(x+5)$. ל־$x\ne5$, $f(x)=x+5$: ישר עם חור ב־$(5,10)$, והגבול ב־$5$ הוא $10$.`,
         },
         {
-          lesson: 'L3',
-          prob: r`הוכיחו לפי ההגדרה: $\lim_{x\to3}x^3=27$. (תרגיל 4.10, עמ' 94)`,
-          move: r`$3$ שורש של $x^3-27$, ולכן $|x^3-27|=|x-3|\cdot\left\vert x^2+3x+9\right\vert$. עם $\delta\le1$: $2<x<4$ ו־$x^2+3x+9<16+12+9=37$. בוחרים $\delta=\min\left\{1,\tfrac\varepsilon{37}\right\}$.`,
+          lesson: 'L4',
+          prob: r`חשבו את הגבולות החד־צדדיים ב־$1$ של $\dfrac{x^2-1}{x^3+x^2-5x+3}$. (דוגמה בחוברת, עמ' 124)`,
+          move: r`$\tfrac00$: $1$ שורש של שניהם, ובמכנה שורש כפול: $x^3+x^2-5x+3=(x-1)^2(x+3)$. אחרי הצמצום נשאר $\tfrac{x+1}{(x-1)(x+3)}$, כלומר $\tfrac2{0^\pm\cdot4}$: $\infty$ מימין ו־$-\infty$ משמאל.`,
         },
         {
           lesson: 'L3',
@@ -102,9 +102,9 @@ export const algebra: IdeaFamily = {
           move: r`הצמוד מוציא את $|x-a|$: $\left\vert\sqrt x-\sqrt a\right\vert=\dfrac{|x-a|}{\sqrt x+\sqrt a}\le\dfrac{|x-a|}{\sqrt a}$. בוחרים $\delta=\min\left\{a,\varepsilon\sqrt a\right\}$ ($\delta\le a$ שומר על $x>0$).`,
         },
         {
-          lesson: 'L3',
-          prob: r`הוכיחו לפי ההגדרה: $\lim_{x\to1}\sqrt[3]x=1$. (תרגיל 4.11, עמ' 94)`,
-          move: r`צמוד של שורש שלישי: $\sqrt[3]x-1=\dfrac{x-1}{\sqrt[3]{x^2}+\sqrt[3]x+1}$. עם $\delta\le1$: $0<x<2$, המכנה גדול מ־$1$, ולכן $\left\vert\sqrt[3]x-1\right\vert<|x-1|$, ו־$\delta=\min\{1,\varepsilon\}$.`,
+          lesson: 'L4',
+          prob: r`חשבו $\lim_{x\to\infty}\left(\sqrt{x^2+2x-1}-x\right)$. (דוגמה בחוברת, עמ' 134)`,
+          move: r`$\infty-\infty$: כופלים ומחלקים בצמוד $\sqrt{x^2+2x-1}+x$, המונה נעשה $2x-1$, ומחלקים ב־$x$: $\dfrac{2-\frac1x}{\sqrt{1+\frac2x-\frac1{x^2}}+1}\to1$.`,
         },
         {
           lesson: 'L3',
