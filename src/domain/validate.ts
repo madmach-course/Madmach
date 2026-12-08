@@ -51,9 +51,30 @@ export function validateCourse(course: Course): string[] {
   const lessonN = new Map(course.lessons.map(l => [l.id as string, l.n]));
   const taughtIn = new Map(course.lessons.flatMap(l => l.techniques.map(t => [t.id, l] as const)));
 
+  const lessonOfExercise = new Map(course.groups.flatMap(g => g.ex.map(e => [e.id, g.lesson] as const)));
+  const exerciseById = new Map(course.groups.flatMap(g => g.ex.map(e => [e.id, e] as const)));
+  const sectionOf = new Map(course.lessons.flatMap(l => l.techniques.map(t => [t.id, t.section] as const)));
+
   for (const l of course.lessons) {
     if (!isDay(l.date)) problems.push(`${l.id}: date "${l.date}" is not a valid day (YYYY-MM-DD)`);
+    const practised = new Set<string>();
+    const taughtSoFar = new Set(course.lessons.filter(x => x.n < l.n).flatMap(x => x.techniques.map(t => t.id)));
     for (const s of l.sections) {
+      for (const t of l.techniques) if (t.section === s.id) taughtSoFar.add(t.id);
+      for (const id of s.practice ?? []) {
+        const at = lessonOfExercise.get(id);
+        if (at === undefined) problems.push(`${s.id} practice: exercise "${id}" does not exist`);
+        else if (at === null || lessonN.get(at)! > l.n) problems.push(`${s.id} practice: exercise "${id}" belongs to ${at === null ? 'no lesson' : `lesson ${lessonN.get(at)}`}, not to lesson ${l.n} or before`);
+        if (practised.has(id)) problems.push(`${s.id} practice: exercise "${id}" is already practised earlier in lesson ${l.n}`);
+        practised.add(id);
+        // a lesson technique that the student has not reached yet: it is taught later in this lesson, or in a later one
+        const early = (refs: string[]) => refs.filter(ref => taughtIn.has(ref) && !taughtSoFar.has(ref));
+        const sols = exerciseById.get(id)?.sols ?? [];
+        if (sols.length && sols.every(x => x.steps.some(st => early(st.refs).length))) {
+          const late = [...new Set(sols[0].steps.flatMap(st => early(st.refs)))].map(ref => `${ref} (${sectionOf.get(ref)})`);
+          problems.push(`${s.id} practice: exercise "${id}" needs ${late.join(', ')}, not taught by this section; every solution uses a technique taught later`);
+        }
+      }
       math(`${s.id} title`, s.title); math(`${s.id} body`, s.body);
       const slots = s.body.split('<graph/>').length - 1, drawn = s.graphs?.length ?? 0;
       if (slots !== drawn) problems.push(`${s.id}: the body has ${slots} <graph/> marker(s) but the section has ${drawn} graph(s)`);

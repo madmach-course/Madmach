@@ -51,6 +51,7 @@ None yet.
 - A group's `title` shows as plain text in the sidebar, not rendered: no `$…$` in it.
 - Lecture 5 opens by repeating the end of lecture 4 (finite-domain nesting, the negation MC) before the prove-or-refute material; L5 keeps it as a short review section rather than duplicating L4.
 - Lecture 4 slide 21's "עמ' 55 שאלה 3" is the in-text exercise on printed page 55 (1b PDF 19), not set 4's question 3.
+- "קבוצת האמת" ($T_P$) is asked by set 4 questions 1–2 and set 5 question 7 but taught by neither the slides nor the booklet's text: L4.s3 defines it (technique `L4.tp`) and L4.s4 ties it to $\forall$/$\exists$. A shared question stem (set 4's `Q1`) states only what the booklet states: never a result of an earlier part.
 - Same-level connectives are read left to right: $p\to(p\to q)\to q$ is $(p\to(p\to q))\to q$. The posted answers agree.
 
 ## Slide typos (corrected in the content, keep the correction)

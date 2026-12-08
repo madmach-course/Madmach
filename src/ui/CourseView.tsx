@@ -91,7 +91,7 @@ export function CourseView({ course, route }: Props) {
           <SheetView course={course} idea={route.idea} jump={jump} sideToggle={sideToggle} progress={progress} onIdea={openIdea} onExercise={openExercise} />
         ) : route.type === 'lesson' ? (
           <LessonView course={course} lesson={lessonById.get(route.lesson)!} section={route.section} jump={jump} sideToggle={sideToggle} progress={progress} popped={popped}
-            onStart={id => openExercise(firstOpenExercise(exercisesOf(course, id), progress).id)} onToggleSection={toggleSection} />
+            onStart={id => openExercise(firstOpenExercise(exercisesOf(course, id), progress).id)} onToggleSection={toggleSection} onExercise={openExercise} onToggleDone={toggleDone} />
         ) : (
           <Desk
             course={course}
@@ -100,7 +100,7 @@ export function CourseView({ course, route }: Props) {
             lessonOpen={route.panels.lesson} help={route.panels.help} progress={progress} popped={popped} sol={sol} setSol={setSol}
             sideToggle={sideToggle}
             onGo={openExercise}
-            onFullLesson={openLesson}
+            onFullLesson={id => { const s = lessonById.get(id)!.sections.find(x => x.practice?.includes(route.ex)); if (s) openSection(id, s.id); else openLesson(id); }}
             onToggleDone={toggleDone}
             onToggleSection={toggleSection}
             onLessonOpen={lesson => setPanels({ lesson })}

@@ -161,6 +161,42 @@ describe('validateCourse', () => {
     expect(problems[0]).toContain('E1');
   });
 
+  test('accepts a section that practises an exercise of its lesson or an earlier one', () => {
+    const c = fixture();
+    c.lessons[1].sections[0].practice = ['E1'];
+    expect(validateCourse(c)).toEqual([]);
+  });
+
+  test('reports a section practising an exercise that is missing, of a later lesson, in no lesson, or already practised', () => {
+    const cases: [string, (c: ReturnType<typeof fixture>) => void, string][] = [
+      ['E9', c => { c.lessons[0].sections[0].practice = ['E9']; }, 'does not exist'],
+      ['E1', c => { c.groups[0].lesson = 'L2'; c.lessons[0].sections[0].practice = ['E1']; }, 'lesson 2'],
+      ['E2', c => { c.lessons[0].sections[0].practice = ['E2']; }, 'no lesson'],
+      ['E1', c => { c.lessons[0].sections.push({ id: 'L1.s2', page: 2, title: 'two', body: 'b', practice: ['E1'] }); c.lessons[0].sections[0].practice = ['E1']; }, 'already practised'],
+    ];
+    for (const [id, breakIt, says] of cases) {
+      const c = fixture();
+      breakIt(c);
+      const problems = validateCourse(c);
+      expect(problems).toHaveLength(1);
+      expect(problems[0]).toContain(id);
+      expect(problems[0]).toContain(says);
+    }
+  });
+
+  test('reports a section practising an exercise whose every solution uses a technique taught after it', () => {
+    const c = fixture();
+    c.lessons[0].sections.push({ id: 'L1.s2', page: 2, title: 'two', body: 'b' });
+    c.lessons[0].techniques[0].section = 'L1.s2';
+    c.lessons[0].sections[0].practice = ['E1'];
+    const problems = validateCourse(c);
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain('L1.flip (L1.s2)');
+    c.lessons[0].sections[0].practice = [];
+    c.lessons[0].sections[1].practice = ['E1'];
+    expect(validateCourse(c)).toEqual([]);
+  });
+
   test('reports a technique whose section is not in its lesson', () => {
     const c = fixture();
     c.lessons[0].techniques[0].section = 'L1.s9';

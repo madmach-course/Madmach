@@ -388,3 +388,29 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
   /* inline math cannot wrap: a formula wider than the card scrolls inside its own box */
   .mb-card .m{max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
 }
+/* a list of named rules: number, name, then the rule, each row on a hairline */
+.flow table.rules{border-collapse:collapse;margin:8px 0}
+.flow table.rules td{padding:6px 10px;border-bottom:1px solid var(--sep);text-align:start;vertical-align:baseline}
+.flow table.rules td:first-child{padding-inline-start:0;color:var(--text-2);font-variant-numeric:tabular-nums}
+.flow table.rules td:nth-child(2){font-weight:600;white-space:nowrap}
+.flow table.rules tr:last-child td{border-bottom:0}
+.flow table.rules td{vertical-align:top;padding-block:10px}
+.flow table.rules .full{font-size:12px;font-weight:400;color:var(--text-2)}
+.flow table.rules .say{margin-top:4px;font-size:15px;color:var(--text-2)}
+.flow table.rules .say b{color:var(--text)}
+/* a lesson section's practice: the homework exercises it makes solvable, before the next section */
+.l-practice{margin:16px 0 6px;padding:12px 16px 6px;border-radius:12px;background:var(--green-soft);border-inline-start:3px solid var(--green)}
+.lp-h{display:flex;align-items:baseline;gap:8px}
+.lp-k{font-size:12px;font-weight:700;color:var(--green);letter-spacing:.02em}
+.lp-t{font-weight:700}
+.lp-n{margin-inline-start:auto;font-size:13px;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums}
+.lp-ex{padding:12px 0 6px;border-bottom:1px solid var(--sep)}
+.lp-ex:last-child{border-bottom:0}
+.lp-exh{display:flex;align-items:center;gap:10px}
+.lp-exh .check{width:22px;height:22px}
+.lp-name{font-size:13px;font-weight:600;color:var(--text-2)}
+.lp-prob{margin:6px 0 8px}
+.lp-ex.done .lp-prob{color:var(--text-2)}
+.lp-ex .answer{margin:4px 0 6px;background:var(--surface)}
+.lp-ex .answer .val{font-size:16px}
+.lp-actions{display:flex;flex-wrap:wrap;gap:2px;margin-inline-start:-10px}

@@ -20,6 +20,13 @@ export interface Section {
    * as a second link under the section. The slides stay the authority on what was taught; this is the fuller source.
    */
   book?: BookRef;
+  /**
+   * Exercises (ids) the student can already solve once this section is read, shown at its end, so the lesson alternates
+   * reading and practice. Each exercise sits under the first section that teaches everything its solution uses, and at most once
+   * per lesson. They stay on the practice path as well. The check holds the first half: an exercise whose every solution cites a
+   * lesson technique anchored after this section is refused.
+   */
+  practice?: string[];
 }
 
 export interface BookRef {

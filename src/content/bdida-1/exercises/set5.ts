@@ -100,7 +100,7 @@ export const set5: ExerciseGroup[] = [
       ex('E4011', '7א', r`<p>נתון הפרדיקט (הבינארי) $P(x,y):=3x+y\le15$, כאשר $D_x:=\{1,2,3,4\}$, $D_y:=\{5,6,7,8\}$. מהי קבוצת האמת $T_P$ של הפרדיקט (האונארי) $\forall x:P(x,y)$?</p>`, sol('E4011', 'L4', r`$T_P=\varnothing$`, [
         st(r`$\forall x$ מעל תחום סופי הוא "וגם": $P(1,y)\land P(2,y)\land P(3,y)\land P(4,y)$.`, ['L4.truth-set']),
         st(r`כלומר $y\le12\land y\le9\land y\le6\land y\le3$, כלומר $y\le3$.`),
-        st(r`אף $y\in\{5,6,7,8\}$ אינו $\le3$, ולכן קבוצת האמת ריקה.`, ['L4.truth-set']),
+        st(r`אף $y\in\{5,6,7,8\}$ אינו $\le3$, ולכן קבוצת האמת ריקה.`, ['L4.tp']),
       ], [r`$\forall x:P(x,y)\equiv(3+y\le15)\land(6+y\le15)\land(9+y\le15)\land(12+y\le15)\equiv y\le3$`, r`$D_y=\{5,6,7,8\}\Rightarrow T_P=\varnothing$`])),
     ],
   },
