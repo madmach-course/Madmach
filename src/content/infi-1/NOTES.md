@@ -57,3 +57,4 @@ None yet. The book's printed page 171 is "נוסחאות עזר למבחן" (PDF
 - Lesson 5's exp/log row reads right to left: "שאלה 1 (אי־זוגיים), 2.1, 2.3, שאלה 3 (זוגיים), 4.1, 4.3, 4.4, 5.2, 5.3, 5.5, 6, 7". In lesson 6's derivative row, "3" is 3.1 and 3.2 and "11" is 11.1 and 11.2.
 - Book errors: exp/log 5.4 is printed with $x\to0$, but its key $\tfrac13$ fits $x\to3$ (not assigned). The derivative key's tangent for 1.1 reads $y=-3x-8$; it is $y=-3x-5$ (not assigned; the sheet uses it as the example of checking $P$). The continuity key gives 6 as "a = 1, b = 2" in the text layer; the page has $b=\sqrt2$.
 - Lesson 5 re-solved 4.2 on printed 111 (E7005, $x\cdot\tfrac{\sin x}{2+\cos x}$) by continuity of $\sin$ and $\cos$.
+- Lessons 4–6 were split into `takeaway` and `body` on 2026-12-12, after the student tried it on lesson 4. Lessons 1–3 keep the single `body`.

@@ -12,6 +12,12 @@ export interface Section {
   id: string; // `${lessonId}.s${n}`, in the order the teacher taught it
   page: number; // page in the lesson PDF
   title: string;
+  /**
+   * What the student leaves the section with: the definitions, theorems and rules alone, each in a
+   * `<div class="stmt"><div class="k">name</div>…</div>`. Shown as a card above the body, together with the section's techniques;
+   * the body then holds only the proofs and examples (each under an `<h4>`), and every drawing. Without it the body is shown as one piece.
+   */
+  takeaway?: string;
   body: string;
   /** The drawings the teacher made in this section, in order: the n-th `<graph/>` in the body shows the n-th one. */
   graphs?: Graph[];

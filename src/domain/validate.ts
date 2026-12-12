@@ -75,7 +75,8 @@ export function validateCourse(course: Course): string[] {
           problems.push(`${s.id} practice: exercise "${id}" needs ${late.join(', ')}, not taught by this section; every solution uses a technique taught later`);
         }
       }
-      math(`${s.id} title`, s.title); math(`${s.id} body`, s.body);
+      math(`${s.id} title`, s.title); math(`${s.id} body`, s.body); math(`${s.id} takeaway`, s.takeaway);
+      if (s.takeaway?.includes('<graph/>')) problems.push(`${s.id}: a <graph/> marker belongs in the body, not in the takeaway`);
       const slots = s.body.split('<graph/>').length - 1, drawn = s.graphs?.length ?? 0;
       if (slots !== drawn) problems.push(`${s.id}: the body has ${slots} <graph/> marker(s) but the section has ${drawn} graph(s)`);
       s.graphs?.forEach((g, i) => graph(`${s.id} graph ${i + 1}`, g));

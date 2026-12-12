@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import type { Course, Exercise, Lesson } from '../content/types';
+import type { Course, Exercise, Lesson, Section } from '../content/types';
 import type { Progress } from '../domain/progress';
 import { Graph } from './Graph';
 import { Html } from './Html';
@@ -42,19 +42,24 @@ export function LessonFlow({ lesson, prefix, progress, popped, onToggleSection, 
             <h2><Html html={s.title} /></h2>
             <button className={`check ${progress.sections[s.id] ? 'on' : ''} ${popped === s.id ? 'pop' : ''}`} title={progress.sections[s.id] ? 'נלמד' : 'סימון כנלמד'} aria-label="נלמד" aria-pressed={!!progress.sections[s.id]} onClick={() => onToggleSection(s.id)}><CheckIcon /></button>
           </div>
-          {s.body.split(GRAPH).map((part, i) => (
-            <Fragment key={i}>
-              {i > 0 && s.graphs?.[i - 1] && <Graph g={s.graphs[i - 1]} />}
-              {part && <Html as="div" html={part} />}
-            </Fragment>
-          ))}
-          {lesson.techniques.filter(t => t.section === s.id).map(t => (
-            <div className="tech-anchor" id={`${prefix}-tech-${t.id}`} key={t.id}>
-              <div className="ta-k">טכניקה</div>
-              <div className="ta-t"><Html html={t.title} /></div>
-              <div className="ta-r"><Html html={t.rule} /></div>
-            </div>
-          ))}
+          {s.takeaway ? (
+            <>
+              <div className="l-take">
+                <div className="lt-k">מה לוקחים מכאן</div>
+                <Html as="div" html={s.takeaway} />
+                <Techniques lesson={lesson} section={s.id} prefix={prefix} />
+              </div>
+              <div className="l-proof">
+                <div className="lt-k">הוכחות ודוגמאות</div>
+                <Body s={s} />
+              </div>
+            </>
+          ) : (
+            <>
+              <Body s={s} />
+              <Techniques lesson={lesson} section={s.id} prefix={prefix} />
+            </>
+          )}
           <a className="src" href={pdfHref(lesson.pdf, s.page)} target="_blank" rel="noopener">עמוד {s.page} במקור ↗</a>
           {s.book && <a className="src src-book" href={pdfHref(s.book.pdf, s.book.page)} target="_blank" rel="noopener">{s.book.label} ↗</a>}
           {practice && s.practice?.length ? <Practice ids={s.practice} progress={progress} popped={popped} {...practice} /> : null}
@@ -62,6 +67,26 @@ export function LessonFlow({ lesson, prefix, progress, popped, onToggleSection, 
       ))}
     </div>
   );
+}
+
+/** A section's text with its drawings in their places. */
+function Body({ s }: { s: Section }) {
+  return s.body.split(GRAPH).map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && s.graphs?.[i - 1] && <Graph g={s.graphs[i - 1]} />}
+      {part && <Html as="div" html={part} />}
+    </Fragment>
+  ));
+}
+
+function Techniques({ lesson, section, prefix }: { lesson: Lesson; section: string; prefix: string }) {
+  return lesson.techniques.filter(t => t.section === section).map(t => (
+    <div className="tech-anchor" id={`${prefix}-tech-${t.id}`} key={t.id}>
+      <div className="ta-k">טכניקה</div>
+      <div className="ta-t"><Html html={t.title} /></div>
+      <div className="ta-r"><Html html={t.rule} /></div>
+    </div>
+  ));
 }
 
 /** The exercises a section makes solvable, between it and the next one: try each here, reveal the answer and then the full solution, as on the desk. */

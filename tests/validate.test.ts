@@ -136,6 +136,16 @@ describe('validateCourse', () => {
     expect(validateCourse(c)).toEqual([]);
   });
 
+  test("checks a section's takeaway: its math, and that no drawing sits in it", () => {
+    const c = fixture();
+    c.lessons[0].sections[0].takeaway = '<p>$x^2$</p>';
+    expect(validateCourse(c)).toEqual([]);
+    c.lessons[0].sections[0].takeaway = '<p>$\\frac{1$</p><graph/>';
+    const problems = validateCourse(c);
+    expect(problems).toHaveLength(2);
+    for (const p of problems) expect(p).toContain('L1.s1');
+  });
+
   test('checks a section graph like a solution graph, naming the section', () => {
     const c = fixture();
     c.lessons[0].sections[0].body = '<p>a</p><graph/>';

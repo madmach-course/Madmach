@@ -95,6 +95,19 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .ta-t{font-weight:700;margin:2px 0}
 .ta-r{font-size:15px}
 
+/* a section split in two: the card holds what to remember (statements, then techniques), under it the proofs and examples on the page itself */
+.lt-k{font-size:13px;font-weight:700;letter-spacing:.02em}
+.l-take{margin:12px 0 0;padding:14px 18px 6px;border-radius:14px;background:var(--surface);box-shadow:0 0 0 1px var(--sep),var(--shadow);border-inline-start:4px solid var(--accent)}
+.l-take>.lt-k{color:var(--accent);margin-bottom:4px}
+.l-take .stmt{padding:10px 0;border-top:1px solid var(--sep)}
+.l-take .stmt:first-child{border-top:0}
+.l-take .stmt>.k{font-weight:700}
+.l-take .tech-anchor{margin:0;padding:10px 0;border-radius:0;background:none;border-inline-start:0;border-top:1px solid var(--sep)}
+.l-proof{margin:22px 0 12px;padding-inline-start:22px}
+.l-proof>.lt-k{display:flex;align-items:center;gap:12px;margin-inline-start:-22px;color:var(--text-2)}
+.l-proof>.lt-k::after{content:"";flex:1;border-top:1px solid var(--sep)}
+.l-proof h4{margin-top:18px}
+
 /* help list */
 .help h3{font-size:13px;font-weight:700;color:var(--text-2);margin:18px 0 6px;}
 .h-item{padding:10px 12px;border-radius:10px;background:var(--surface);margin-bottom:6px;box-shadow:0 0 0 1px var(--sep)}
