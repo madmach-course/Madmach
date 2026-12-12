@@ -7,6 +7,8 @@ const r = String.raw;
  * Gilad Kogan's slides "הרצאה מס 4" (29 slides). Slides 3–20 are photos of booklet chapter 1b, printed pages 38–51 (PDF 2–15):
  * the sections below follow them and link each page. Slide 22 writes "∀x∈Z: 2|x → …" for "every odd number", where 2∤x is
  * meant: corrected here. Exercise 1 (slide 21) is the in-text exercise of printed page 55; exercise 2 (slide 22) is set 4 question 4 א and ג (the homework is its ב and ד).
+ * The practice of slides 21–29 is in `exercises/lecture4.ts` (in-lesson exercises, not homework): sections s13–s16 keep the method
+ * and list those exercises in `practice`, so the answers stay hidden until asked for.
  */
 export const L4: Lesson = {
   id: 'L4',
@@ -110,29 +112,32 @@ export const L4: Lesson = {
       id: 'L4.s13',
       page: 21,
       title: r`הצרנות: תרגילים 1–4`,
-      body: r`<p><b>תרגיל 1</b> (עמ' 55 שאלה 3):</p><ul><li>"כל מספר ראשוני הוא מספר טבעי": ארוכה $\forall x:x\in P\to x\in\mathbb N$ (בדרך כלל נשתמש בה), קצרה $\forall x\in P:x\in\mathbb N$.</li><li>"כל שלם שמתחלק ב־3 וב־2 מתחלק גם ב־6": $\forall x\in\mathbb Z:(2\mid x\land3\mid x)\to6\mid x$.</li><li>"לא קיים רציונלי שריבועו 5": $\neg\exists x:(x\in\mathbb Q)\land(x^2=5)$.</li></ul><p><b>תרגיל 2</b> (עמ' 56 שאלה 4 א, ג, מתרגיל הבית מס' 4; בשיעורי הבית: ב, ד):</p><ul><li>"כל מספר אי־זוגי הוא חיובי או שלילי": $\forall x\in\mathbb Z:2\nmid x\to(x>0)\lor(x<0)$. (בשקף נכתב $2\mid x$; אי־זוגי הוא $2\nmid x$.)</li><li>"לא קיים טבעי שריבועו שווה לעצמו": $\neg\exists x:x\in\mathbb N\land x^2=x$.</li></ul><p><b>תרגיל 3</b> (מבחינה): "קיים ממשי שקטן יותר מכל הממשיים החיוביים": $\exists m\in\mathbb R\ \forall x\in\mathbb R(x>0\to m<x)$.</p><p><b>תרגיל 4</b> (מבחינה): "לכל 2 ממשיים קיים ראשוני הגדול משניהם":</p>$$\forall x,y\in\mathbb R\ \exists p\in\mathbb N:\big(p\ge2\land\forall n\in\mathbb N(n\mid p\to n=1\lor n=p)\land p>x\land p>y\big)$$<p>ההגדרה של ראשוני: $p\ge2$ ו־$\forall n\in\mathbb N(n\mid p\to n=1\lor n=p)$.</p>`,
+      body: r`<p>שקפים 21–23 הם תרגול: ארבעה תרגילי הצרנה, נסו אותם למטה. <b>תרגיל 1</b> הוא שאלה 3 בעמ' 55 בחוברת, <b>תרגיל 2</b> הוא שאלה 4 א' ו־ג' של תרגיל בית 4 (בשיעורי הבית: ב' ו־ד'), ו<b>תרגילים 3–4</b> משאלות מבחינות.</p><p>שני דברים מהשקפים: הצרנה ארוכה ($\forall x:x\in P\to x\in\mathbb N$) היא זו ש"בדרך כלל נשתמש בה". ו"ראשוני" אינו סימון מקובל, ולכן כשצריך אותו מצרינים את ההגדרה: $p\ge2$ ו־$\forall n\in\mathbb N(n\mid p\to n=1\lor n=p)$.</p>`,
       book: book1b(55),
+      practice: ['E20400', 'E20401', 'E20402', 'E20403', 'E20404', 'E20405', 'E20406'],
     },
     {
       id: 'L4.s14',
       page: 24,
       title: r`הצרנות: שאלות אמריקאיות`,
-      body: r`<p><b>תרגיל 5</b>: "קיים טבעי $n$ המתחלק <b>בדיוק</b> ב־2 טבעיים $m,k$ השונים ממנו".</p><ul><li>א. $\exists n\in\mathbb N(\exists k,m\in\mathbb N(k\ne m\land k\ne n\land n\ne m))$: לא אומר שהם מחלקים.</li><li>ב. מוסיף $k\mid n\land m\mid n$: אומר "לפחות 2", לא "בדיוק".</li><li>ג. מוסיף גם $\forall s\in\mathbb N(s\mid n\to s=k\lor s=m)$: זו התשובה המכוונת, ה"בדיוק".</li><li>ד. בלי $k\mid n\land m\mid n$.</li></ul><p>התשובה: <b>ג</b>. (הערה שלנו: גם $s=n$ מחלק את $n$, ולכן בדיוק צריך לכתוב $\forall s\in\mathbb N(s\mid n\land s\ne n\to s=k\lor s=m)$.)</p><p><b>תרגיל 6</b>: "בין כל 2 ממשיים שונים קיים ממשי":</p>$$\text{ב. }\forall x,y\big((x\in\mathbb R\land y\in\mathbb R\land x\ne y)\to\exists z(z\in\mathbb R\land((x<z<y)\lor(y<z<x)))\big)$$<p>"בין <b>כל</b>" הוא $\forall$, ו־$\forall$ בצורה הארוכה בא עם $\to$. א' ו־ד' מתחילות ב־$\exists$, וג' מחברת ב־$\land$ (היא טוענת שכל שני ממשיים שונים). התשובה: <b>ב</b>.</p>`,
-      practice: ['E4002'],
+      body: r`<p>שתי שאלות אמריקאיות מבחינות (תרגילים 5–6): ארבע הצרנות, ובוחרים את הנכונה. הדרך: עוברים על כל אפשרות ושואלים מה היא <b>אומרת</b>, ולא מה היא מתכוונת לומר:</p><ul><li>הכמת הנכון? "כל" הוא $\forall$, "קיים" הוא $\exists$.</li><li>בצורה הארוכה: $\forall$ עם $\to$, $\exists$ עם $\land$.</li><li>כל התנאים שבמשפט נמצאים? "בדיוק 2" הוא "לפחות 2" וגם "לכל היותר 2".</li></ul>`,
+      practice: ['E20407', 'E20408', 'E4002'],
     },
     {
       id: 'L4.s15',
       page: 26,
       title: r`הכנסת שלילה פנימה`,
-      body: r`<p>בנושא זה משתמשים בעיקר בחוקי דה־מורגן לכמתים (עמ' 50 בחוברת):</p>$$\begin{array}{l}\neg\forall x:P(x)\equiv\exists x:\neg P(x)\qquad\neg\exists x:P(x)\equiv\forall x:\neg P(x)\\\neg\forall x\forall y:P\equiv\exists x\exists y:\neg P\qquad\neg\exists x\exists y:P\equiv\forall x\forall y:\neg P\\\neg\forall x\exists y:P\equiv\exists x\forall y:\neg P\qquad\neg\exists x\forall y:P\equiv\forall x\exists y:\neg P\end{array}$$<p><b>תרגיל 1</b>: בטאו ללא שלילה:</p>$$\begin{aligned}&\neg\Big(\forall x\in\mathbb R\ \exists q_1\in\mathbb Q\ \forall q_2\in\mathbb Q\Big(q_1<x<q_2\to\tfrac{q_2}{q_1}>1\lor\tfrac{q_2}{q_1}<-1\Big)\Big)\\\equiv\ &\exists x\in\mathbb R\ \forall q_1\in\mathbb Q\ \exists q_2\in\mathbb Q\ \neg\Big(\neg(q_1<x<q_2)\lor\tfrac{q_2}{q_1}>1\lor\tfrac{q_2}{q_1}<-1\Big)\\\equiv\ &\exists x\in\mathbb R\ \forall q_1\in\mathbb Q\ \exists q_2\in\mathbb Q\Big((q_1<x<q_2)\land\neg\Big[\tfrac{q_2}{q_1}>1\lor\tfrac{q_2}{q_1}<-1\Big]\Big)\\\equiv\ &\exists x\in\mathbb R\ \forall q_1\in\mathbb Q\ \exists q_2\in\mathbb Q\Big((q_1<x<q_2)\land\Big[\tfrac{q_2}{q_1}\le1\land\tfrac{q_2}{q_1}\ge-1\Big]\Big)\end{aligned}$$<p><b>תרגיל 2</b>:</p>$$\begin{aligned}&\neg\forall x\exists y:F(x)\land P(x)\to(\exists z:M(x,y,z)\oplus N(x,y,z))\\\equiv\ &\exists x\forall y:\neg[\neg(F(x)\land P(x))\lor(\exists z:M\oplus N)]\\\equiv\ &\exists x\forall y:[(F(x)\land P(x))\land\neg(\exists z:M\oplus N)]\\\equiv\ &\exists x\forall y:[(F(x)\land P(x))\land(\forall z:\neg(M\oplus N))]\\\equiv\ &\exists x\forall y:[(F(x)\land P(x))\land(\forall z:M(x,y,z)\leftrightarrow N(x,y,z))]\end{aligned}$$<p>השלילה של xor היא $\leftrightarrow$.</p>`,
+      body: r`<p>בנושא זה משתמשים בעיקר בחוקי דה־מורגן לכמתים (עמ' 50 בחוברת):</p>$$\begin{array}{l}\neg\forall x:P(x)\equiv\exists x:\neg P(x)\qquad\neg\exists x:P(x)\equiv\forall x:\neg P(x)\\\neg\forall x\forall y:P\equiv\exists x\exists y:\neg P\qquad\neg\exists x\exists y:P\equiv\forall x\forall y:\neg P\\\neg\forall x\exists y:P\equiv\exists x\forall y:\neg P\qquad\neg\exists x\forall y:P\equiv\forall x\exists y:\neg P\end{array}$$<p>שקפים 27–28 הם תרגול, "בטאו ללא שלילה": נסו אותם למטה. הסדר: מעבירים את השלילה דרך הכמתים ($\forall\leftrightarrow\exists$), כותבים גרירה כ"או" ($a\to b\equiv\neg a\lor b$), ממשיכים בדה־מורגן עד הפרדיקטים, ושוללים אי־שוויונות ($\neg(x>1)\equiv x\le1$). השלילה של xor היא $\leftrightarrow$.</p>`,
       book: book1b(50),
+      practice: ['E20409', 'E20410'],
     },
     {
       id: 'L4.s16',
       page: 29,
       title: r`הכנסת שלילה: שאלה אמריקאית`,
-      body: r`<p>מה שקול לוגית ל־$\neg(\forall x\forall y:(((x\le0\land y\ge0)\oplus(xy\ge0))\land(\exists z:x\le z<y)))$?</p><ul><li>א. $\exists x\exists y:(((x\le0\land y\ge0)\lor(xy\ge0))\lor(\forall z:((x>z)\lor(z\ge y))))$</li><li>ב. $\exists x\exists y:(((x\le0\land y\ge0)\land(xy\ge0))\lor(\forall z:((x>z)\lor(z\ge y))))$</li><li>ג. $\exists x\exists y:(((x>0\land y<0)\leftrightarrow(xy<0))\lor(\forall z:((x>z)\lor(z\ge y))))$</li><li>ד. $\exists x\exists y:(((x\le0\land y\ge0)\leftrightarrow(xy\ge0))\lor(\forall z:((x>z)\lor(z\ge y))))$</li></ul><p>(הפתרון לא בשקף.) $\neg\forall\forall\equiv\exists\exists\neg$; שלילת $\land$ היא $\lor$ של השלילות (דה־מורגן); $\neg(a\oplus b)\equiv a\leftrightarrow b$; $\neg\exists z:(x\le z<y)\equiv\forall z:(x>z\lor z\ge y)$. התשובה: <b>ד</b>. ג' נראית דומה, אבל $\neg(x\le0\land y\ge0)$ הוא $x>0\lor y<0$, לא $x>0\land y<0$.</p>`,
+      body: r`<p>שאלה אמריקאית מבחינה (שקף 29): ארבעה נוסחים, ובוחרים את השקול לוגית לשלילה של פסוק. מכניסים את השלילה פנימה בעצמנו, צעד אחר צעד, ורק אז משווים לאפשרויות. שימו לב במיוחד לשלילה של "וגם" בתוך סוגריים: היא "או".</p><p>שקילות לוגית בודקים לפי הכללים, לא בהצבת מספרים. ההרצאה הבאה פתחה בפתרון השאלה.</p>`,
       book: book1b(50),
+      practice: ['E20411'],
     },
   ],
   techniques: [

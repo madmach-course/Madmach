@@ -132,6 +132,11 @@ export const bound: IdeaFamily = {
           prob: r`חשבו $\lim_{x\to0}(x\arctan x)$. (תרגיל 4.1, עמ' 111)`,
           move: r`$x\to0$, ו־$|\arctan x|<\tfrac\pi2$ לכל $x$: אפיסה כפול חסומה, ולכן הגבול $0$.`,
         },
+        {
+          lesson: 'L5',
+          prob: r`האם ל־$\tfrac{\sin x}x$ אסימפטוטה אופקית? (הערה בחוברת, עמ' 150)`,
+          move: r`$\tfrac{\sin x}x=\tfrac1x\cdot\sin x$: $\tfrac1x\to0$ ב־$\pm\infty$ ו־$|\sin x|\le1$. אפיסה כפול חסומה: $y=0$ אסימפטוטה אופקית בשני הכיוונים.`,
+        },
       ],
     },
     {

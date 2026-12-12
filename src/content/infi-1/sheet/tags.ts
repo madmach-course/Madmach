@@ -220,4 +220,130 @@ export const tags: Record<string, string[]> = {
   // G808 a bound at infinity
   'E8029.g': ['I.bound-factors'],
   'E8030.g': ['I.conjugate', 'I.bound-factors'],
+  // G703, added after lesson 5
+  'E7005.a': ['I.continuity-rules'],
+
+  // G900 discontinuities from a graph
+  'E9000.a': ['I.read-graph', 'I.continuity-point'],
+  'E9001.a': ['I.read-graph', 'I.continuity-point'],
+  'E9002.a': ['I.read-graph', 'I.continuity-point'],
+  'E9003.a': ['I.read-graph', 'I.continuity-point'],
+  'E9004.a': ['I.read-graph', 'I.continuity-point'],
+
+  // G901 points of continuity and discontinuity
+  'E9005.a': ['I.continuity-point', 'I.one-sided', 'I.continuity-rules'],
+  'E9006.a': ['I.continuity-point', 'I.root-factor', 'I.conjugate'],
+  'E9007.a': ['I.continuity-point', 'I.c-over-zero', 'I.split-cases'],
+  'E9008.a': ['I.sin-over-x', 'I.continuity-point'],
+  'E9009.a': ['I.zero-times-bounded', 'I.continuity-rules'],
+
+  // G902 continuity at a point
+  'E9010.a': ['I.collect-conditions', 'I.continuity-point'],
+  'E9011.a': ['I.split-cases', 'I.one-sided', 'I.continuity-point'],
+  'E9012.a': ['I.root-factor', 'I.continuity-point', 'I.c-over-zero'],
+
+  // G903 continuity on an interval
+  'E9013.a': ['I.continuity-rules'],
+  'E9014.a': ['I.continuity-rules', 'I.inside-out'],
+  'E9015.a': ['I.continuity-rules'],
+
+  // G904 the largest domain of continuity
+  'E9016.a': ['I.continuity-rules', 'I.root-factor'],
+  'E9017.a': ['I.collect-conditions', 'I.continuity-rules'],
+  'E9018.a': ['I.continuity-rules', 'I.inside-out'],
+  'E9019.a': ['I.continuity-point', 'I.one-sided'],
+
+  // G905 parameters
+  'E9020.a': ['I.continuity-point', 'I.conjugate', 'I.from-end'],
+  'E9021.a': ['I.continuity-point', 'I.sin-over-x'],
+
+  // G906 trigonometric limits
+  'E9022.a': ['I.sin-over-x'],
+  'E9023.a': ['I.sin-over-x'],
+  'E9024.a': ['I.sin-over-x'],
+  'E9025.a': ['I.one-sided', 'I.sin-over-x'],
+  'E9026.a': ['I.substitute-inner', 'I.sin-over-x'],
+  'E9027.a': ['I.substitute-inner', 'I.sin-over-x'],
+  'E9028.a': ['I.substitute-inner', 'I.sin-over-x'],
+
+  // G907 inverse trigonometric limits
+  'E9029.a': ['I.collect-conditions', 'I.one-sided'],
+  'E9030.a': ['I.substitute-inner', 'I.highest-power'],
+  'E9031.a': ['I.substitute-inner', 'I.highest-power'],
+  'E9032.a': ['I.substitute-inner', 'I.highest-power'],
+  'E9033.a': ['I.zero-times-bounded'],
+  'E9034.a': ['I.conjugate', 'I.substitute-inner'],
+  'E9035.a': ['I.collect-conditions'],
+
+  // G908 continuous only at 0
+  'E9036.a': ['I.zero-times-bounded', 'I.isolate-by-laws'],
+
+  // G1000 exponential and logarithmic limits
+  'E10000.a': ['I.collect-conditions', 'I.one-sided'],
+  'E10001.a': ['I.substitute-inner', 'I.root-factor'],
+  'E10002.a': ['I.substitute-inner', 'I.highest-power'],
+  'E10003.a': ['I.highest-power', 'I.substitute-inner'],
+
+  // G1001 one-sided limits with exponentials
+  'E10004.a': ['I.one-sided', 'I.substitute-inner'],
+  'E10005.a': ['I.one-sided', 'I.c-over-zero', 'I.substitute-inner'],
+
+  // G1002 one to the infinity, and logarithms
+  'E10006.a': ['I.one-to-infinity'],
+  'E10007.a': ['I.one-to-infinity'],
+  'E10008.a': ['I.highest-power'],
+  'E10009.a': ['I.substitute-inner'],
+
+  // G1003 a variable base and exponent
+  'E10010.a': ['I.exp-log-form', 'I.substitute-inner'],
+  'E10011.a': ['I.exp-log-form', 'I.c-over-zero', 'I.infinity-arithmetic'],
+  'E10012.a': ['I.exp-log-form', 'I.infinity-arithmetic'],
+
+  // G1004 a logarithm of one to the infinity
+  'E10013.a': ['I.one-to-infinity'],
+  'E10014.a': ['I.substitute-inner', 'I.one-to-infinity'],
+  'E10015.a': ['I.one-to-infinity', 'I.sin-over-x'],
+
+  // G1005 asymptotes of variable powers
+  'E10016.a': ['I.one-to-infinity'],
+  'E10017.a': ['I.collect-conditions', 'I.one-to-infinity', 'I.c-over-zero'],
+
+  // G1100 the intermediate value theorem
+  'E11000.a': ['I.ivt-sign', 'I.solve-for-x'],
+  'E11001.a': ['I.ivt-sign'],
+  'E11002.a': ['I.ivt-sign'],
+  'E11003.a': ['I.ivt-sign'],
+
+  // G1101 open intervals, and the continuity condition
+  'E11004.a': ['I.ivt-sign'],
+  'E11005.a': ['I.counterexample', 'I.check-hypotheses'],
+  'E11006.a': ['I.ivt-sign', 'I.c-over-zero'],
+  'E11007.a': ['I.ivt-sign', 'I.c-over-zero'],
+  'E11008.a': ['I.solve-for-x'],
+  'E11009.a': ['I.check-hypotheses', 'I.c-over-zero'],
+  'E11010.a': ['I.ivt-sign', 'I.c-over-zero'],
+
+  // G1200 the derivative by the definition, and the tangent
+  'E12000.a': ['I.difference-quotient', 'I.tangent-line'],
+  'E12001.a': ['I.difference-quotient', 'I.tangent-line'],
+  'E12002.a': ['I.difference-quotient', 'I.conjugate', 'I.tangent-line'],
+  'E12003.a': ['I.difference-quotient', 'I.conjugate', 'I.tangent-line'],
+  'E12004.a': ['I.difference-quotient', 'I.conjugate', 'I.tangent-line'],
+
+  // G1201 differentiable at a point
+  'E12005.a': ['I.one-sided-derivative'],
+  'E12006.a': ['I.difference-quotient', 'I.contradiction-gap'],
+  'E12007.a': ['I.difference-quotient', 'I.zero-times-bounded'],
+
+  // G1202 by the rules
+  'E12008.a': ['I.tangent-line'],
+
+  // G1203 one-sided derivatives
+  'E12009.a': ['I.one-sided-derivative', 'I.split-cases'],
+  'E12010.a': ['I.one-sided-derivative', 'I.continuity-point', 'I.c-over-zero'],
+  'E12011.a': ['I.one-sided-derivative', 'I.c-over-zero'],
+
+  // G1204 a value and a derivative from a given limit
+  'E12012.a': ['I.isolate-by-laws'],
+  'E12013.a': ['I.difference-quotient'],
 };

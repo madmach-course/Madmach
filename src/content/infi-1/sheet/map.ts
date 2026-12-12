@@ -339,4 +339,144 @@ export const map: MapTopic[] = [
       },
     ],
   },
+  {
+    title: r`רציפות`,
+    rows: [
+      {
+        lesson: 'L5',
+        ask: r`"לפניכם גרף של פונקציה. ציינו את נקודות האי־רציפות ואת סוגן".`,
+        ideas: ['I.read-graph', 'I.continuity-point'],
+        pitfall: r`לקרוא לכל קפיצה "קפיצתית": אם אחד הצדדים עולה לאינסוף, זו אי־רציפות ממין שני (אינסופית), גם כשהצד השני סופי.`,
+      },
+      {
+        lesson: 'L5',
+        ask: r`"מצאו את נקודות הרציפות והאי־רציפות ומיינו" בפונקציה מפוצלת.`,
+        ideas: ['I.continuity-rules', 'I.one-sided', 'I.continuity-point'],
+        pitfall: r`לשכוח אפס של מכנה בתוך ענף (כמו $\tfrac1{x-3}$ ל־$x>2$), או לקחת את $f(a)$ מהענף הלא נכון.`,
+      },
+      {
+        lesson: 'L5',
+        ask: r`"נמקו מדוע רציפה" בנקודה או בקטע, או "קבעו את התחום המרבי שבו הפונקציה רציפה".`,
+        ideas: ['I.continuity-rules', 'I.collect-conditions'],
+        pitfall: r`לכלול נקודה שבה מצמצמים: אחרי צמצום $\tfrac{x(2x^2-1)}{x(\dots)}$ הפונקציה עדיין לא מוגדרת ב־$0$, ולכן לא רציפה שם.`,
+      },
+      {
+        lesson: 'L5',
+        ask: r`"קבעו את הפרמטרים כך שהפונקציה רציפה בכל תחום הגדרתה".`,
+        ideas: ['I.continuity-point', 'I.conjugate', 'I.from-end'],
+        pitfall: r`לפתור משוואה אחרי העלאה בריבוע ולא לבדוק: מתקבל גם פתרון שלא מקיים את הנתון ($a=-2$ כשנתון $a\ge1$).`,
+      },
+      {
+        lesson: 'L5',
+        ask: r`"הוכיחו שלא רציפה בכל $x\ne0$ ורציפה ב־$0$" לפונקציה המוגדרת אחרת לרציונליים.`,
+        ideas: ['I.zero-times-bounded', 'I.isolate-by-laws'],
+        pitfall: r`להפעיל אפיסה כפול חסומה גם ב־$x_0\ne0$: שם $x\to x_0\ne0$, ומה שעובד הוא טענה 15 (גבול שונה מאפס כפול פונקציה בלי גבול).`,
+      },
+    ],
+  },
+  {
+    title: r`גבולות של טריגונומטריות, מעריכיות ולוגריתמים`,
+    rows: [
+      {
+        lesson: 'L5',
+        ask: r`"חשבו את הגבול" של $\tfrac00$ עם $\sin$, $\tan$ או $\cos$.`,
+        ideas: ['I.sin-over-x', 'I.substitute-inner'],
+        pitfall: r`להשלים לא נכון: ליד $\sin4x$ צריך $4x$ ולא $x$; ובנקודה $a\ne0$ מציבים קודם $t=x-a$, כי $\tfrac{\sin x}x\to1$ רק כש־$x\to0$.`,
+      },
+      {
+        lesson: 'L5',
+        ask: r`"בדקו האם הגבול קיים" עם $\arcsin$, $\arccos$, $\arctan$.`,
+        ideas: ['I.collect-conditions', 'I.substitute-inner'],
+        pitfall: r`להציב בלי לבדוק תחום: $\arcsin(3-x^2)$ לא מוגדרת משמאל ל־$-2$, ולכן הגבול שם לא קיים אף שההצבה "נותנת" $-\tfrac\pi2$.`,
+      },
+      {
+        lesson: 'L5',
+        ask: r`"חשבו את הגבול" של $a^{g(x)}$ או $\log_a g(x)$, ואת הגבולות החד־צדדיים של $e^{\frac1x}$ וכדומה.`,
+        ideas: ['I.substitute-inner', 'I.one-sided', 'I.root-factor'],
+        pitfall: r`לשכוח שהבסיס קובע: $e^{-\infty}=0$ אבל $0.1^{-\infty}=\infty$; ו־$\log_{0.1}\tfrac12$ הוא $\log2$, חיובי.`,
+      },
+      {
+        lesson: 'L5',
+        ask: r`"חשבו את הגבול" מהצורה $1^\infty$, או לוגריתם של ביטוי כזה.`,
+        ideas: ['I.one-to-infinity'],
+        pitfall: r`לכתוב $1^\infty=1$. הבסיס רק שואף ל־$1$; צריך לבנות $\left(1+\tfrac1\square\right)^\square$ ולתקן את המעריך.`,
+      },
+      {
+        lesson: 'L5',
+        ask: r`"היעזרו ב־$f=e^{h\ln g}$" כשגם הבסיס וגם המעריך משתנים ($0^\infty$, $\infty^0$).`,
+        ideas: ['I.exp-log-form', 'I.infinity-arithmetic'],
+        pitfall: r`לחשוב ש־$0^\infty$ בלתי מסוים: $e^{\infty\cdot\ln0^+}=e^{-\infty}=0$. הבעייתי הוא $\infty^0$, שנותן $e^{0\cdot\infty}$.`,
+      },
+      {
+        lesson: 'L5',
+        ask: r`"האם לפונקציה אסימפטוטות?" כשהיא חזקה משתנה.`,
+        ideas: ['I.collect-conditions', 'I.one-to-infinity', 'I.c-over-zero'],
+        pitfall: r`להכריז על אסימפטוטה בכל נקודה שבה המעריך מתפוצץ: ב־$0$ הבסיס $\to1$ והגבול $e$, סופי; רק כשהבסיס $\ne1$ (ב־$-1$) יש אסימפטוטה.`,
+      },
+    ],
+  },
+  {
+    title: r`משפט ערך הביניים`,
+    rows: [
+      {
+        lesson: 'L6',
+        ask: r`"אמתו את משפט ערך הביניים על ידי מציאת $c$".`,
+        ideas: ['I.ivt-sign', 'I.solve-for-x'],
+        pitfall: r`לתת את שני הפתרונות של המשוואה הריבועית: רק אחד מהם בקטע, ובודקים זאת בחסמים על $\sqrt{1+8w}$.`,
+      },
+      {
+        lesson: 'L6',
+        ask: r`"היעזרו במשפט ערך הביניים כדי להוכיח" שיש שורש, ש־$f(a)=w$, או שהגרפים נחתכים.`,
+        ideas: ['I.ivt-sign', 'I.continuity-rules'],
+        pitfall: r`לשכוח להגדיר $h=f-g$ (או $f-w$) ולבדוק רציפות: המשפט הוא על פונקציה אחת שמחליפה סימן.`,
+      },
+      {
+        lesson: 'L6',
+        ask: r`"הוכיחו שיש פתרון בקטע הפתוח" כשהפונקציה לא מוגדרת בקצוות.`,
+        ideas: ['I.ivt-sign', 'I.c-over-zero'],
+        pitfall: r`להציב את הקצוות: $f$ לא מוגדרת שם. מחשבים גבולות חד־צדדיים, ובוחרים שתי נקודות פנימיות $x_1<x_2$.`,
+      },
+      {
+        lesson: 'L6',
+        ask: r`"הוכיחו שהטענה אינה נכונה בלי רציפות", או "הוכיחו שאינה רציפה ובכל זאת מקבלת כל ערך".`,
+        ideas: ['I.counterexample', 'I.check-hypotheses'],
+        pitfall: r`להסיק מ־5א שהפונקציה רציפה: רציפות מספיקה למסקנת המשפט, אבל לא הכרחית.`,
+      },
+    ],
+  },
+  {
+    title: r`נגזרת`,
+    rows: [
+      {
+        lesson: 'L6',
+        ask: r`"חשבו על פי ההגדרה את $f'(x)$ ואת תחומה", ואת המשיק בנקודה ואת הנקודות עם משיק אופקי.`,
+        ideas: ['I.difference-quotient', 'I.conjugate', 'I.tangent-line'],
+        pitfall: r`תחום $f'$ הוא לא תחום $f$: ב־$\sqrt{3-2x}$ הנקודה $\tfrac32$ בתחום של $f$, אבל שם המכנה של $f'$ מתאפס ואין נגזרת.`,
+      },
+      {
+        lesson: 'L6',
+        ask: r`"השתמשו בכללי הגזירה ומצאו את $f'(x)$", והמשיק.`,
+        ideas: ['I.tangent-line'],
+        pitfall: r`לגזור שורש בלי לכתוב אותו כחזקה: $4\sqrt[3]{x^2}=4x^{\frac23}$, והנגזרת $\tfrac83x^{-\frac13}$ לא מוגדרת ב־$0$.`,
+      },
+      {
+        lesson: 'L6',
+        ask: r`"קבעו על פי ההגדרה האם $f'(0)$ קיימת" כשהפונקציה מוגדרת בנפרד ב־$0$.`,
+        ideas: ['I.difference-quotient', 'I.zero-times-bounded', 'I.contradiction-gap'],
+        pitfall: r`להסיק מרציפות שהנגזרת קיימת: $x\sin\tfrac1x$ רציפה ב־$0$, אבל מנת ההפרשים $\sin\tfrac1h$ בלי גבול.`,
+      },
+      {
+        lesson: 'L6',
+        ask: r`"חשבו נגזרות חד־צדדיות וקבעו האם גזירה", או "הוכיחו על פי ההגדרה שגזירה בנקודה" מפוצלת.`,
+        ideas: ['I.one-sided-derivative', 'I.continuity-point'],
+        pitfall: r`לגזור כל ענף בלי לבדוק רציפות, או לקחת את $f(a)$ מהענף הלא נכון: ב־6.3 $f(-1)=1$ מהענף $x^2$, ולכן הנגזרת מימין $-\infty$ ולא $3$.`,
+      },
+      {
+        lesson: 'L6',
+        ask: r`"נתון גבול של $f$; $f$ גזירה ב־$a$. חשבו את $f(a)$ ואת $f'(a)$".`,
+        ideas: ['I.isolate-by-laws', 'I.difference-quotient'],
+        pitfall: r`להציב $h=0$ בנתון: הגבול $\tfrac{f(h-1)}{2h}$ הוא $\tfrac00$. מחלצים $f(h-1)=\tfrac{f(h-1)}{2h}\cdot2h\to0$, ואז גזירה גוררת רציפה.`,
+      },
+    ],
+  },
 ];

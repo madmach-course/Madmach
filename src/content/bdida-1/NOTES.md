@@ -11,7 +11,7 @@
 - **The slides are the authority on what was taught** (and their order). Sections follow the slides; the textbook is not ingested beyond what the slides teach. Each section whose material is in the textbook carries `book: { pdf, page, label }` (`BookRef` in `types.ts`), linking the chapter PDF page, with the printed page in the label (`"חוברת פרק 1ב, עמ' 50"`). Gilad cites the booklet by printed page ("ע"מ 50 בחוברת", "תרגיל 5 ע"מ 27").
 - Some slides are photos of booklet pages (lecture 4, slides 3–20: chapter 1b; lecture 5, slides 2–5): read them from the slide image and link the booklet page they show.
 - Slides end with a PowerPoint template slide ("PowerPoint 2013 / עצב מצגות…"): nothing to ingest.
-- Slides hold worked examples from booklet exercises and from past exams ("שאלות מבחינות", multiple choice): these are sections, not exercises.
+- Slides end with practice ("תרגיל N", "תרגול", past exam questions "שאלה מבחינה", multiple choice), done in class and not assigned. Each also goes in as an **in-lesson exercise**: `exercises/lecture<N>.ts`, groups with `lesson` and no `homework`, `pdf` the slides, `page` the slide, `num` the slide's number. The slide's section keeps only the method (no answers) and lists them in `practice`, so the answer stays hidden until asked for. The MC answers are not on the slides: work them out and check them.
 
 `homework.md` first line: `תאריך: YYYY-MM-DD` (the Friday the lecture was given), a blank line, `נושא: …` (the table's topic column), a blank line, then the homework in the table's words. Lectures 1–5 are 2026-11-06 … 2026-12-04, weekly.
 
@@ -36,7 +36,7 @@ Later chapters on Moodle (3 יחסים בינאריים, 4 אינדוקציה ו
 The online quizzes ("מטלה מקוונת", Moodle assign 13539…) are not homework sets and are not ingested.
 
 ## Id blocks
-Exercise set N owns its own file `exercises/set<N>.ts` and the block E(N−1)·1000+ / G(N−1)·100+: set 1 E1–E999 / G1–G99, set 2 E1000+ / G100+, set 3 E2000+ / G200+, set 4 E3000+ / G300+, set 5 E4000+ / G400+, set 7 E6000+ / G600+. `exercises/index.ts` lists them. Solution ids are the exercise id plus a letter.
+Exercise set N owns its own file `exercises/set<N>.ts` and the block E(N−1)·1000+ / G(N−1)·100+: set 1 E1–E999 / G1–G99, set 2 E1000+ / G100+, set 3 E2000+ / G200+, set 4 E3000+ / G300+, set 5 E4000+ / G400+, set 7 E6000+ / G600+. The slides' practice of lecture N owns `exercises/lecture<N>.ts` and E(20000+100N)+ / G(2000+10N)+ (lecture 4: E20400+, G2040+; lecture 5: E20500+, G2050+). `exercises/index.ts` lists them. Solution ids are the exercise id plus a letter.
 Pushed ids are frozen: `npm run freeze-ids` after adding content; `src/content/frozen-ids.json` is edited by hand only to correct an entry's page or number.
 
 ## Help sheet
@@ -49,7 +49,8 @@ None yet.
 - The booklet and slides write T/F for truth values and ≡ for logical equivalence; keep the teacher's names for the rules (כלל הבליעה, דה־מורגן, M.P., M.T., H.S., D.S., רזולוציה).
 - "ברירת המחדל היא לנסות להפריך" (lecture 5): for a predicate-calculus claim, first try a counterexample on a small domain, and only then prove with the inference rules (booklet printed 50).
 - A group's `title` shows as plain text in the sidebar, not rendered: no `$…$` in it.
-- Lecture 5 opens by repeating the end of lecture 4 (finite-domain nesting, the negation MC) before the prove-or-refute material; L5 keeps it as a short review section rather than duplicating L4.
+- Lecture 5 opens by repeating the end of lecture 4 (finite-domain nesting, the negation MC) before the prove-or-refute material; L5 keeps it as a short review section rather than duplicating L4. Lecture 5's homework includes set 5 questions 4–7, which need only lecture 4's tools: their groups stay `lesson: 'L4'`, and L5.s1–s2 practise them.
+- Lecture 5 slide 21 refutes booklet 106 question 2ו with $\mathbb N\subseteq\mathbb Z$, but the question says the sets are finite: the solution uses $\{1\}\subseteq\{1,2\}$ and gives the slide's example in a `why`.
 - Lecture 4 slide 21's "עמ' 55 שאלה 3" is the in-text exercise on printed page 55 (1b PDF 19), not set 4's question 3.
 - "קבוצת האמת" ($T_P$) is asked by set 4 questions 1–2 and set 5 question 7 but taught by neither the slides nor the booklet's text: L4.s3 defines it (technique `L4.tp`) and L4.s4 ties it to $\forall$/$\exists$. A shared question stem (set 4's `Q1`) states only what the booklet states: never a result of an earlier part.
 - Same-level connectives are read left to right: $p\to(p\to q)\to q$ is $(p\to(p\to q))\to q$. The posted answers agree.

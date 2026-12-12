@@ -114,12 +114,20 @@ export const limitsCont: ExerciseGroup[] = [
   {
     id: 'G703', lesson: 'L3', homework: 'L3', title: r`אפיסה כפול חסומה`, pdf: BOOK_PDF, page: 114,
     ex: [
-      ex('E7005', r`4.2`, r`<p>חשבו: $$\lim_{x\to0}\left(x\cdot\frac{\sin x}{2+\cos x}\right)$$</p>`, gen('E7005.g',
+      add(ex('E7005', r`4.2`, r`<p>חשבו: $$\lim_{x\to0}\left(x\cdot\frac{\sin x}{2+\cos x}\right)$$</p>`, gen('E7005.g',
         r`$0$`,
         [st(r`$\lim_{x\to0}x=0$: הגורם הראשון הוא אפיסה.`),
          st(r`הגורם השני חסום: $|\sin x|\le1$, ובאי־שוויון המשולש $|2+\cos x|\ge2-|\cos x|\ge2-1=1$, ולכן $\left\vert\tfrac{\sin x}{2+\cos x}\right\vert\le\tfrac11=1$ לכל $x$.`),
          st(r`אפיסה כפול חסומה היא אפיסה: הגבול $0$.`, r`כאן גם הצבה ישירה עובדת ($0\cdot\tfrac{\sin0}{2+\cos0}=0\cdot0$), כי $\sin$ ו־$\cos$ רציפות; אבל רציפותן תוכח רק בהמשך, ולכן התרגיל מבקש את משפט 5.`)],
-        [r`$$\lim_{x\to0}x=0$$`, r`$$|2+\cos x|\ge2-|\cos x|\ge1\ \Rightarrow\ \left\vert\frac{\sin x}{2+\cos x}\right\vert\le1$$`, r`$$\lim_{x\to0}x\cdot\frac{\sin x}{2+\cos x}=0$$`, r`לפי א׳ ו־ב׳: אפסה כפול חסומה היא אפסה.`])),
+        [r`$$\lim_{x\to0}x=0$$`, r`$$|2+\cos x|\ge2-|\cos x|\ge1\ \Rightarrow\ \left\vert\frac{\sin x}{2+\cos x}\right\vert\le1$$`, r`$$\lim_{x\to0}x\cdot\frac{\sin x}{2+\cos x}=0$$`, r`לפי א׳ ו־ב׳: אפסה כפול חסומה היא אפסה.`])), {
+        id: 'E7005.a', kind: 'L5', addedAfter: 'L5', label: r`רציפות`,
+        answer: r`$0$`,
+        steps: [
+          { t: r`אחרי שיעור 5: $\sin$ ו־$\cos$ רציפות ב־$\mathbb R$, ו־$x$ פולינום. המכנה $2+\cos x\ge1>0$ לא מתאפס, ולכן $x\cdot\tfrac{\sin x}{2+\cos x}$ רציפה בכל $\mathbb R$ (מכפלה ומנה של רציפות).`, refs: ['L5.sin-limit', 'L5.continuity-rules'] },
+          { t: r`גבול של פונקציה רציפה הוא הערך שלה: מציבים $x=0$ ומקבלים $0\cdot\tfrac{\sin0}{2+\cos0}=0\cdot\tfrac03=0$.`, refs: ['L5.continuity-def'], why: r`זו ההצבה הישירה שהפתרון הראשון לא יכול היה להשתמש בה, כי רציפות $\sin$ ו־$\cos$ עוד לא הוכחה בשיעור 3.` },
+        ],
+        math: [r`$$\sin,\ \cos\ \text{רציפות},\quad2+\cos x\ge1\ \Rightarrow\ x\cdot\frac{\sin x}{2+\cos x}\ \text{רציפה}$$`, r`$$\lim_{x\to0}x\cdot\frac{\sin x}{2+\cos x}=0\cdot\frac{\sin0}{2+\cos0}=0$$`],
+      }),
     ],
   },
   {
