@@ -1,10 +1,10 @@
-import { Fragment, useState } from 'react';
+import { Fragment } from 'react';
 import type { Course, Exercise, Lesson } from '../content/types';
-import { defaultSolution } from '../domain/course';
 import type { Progress } from '../domain/progress';
 import { Graph } from './Graph';
 import { Html } from './Html';
 import { CheckIcon } from './Icons';
+import { SolutionView, type SolutionUI } from './SolutionView';
 import { lookups, pdfHref } from './index';
 
 interface Props {
@@ -17,10 +17,16 @@ interface Props {
   practice?: PracticeProps;
 }
 
-interface PracticeProps {
+export interface PracticeProps {
   course: Course;
-  onExercise: (exerciseId: string) => void; // opens the exercise on the practice desk, with its full solution
+  sol: SolutionUI; // shared with the desk, so a solution opened here is still open there
+  setSol: (change: (ui: SolutionUI) => SolutionUI) => void;
+  onExercise: (exerciseId: string) => void; // opens the exercise on the practice desk
   onToggleDone: (exerciseId: string) => void;
+  onMode: (mode: Progress['mode']) => void;
+  onRead: (solutionId: string) => void;
+  onRef: (exerciseId: string, refId: string) => void;
+  onIdea: (id: string) => void;
 }
 
 /** Where a section's body shows its next drawing (`Section.graphs`). */
@@ -58,7 +64,7 @@ export function LessonFlow({ lesson, prefix, progress, popped, onToggleSection, 
   );
 }
 
-/** The exercises a section makes solvable, between it and the next one: try each here, check the answer, open the full solution on the desk. */
+/** The exercises a section makes solvable, between it and the next one: try each here, reveal the answer and then the full solution, as on the desk. */
 function Practice({ ids, progress, popped, ...p }: PracticeProps & { ids: string[]; progress: Progress; popped: string | null }) {
   const { exerciseById } = lookups(p.course);
   const xs = ids.map(id => exerciseById.get(id)!);
@@ -70,22 +76,18 @@ function Practice({ ids, progress, popped, ...p }: PracticeProps & { ids: string
   );
 }
 
-function PracticeExercise({ ex, progress, popped, course, onExercise, onToggleDone }: PracticeProps & { ex: Exercise; progress: Progress; popped: string | null }) {
-  const [shown, setShown] = useState(false);
+function PracticeExercise({ ex, progress, popped, course, sol, setSol, onExercise, onToggleDone, onMode, onRead, onRef, onIdea }: PracticeProps & { ex: Exercise; progress: Progress; popped: string | null }) {
   const g = lookups(course).groupOf.get(ex.id)!, done = !!progress.done[ex.id];
   return (
     <div className={`lp-ex ${done ? 'done' : ''}`}>
       <div className="lp-exh">
         <button className={`check ${done ? 'on' : ''} ${popped === ex.id ? 'pop' : ''}`} title={done ? 'הושלם' : 'סימון כהושלם'} aria-label="הושלם" aria-pressed={done} onClick={() => onToggleDone(ex.id)}><CheckIcon /></button>
         <span className="lp-name">{g.title.split(/[,:]/)[0]} · {ex.num}</span>
+        <button className="btn ghost lp-open" onClick={() => onExercise(ex.id)}>פתיחה בתרגול ←</button>
       </div>
       <Html as="div" className="lp-prob" html={ex.prob} />
       {ex.graph && <Graph g={ex.graph} />}
-      {shown && <div className="answer"><span className="lbl">תשובה</span><Html className="val" html={defaultSolution(ex, progress).answer} /></div>}
-      <div className="lp-actions">
-        <button className="btn ghost" onClick={() => setShown(!shown)}>{shown ? 'הסתרת התשובה' : 'הצגת התשובה'}</button>
-        <button className="btn ghost" onClick={() => onExercise(ex.id)}>לפתרון המלא ←</button>
-      </div>
+      <SolutionView course={course} ex={ex} progress={progress} ui={sol} setUI={setSol} onMode={onMode} onRead={onRead} onRef={id => onRef(ex.id, id)} onIdea={onIdea} />
     </div>
   );
 }

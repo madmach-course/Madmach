@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
 import type { Course, ExerciseGroup, LessonId } from '../content/types';
 import { exercisesOf, firstOpenExercise } from '../domain/course';
-import { tickNow } from '../domain/progress';
+import { tickNow, type Progress } from '../domain/progress';
 import { defaultPanels, formatRoute, landingRoute, sectionAfter, type Panels, type Route } from '../domain/route';
 import { Desk } from './Desk';
 import { EmptyCourse } from './EmptyCourse';
@@ -51,9 +51,10 @@ export function CourseView({ course, route }: Props) {
 
   const go = (r: Route) => navigate(formatRoute(course, r), { replace: true });
   // moving to another exercise folds every answer and solution again, so coming back shows nothing until asked
-  const openExercise = (id: string) => {
-    if (route.type !== 'exercise' || route.ex !== id) setSol(u => ({ active: u.active, stage: {}, why: {} }));
-    go({ type: 'exercise', ex: id, panels: lastPanels.current });
+  // (coming from the full lesson keeps them: the exercise's solution may be open in the lesson's practice)
+  const openExercise = (id: string, panels: Panels = lastPanels.current) => {
+    if (route.type !== 'lesson' && (route.type !== 'exercise' || route.ex !== id)) setSol(u => ({ active: u.active, stage: {}, why: {} }));
+    go({ type: 'exercise', ex: id, panels });
     setPopped(null);
   };
   const openLesson = (id: LessonId) => go({ type: 'lesson', lesson: id, section: null });
@@ -61,12 +62,19 @@ export function CourseView({ course, route }: Props) {
   const openIdea = (id: string | null) => { go({ type: 'sheet', idea: id }); setJump(j => j + 1); };
   const openGroup = (g: ExerciseGroup) => openExercise(firstOpenExercise(g.ex, progress).id);
   const setPanels = (change: Partial<Panels>) => { if (route.type === 'exercise') go({ ...route, panels: { ...route.panels, ...change } }); };
-  const goRef = (id: string) => {
-    if (route.type !== 'exercise') return;
-    const r = refs.get(id)!;
-    if (r.kind === 'technique') { setCol({ ex: route.ex, lesson: r.lesson!.id }); setPendingFlash({ id: `d-tech-${id}`, delay: route.panels.lesson || reduceMotion() ? 0 : 400 }); setPanels({ lesson: true }); }
-    else { setPendingFlash({ id: `d-help-${id}`, delay: route.panels.help || reduceMotion() ? 0 : 400 }); setPanels({ help: true }); }
+  // a solution's reference opens where it lives: a technique of the lesson being read is flashed in place; anything else opens the exercise on the desk with the column that holds it
+  const goRef = (exId: string, id: string) => {
+    const r = refs.get(id)!, tech = r.kind === 'technique';
+    if (route.type === 'lesson' && tech && r.lesson!.id === route.lesson) { flash(`dl-tech-${id}`); return; }
+    const panels = route.type === 'exercise' ? route.panels : lastPanels.current, open = tech ? panels.lesson : panels.help;
+    if (tech) setCol({ ex: exId, lesson: r.lesson!.id });
+    setPendingFlash({ id: tech ? `d-tech-${id}` : `d-help-${id}`, delay: (open && route.type === 'exercise') || reduceMotion() ? 0 : 400 });
+    const change = tech ? { lesson: true } : { help: true };
+    if (route.type === 'exercise') setPanels(change); else openExercise(exId, { ...panels, ...change });
   };
+
+  const onMode = (mode: Progress['mode']) => update(p => ({ ...p, mode }));
+  const onRead = (id: string) => update(p => ({ ...p, read: { ...p.read, [id]: true } }));
 
   const sideToggle = <button className="tbtn" title="הצגה / הסתרה של המסלול" onClick={() => setSide(!side)}><SidebarIcon /></button>;
   // a tick records when it was made; folding is just on or off
@@ -90,8 +98,9 @@ export function CourseView({ course, route }: Props) {
         {route.type === 'sheet' ? (
           <SheetView course={course} idea={route.idea} jump={jump} sideToggle={sideToggle} progress={progress} onIdea={openIdea} onExercise={openExercise} />
         ) : route.type === 'lesson' ? (
-          <LessonView course={course} lesson={lessonById.get(route.lesson)!} section={route.section} jump={jump} sideToggle={sideToggle} progress={progress} popped={popped}
-            onStart={id => openExercise(firstOpenExercise(exercisesOf(course, id), progress).id)} onToggleSection={toggleSection} onExercise={openExercise} onToggleDone={toggleDone} />
+          <LessonView lesson={lessonById.get(route.lesson)!} section={route.section} jump={jump} sideToggle={sideToggle} progress={progress} popped={popped}
+            onStart={id => openExercise(firstOpenExercise(exercisesOf(course, id), progress).id)} onToggleSection={toggleSection}
+            practice={{ course, sol, setSol, onExercise: openExercise, onToggleDone: toggleDone, onMode, onRead, onRef: goRef, onIdea: openIdea }} />
         ) : (
           <Desk
             course={course}
@@ -105,9 +114,9 @@ export function CourseView({ course, route }: Props) {
             onToggleSection={toggleSection}
             onLessonOpen={lesson => setPanels({ lesson })}
             onHelp={help => setPanels({ help })}
-            onMode={mode => update(p => ({ ...p, mode }))}
-            onRead={id => update(p => ({ ...p, read: { ...p.read, [id]: true } }))}
-            onRef={goRef}
+            onMode={onMode}
+            onRead={onRead}
+            onRef={id => goRef(route.ex, id)}
             onIdea={openIdea}
           />
         )}
