@@ -52,9 +52,9 @@ export function Graph({ g }: { g: Spec }) {
 
 function Plane({ g, y, w }: { g: Spec; y: [number, number]; w: number }) {
   const [x0, x1] = g.x, [y0, y1] = y;
-  const u = (w - PAD.l - PAD.r) / (x1 - x0); // px per unit on x, and on y too unless the chart names its axes
-  // a metrics chart (named axes) is as tall as a card allows and lets y take its own scale; a math drawing keeps one scale on both axes
-  const uy = g.axes ? ((w - PAD.l - PAD.r) * 0.55) / (y1 - y0) : u;
+  const u = (w - PAD.l - PAD.r) / (x1 - x0); // px per unit on x, and on y too unless the y axis has its own scale
+  // a metrics chart (named axes) or a stretched drawing is as tall as a card allows and lets y take its own scale; any other keeps one scale on both axes
+  const uy = g.axes || g.stretch ? ((w - PAD.l - PAD.r) * 0.55) / (y1 - y0) : u;
   const h = PAD.t + PAD.b + (y1 - y0) * uy;
   const px = (v: number) => PAD.l + (v - x0) * u;
   const py = (v: number) => PAD.t + (y1 - v) * uy;
@@ -73,7 +73,8 @@ function Plane({ g, y, w }: { g: Spec; y: [number, number]; w: number }) {
   const labels: ReactNode[] = [];
   curves.forEach((c, i) => c.label && labels.push(<Label key={`c${i}`} x={px(c.at)} y={py(c.f(c.at))} tex={c.label} className={tone(c.tone, 'a')}
     shift={c.side === 'above' ? 'translate(6px, calc(-100% - 4px))' : 'translate(6px, 4px)'} />));
-  (g.lines ?? []).forEach((l, i) => l.label && labels.push(<Label key={`l${i}`} x={R} y={py(l.y)} tex={l.label} shift="translate(-100%, calc(-100% - 3px))" className="tone-text2" />));
+  (g.lines ?? []).forEach((l, i) => l.label && labels.push(<Label key={`l${i}`} x={R} y={py(l.y)} tex={l.label} shift={l.side === 'below' ? 'translate(-100%, 3px)' : 'translate(-100%, calc(-100% - 3px))'} className="tone-text2" />));
+  (g.vlines ?? []).forEach((l, i) => l.label && labels.push(<Label key={`v${i}`} x={px(l.x)} y={B} tex={l.label} shift="translate(-50%, 5px)" className="tone-text2" />));
   (g.points ?? []).forEach((p, i) => p.label && labels.push(<Label key={`p${i}`} x={px(p.x)} y={py(p.y)} tex={p.label} shift={SHIFT[p.side ?? 'above']} className={tone(p.tone, 'text')} />));
   const marks = (g.marks ?? []).map(m => ({ ...m, a: Math.max(m.from, x0), b: Math.min(m.to, x1) })).filter(m => m.a < m.b);
   marks.forEach((m, i) => m.label && labels.push(<Label key={`m${i}`} x={(px(m.a) + px(m.b)) / 2} y={ax + 30} tex={m.label} shift="translate(-50%, 0)" className={tone(m.tone, 'in')} />));
@@ -100,16 +101,17 @@ function Plane({ g, y, w }: { g: Spec; y: [number, number]; w: number }) {
           {originShown && <text x={ay - 6} y={ax + 15} textAnchor="end">0</text>}
         </g>
         {(g.lines ?? []).map((l, i) => <line key={i} className="g-ref" x1={L} x2={R} y1={py(l.y)} y2={py(l.y)} />)}
+        {(g.vlines ?? []).map((l, i) => <line key={i} className="g-ref" x1={px(l.x)} x2={px(l.x)} y1={T} y2={B} />)}
         {curves.map((c, i) => c.d.map((d, j) => <path key={`${i}.${j}`} className={`g-curve ${tone(c.tone, 'a')} ${i ? 'd1' : ''}`} d={d} pathLength={1} />))}
         <g className="g-later">
           {marks.map((m, i) => (
             <g key={i} className={tone(m.tone, 'in')}>
-              <path className="g-mark" d={`M${px(m.a)} ${ax}L${px(m.b)} ${ax}`} />
+              <path className="g-mark" d={`M${px(m.a)} ${ax}L${px(m.b)} ${ax}`} pathLength={1} />
               {m.from >= x0 && <circle className={`g-end ${m.closed ? 'closed' : ''}`} cx={px(m.a)} cy={ax} r={4.5} />}
               {m.to <= x1 && <circle className={`g-end ${m.closed ? 'closed' : ''}`} cx={px(m.b)} cy={ax} r={4.5} />}
             </g>
           ))}
-          {(g.points ?? []).map((p, i) => <circle key={i} className={`g-pt ${tone(p.tone, 'text')}`} cx={px(p.x)} cy={py(p.y)} r={3.5} />)}
+          {(g.points ?? []).map((p, i) => <circle key={i} className={`${p.open ? 'g-end' : 'g-pt'} ${tone(p.tone, 'text')}`} cx={px(p.x)} cy={py(p.y)} r={p.open ? 4.5 : 3.5} />)}
         </g>
         {hover !== null && (
           <g className="g-tracer">

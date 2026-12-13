@@ -274,6 +274,14 @@ describe('validateCourse', () => {
     expect(problems[1]).toContain('mark 2');
   });
 
+  test('reports a graph vertical line outside the window', () => {
+    const c = fixture();
+    c.groups[0].ex[0].sols[0].graph!.vlines = [{ x: 99, label: 'x=99' }];
+    const problems = validateCourse(c);
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain('vertical line 1');
+  });
+
   test('reports graph label math that KaTeX cannot render', () => {
     const c = fixture();
     c.groups[0].ex[0].sols[0].graph!.lines![0].label = String.raw`\frac{1`;

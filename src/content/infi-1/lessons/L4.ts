@@ -8,11 +8,13 @@ const r = String.raw;
  * taken from the book's notes (`infi book 1.pdf`, PDF pages below): claims 14–15 and the sandwich theorem, which lesson 3 left for
  * this lecture (PDF 111–113), then one-sided limits (117–121), infinite limits at a finite point (122–128) and limits at infinity
  * (129–137). The table's last two rows assign the sheet "גבולות חד־צדדיים ואינסופיים" (printed 135–137), which needs all of them.
+ * Each section lists in `practice` the homework it makes solvable. The notes' $\sqrt{x^3+5x-1}$ at $-\infty$ (PDF 137) is the radicand of
+ * homework 6.14, so L4.s11 shows the same point on another root.
  * The style of the proofs follows the worked solutions in `data/infi-1/exercises/answers 1/` ("יהי M>0 כלשהו נתון ורוצים δ>0…").
  */
 
 const sandwichSin = (x: number) => (x === 0 ? NaN : x * x * Math.sin(1 / x));
-const piece4 = (x: number) => (x >= 4 ? Math.sqrt(x) + 1 : x / 4);
+const piece4 = (x: number) => (x === 4 ? NaN : x > 4 ? Math.sqrt(x) + 1 : x / 4); // broken at 4, where the points show the values
 
 export const L4: Lesson = {
   id: 'L4',
@@ -36,14 +38,20 @@ export const L4: Lesson = {
         <h4>הוכחת טענה 14</h4>
         <p>נניח בשלילה שקיים $\lim(f+g)$. כיוון ש־$\lim f$ קיים, לפי חוקי הגבולות קיים גם הגבול של ההפרש:</p>$$\lim_{x\to a}\big(f(x)+g(x)\big)-\lim_{x\to a}f(x)=\lim_{x\to a}\big[(f(x)+g(x))-f(x)\big]=\lim_{x\to a}g(x)$$<p>כלומר $\lim g$ קיים, בסתירה לנתון.</p>
         <h4>דוגמה לטענה 14</h4>
-        <p>$\lim_{x\to0}\left(x^3+\sin\tfrac1x\right)$ לא קיים.</p>
+        <p>$\lim_{x\to0}\left(x^3+\sin\tfrac1x\right)$ לא קיים: ליד $0$ הגרף ממשיך להתנדנד בין $-1$ ל־$1$.</p><graph/>
         <h4>הוכחת טענה 15</h4>
         <p>נניח בשלילה שקיים $\lim(fg)$. כיוון ש־$\lim f\ne0$, לפי חוקי הגבולות קיים $\lim\tfrac1f=\tfrac1{\lim f}$, ולכן קיים גם הגבול של המכפלה $fg\cdot\tfrac1f=g$. סתירה.</p>
         <h4>דוגמה לטענה 15</h4>
-        <p>$\lim_{x\to1}x^2D(x)$ לא קיים ($D$ פונקציית דיריכלה), כי $\lim_{x\to1}x^2=1\ne0$.</p>
+        <p>$\lim_{x\to1}x^2D(x)$ לא קיים ($D$ פונקציית דיריכלה), כי $\lim_{x\to1}x^2=1\ne0$: ליד $1$ הערכים הרציונליים קרובים ל־$1$, והאי־רציונליים נותנים $0$.</p><graph/>
         <h4>למה התנאי $\ne0$ הכרחי</h4>
-        <p>$x\to0$ ו־$\sin\tfrac1x$ בלי גבול, ובכל זאת $x\sin\tfrac1x\to0$ (אפיסה כפול חסומה).</p>
+        <p>$x\to0$ ו־$\sin\tfrac1x$ בלי גבול, ובכל זאת $x\sin\tfrac1x\to0$ (אפיסה כפול חסומה): הגרף כלוא בין $-|x|$ ל־$|x|$.</p><graph/>
       `,
+      graphs: [
+        { x: [-1, 1], y: [-2, 2], stretch: true, curves: [{ f: x => (x === 0 ? NaN : x ** 3 + Math.sin(1 / x)), label: r`x^3+\sin\tfrac1x`, at: -0.6, side: 'below' }] },
+        { x: [-2, 3], y: [-1, 4], curves: [{ f: x => x * x, label: r`x^2\ (x\in\mathbb Q)`, at: 1.5, side: 'below' }, { f: () => 0, label: r`0\ (x\notin\mathbb Q)`, at: 1.6, side: 'above', tone: 'b' }], vlines: [{ x: 1, label: r`x=1` }] },
+        { x: [-0.5, 0.5], y: [-0.5, 0.5], stretch: true, curves: [{ f: x => (x === 0 ? NaN : x * Math.sin(1 / x)), label: r`x\sin\tfrac1x`, at: 0.3, side: 'below' }, { f: x => Math.abs(x), label: r`|x|`, at: -0.35, side: 'above', tone: 'b' }, { f: x => -Math.abs(x), label: r`-|x|`, at: 0.35, side: 'above', tone: 'b' }] },
+      ],
+      practice: ['E7016'],
     },
     {
       id: 'L4.s2',
@@ -53,24 +61,24 @@ export const L4: Lesson = {
         <div class="stmt"><div class="k">משפט 16 (הסנדוויץ')</div><p>אם בקטע פתוח שמכיל את $x=a$ מתקיים $f(x)\le h(x)\le g(x)$ לכל $x$ (פרט אולי ב־$a$ עצמה), ואם $\lim_{x\to a}f(x)=\lim_{x\to a}g(x)=L$, אז $\lim_{x\to a}h(x)=L$.</p></div>
       `,
       body: r`
+        <h4>הציור</h4>
+        <p>$h$ כלואה בין $f$ ל־$g$, ושתיהן נפגשות בגובה $L$ כש־$x\to a$: ל־$h$ אין לאן ללכת.</p><graph/>
         <h4>הוכחה</h4>
         <p>יהי $\varepsilon>0$. קיים $\delta_1$ שבו $L-\varepsilon<f(x)<L+\varepsilon$, ו<b>לאותו</b> $\varepsilon$ קיים $\delta_2$ שבו $L-\varepsilon<g(x)<L+\varepsilon$. עם $\delta=\min\{\delta_1,\delta_2\}$:</p>$$L-\varepsilon<f(x)\le h(x)\le g(x)<L+\varepsilon\iff|h(x)-L|<\varepsilon$$
         <h4>למה שמירת סדר לא מספיקה</h4>
         <p>משפט 13 (שמירת סדר) דורש שהגבול של $h$ <b>קיים</b>, והסנדוויץ' מוכיח שהוא קיים.</p>
         <h4>דוגמה 1</h4>
-        <p>$f(x)=x^2$ לרציונלי ו־$-x^2$ לאי־רציונלי. לכל $x$: $-x^2\le f(x)\le x^2$, ושני הצדדים שואפים ל־$0$, ולכן $\lim_{x\to0}f(x)=0$. (אפשר גם: $f=x^2\cdot g$ עם $g=\pm1$ חסומה, אפיסה כפול חסומה.)</p>
+        <p>$f(x)=x^2$ לרציונלי ו־$-x^2$ לאי־רציונלי. לכל $x$: $-x^2\le f(x)\le x^2$, ושני הצדדים שואפים ל־$0$, ולכן $\lim_{x\to0}f(x)=0$. (אפשר גם: $f=x^2\cdot g$ עם $g=\pm1$ חסומה, אפיסה כפול חסומה.)</p><graph/>
         <h4>דוגמה 2</h4>
         <p>$\lim_{x\to0}x^2\sin\tfrac1x=0$. לכל $x\ne0$: $-1\le\sin\tfrac1x\le1$, וכופלים ב־$x^2>0$:</p>$$-x^2\le x^2\sin\tfrac1x\le x^2,\qquad\lim_{x\to0}(-x^2)=\lim_{x\to0}x^2=0$$<graph/>
         <p><b>הערה:</b> אותה דרך לא עובדת ל־$x\sin\tfrac1x$ בכפל ב־$x$, כי $x$ מחליף סימן ב־$0$ והאי־שוויון מתהפך בצד אחד. שם חוסמים ב־$\pm|x|$, או משתמשים באפיסה כפול חסומה.</p>
       `,
-      graphs: [{
-        x: [-0.3, 0.3], y: [-0.1, 0.1],
-        curves: [
-          { f: sandwichSin, label: r`x^2\sin\tfrac1x`, at: 0.25, side: 'below' },
-          { f: x => x * x, label: r`x^2`, at: -0.25, side: 'above', tone: 'b' },
-          { f: x => -x * x, label: r`-x^2`, at: -0.25, side: 'below', tone: 'b' },
-        ],
-      }],
+      graphs: [
+        { x: [-0.5, 5], y: [-0.5, 4.5], curves: [{ f: x => 2 + 0.3 * (x - 2) ** 2 * Math.sin(3 * x), label: r`h`, at: 4.35, side: 'below' }, { f: x => 2 + 0.4 * (x - 2) ** 2, label: r`g`, at: 0.1, side: 'above', tone: 'b' }, { f: x => 2 - 0.35 * (x - 2) ** 2, label: r`f`, at: 3.8, side: 'above', tone: 'b' }], lines: [{ y: 2 }], vlines: [{ x: 2, label: r`a` }], points: [{ x: 2, y: 2 }, { x: 0, y: 2, label: r`L`, side: 'left' }] },
+        { x: [-2, 2], y: [-2, 2], curves: [{ f: x => x * x, label: r`x^2\ (x\in\mathbb Q)`, at: 0.8, side: 'below' }, { f: x => -x * x, label: r`-x^2\ (x\notin\mathbb Q)`, at: 0.8, side: 'above', tone: 'b' }] },
+        { x: [-0.3, 0.3], y: [-0.1, 0.1], curves: [{ f: sandwichSin, label: r`x^2\sin\tfrac1x`, at: 0.25, side: 'below' }, { f: x => x * x, label: r`x^2`, at: -0.25, side: 'above', tone: 'b' }, { f: x => -x * x, label: r`-x^2`, at: -0.25, side: 'below', tone: 'b' }] },
+      ],
+      practice: ['E7017', 'E7018', 'E7019'],
     },
     {
       id: 'L4.s3',
@@ -87,15 +95,16 @@ export const L4: Lesson = {
         <p><b>לפי ההגדרה, משמאל:</b> $4-\delta<x<4$ נותן $|x-4|=4-x$, ולכן</p>$$\left\vert\tfrac14x-1\right\vert=\frac{4-x}4<\frac\delta4\underset{\text{רוצים}}{\le}\varepsilon\ \Rightarrow\ \delta=4\varepsilon$$
         <p><b>מימין</b> כופלים בצמוד: $|\sqrt x+1-3|=\left\vert\sqrt x-2\right\vert=\dfrac{x-4}{\sqrt x+2}<\dfrac\delta2\le\varepsilon$, ולכן $\delta=2\varepsilon$.</p>
         <h4>הוכחת הטענה</h4>
-        <p>ל־$0<x<\delta$: $\sqrt[n]x<\sqrt[n]\delta\le\varepsilon$, ולכן $\delta=\varepsilon^n$.</p>
+        <p>ל־$0<x<\delta$: $\sqrt[n]x<\sqrt[n]\delta\le\varepsilon$, ולכן $\delta=\varepsilon^n$. משמאל ל־$0$ שורש זוגי לא מוגדר, ולכן הטענה היא על הגבול מימין.</p><graph/>
         <h4>דוגמה 2</h4>
-        <p>$\lim_{x\to2^+}\sqrt{x^2-4}=0$. מימין ל־$2$: $\sqrt{x^2-4}=\sqrt{x-2}\cdot\sqrt{x+2}$, ו־$0<x-2<\delta$ נותן $\sqrt{x-2}<\sqrt\delta$. מגבילים $\delta\le1$: $x+2<5$. לכן $\sqrt{x^2-4}<\sqrt{5\delta}\le\varepsilon$, כלומר $\delta=\min\left\{1,\tfrac{\varepsilon^2}5\right\}$. (משמאל ל־$-2$ באותה דרך: $\sqrt{2-x}\cdot\sqrt{-(x+2)}$.)</p>
+        <p>$\lim_{x\to2^+}\sqrt{x^2-4}=0$. מימין ל־$2$: $\sqrt{x^2-4}=\sqrt{x-2}\cdot\sqrt{x+2}$, ו־$0<x-2<\delta$ נותן $\sqrt{x-2}<\sqrt\delta$. מגבילים $\delta\le1$: $x+2<5$. לכן $\sqrt{x^2-4}<\sqrt{5\delta}\le\varepsilon$, כלומר $\delta=\min\left\{1,\tfrac{\varepsilon^2}5\right\}$. (משמאל ל־$-2$ באותה דרך: $\sqrt{2-x}\cdot\sqrt{-(x+2)}$.)</p><graph/>
       `,
-      graphs: [{
-        x: [-1, 9], y: [-1, 5],
-        curves: [{ f: piece4, label: r`f`, at: 7, side: 'above' }],
-        points: [{ x: 4, y: 3, label: r`(4,3)`, side: 'above' }, { x: 4, y: 1, label: r`1`, side: 'below' }],
-      }],
+      graphs: [
+        { x: [-1, 9], y: [-1, 5], curves: [{ f: piece4, label: r`f`, at: 7, side: 'above' }], points: [{ x: 4, y: 3, label: r`(4,3)`, side: 'above' }, { x: 4, y: 1, label: r`(4,1)`, side: 'below', open: true }] },
+        { x: [-1, 5], y: [-0.5, 2.5], curves: [{ f: x => (x < 0 ? NaN : Math.sqrt(x)), label: r`\sqrt x`, at: 3.5, side: 'above' }, { f: x => (x < 0 ? NaN : x ** 0.25), label: r`\sqrt[4]x`, at: 3.5, side: 'below', tone: 'b' }], points: [{ x: 0, y: 0 }] },
+        { x: [-5, 5], y: [-1, 5], curves: [{ f: x => (x * x < 4 ? NaN : Math.sqrt(x * x - 4)), label: r`\sqrt{x^2-4}`, at: 2.8, side: 'below' }], points: [{ x: 2, y: 0, label: r`2`, side: 'below' }, { x: -2, y: 0, label: r`-2`, side: 'below' }] },
+      ],
+      practice: ['E8005', 'E8006', 'E8011'],
     },
     {
       id: 'L4.s4',
@@ -108,10 +117,18 @@ export const L4: Lesson = {
       `,
       body: r`
         <h4>דוגמאות למשפט 1: גבול שלא קיים</h4>
-        <ul><li>ב־$f$ מהסעיף הקודם $\lim_{x\to4^+}=3\ne1=\lim_{x\to4^-}$, ולכן $\lim_{x\to4}f$ לא קיים.</li><li>ב־$\tfrac{|x|}x$ סביב $0$: מימין $1$, משמאל $-1$.</li></ul>
+        <p>ב־$f$ מהסעיף הקודם $\lim_{x\to4^+}=3\ne1=\lim_{x\to4^-}$, ולכן $\lim_{x\to4}f$ לא קיים.</p>
+        <p>ב־$\tfrac{|x|}x$ סביב $0$: מימין $1$, משמאל $-1$.</p><graph/>
         <h4>דוגמאות לשורש זוגי כשהגבול $0$</h4>
-        <ul><li>$\lim_{x\to0^+}(-x)=0$, ו־$\sqrt{-x}$ לא מוגדרת מימין ל־$0$.</li><li>$\lim_{x\to5}\sqrt{25-x^2}$: משמאל $0$, ומימין הביטוי לא מוגדר.</li></ul>
+        <p>$\lim_{x\to0^+}(-x)=0$, ו־$\sqrt{-x}$ לא מוגדרת מימין ל־$0$.</p><graph/>
+        <p>$\lim_{x\to5}\sqrt{25-x^2}$: משמאל $0$, ומימין הביטוי לא מוגדר.</p><graph/>
       `,
+      graphs: [
+        { x: [-4, 4], y: [-2, 2], curves: [{ f: x => (x === 0 ? NaN : Math.sign(x)), label: r`\tfrac{|x|}x`, at: 2, side: 'above' }], points: [{ x: 0, y: 1, label: r`1`, side: 'left', open: true }, { x: 0, y: -1, label: r`-1`, side: 'right', open: true }] },
+        { x: [-5, 3], y: [-1, 3], curves: [{ f: x => (x > 0 ? NaN : Math.sqrt(-x)), label: r`\sqrt{-x}`, at: -3, side: 'above' }], points: [{ x: 0, y: 0 }] },
+        { x: [-7, 7], y: [-1, 6], curves: [{ f: x => (x * x > 25 ? NaN : Math.sqrt(25 - x * x)), label: r`\sqrt{25-x^2}`, at: 3, side: 'above' }], points: [{ x: 5, y: 0, label: r`5`, side: 'below' }, { x: -5, y: 0, label: r`-5`, side: 'below' }] },
+      ],
+      practice: ['E8000', 'E8001', 'E8002', 'E8003', 'E8004', 'E7020'],
     },
     {
       id: 'L4.s5',
@@ -127,18 +144,18 @@ export const L4: Lesson = {
         <h4>דוגמה 1</h4>
         <p>$\tfrac1{x^2}$ גדלה ללא גבול כש־$x\to0$, מאיזה כיוון שלא יהיה: $\lim_{x\to0}\tfrac1{x^2}=\infty$. יהי $M>0$: $\tfrac1{x^2}>M\iff x^2<\tfrac1M\iff|x|<\tfrac1{\sqrt M}$, ולכן $\delta=\tfrac1{\sqrt M}$.</p><graph/>
         <h4>דוגמה 2</h4>
-        <p>$\lim_{x\to1}\tfrac{-1}{(x-1)^2}=-\infty$. יהי $M<0$: $\tfrac{-1}{(x-1)^2}<M\iff\tfrac1{(x-1)^2}>-M>0\iff|x-1|<\sqrt{-\tfrac1M}$, ולכן $\delta=\sqrt{-\tfrac1M}$.</p>
+        <p>$\lim_{x\to1}\tfrac{-1}{(x-1)^2}=-\infty$. יהי $M<0$: $\tfrac{-1}{(x-1)^2}<M\iff\tfrac1{(x-1)^2}>-M>0\iff|x-1|<\sqrt{-\tfrac1M}$, ולכן $\delta=\sqrt{-\tfrac1M}$.</p><graph/>
         <h4>דוגמה 3</h4>
-        <p>$\lim_{x\to0}\tfrac{x-2}{x^2}=-\infty$. $\tfrac{x-2}{x^2}<M\iff\tfrac{2-x}{x^2}>-M$. מגבילים $\delta\le1$: אז $2-x>1$, וגם $\tfrac1{x^2}>\tfrac1{\delta^2}$, ולכן $\tfrac{2-x}{x^2}>\tfrac1{\delta^2}\underset{\text{רוצים}}{\ge}-M$, כלומר $\delta=\min\left\{1,\sqrt{-\tfrac1M}\right\}$.</p>
+        <p>$\lim_{x\to0}\tfrac{x-2}{x^2}=-\infty$. $\tfrac{x-2}{x^2}<M\iff\tfrac{2-x}{x^2}>-M$. מגבילים $\delta\le1$: אז $2-x>1$, וגם $\tfrac1{x^2}>\tfrac1{\delta^2}$, ולכן $\tfrac{2-x}{x^2}>\tfrac1{\delta^2}\underset{\text{רוצים}}{\ge}-M$, כלומר $\delta=\min\left\{1,\sqrt{-\tfrac1M}\right\}$. (בשלושת הציורים $|M|=4$, ולכן $\delta=\tfrac12$.)</p><graph/>
         <h4>הוכחת המשפט</h4>
         <p>לוקחים $M=\tfrac1\varepsilon$ בהגדרה: $f(x)>\tfrac1\varepsilon$ נותן $0<\tfrac1{f(x)}<\varepsilon$.</p>
       `,
-      graphs: [{
-        x: [-3, 3], y: [-0.5, 6],
-        curves: [{ f: x => (x === 0 ? NaN : 1 / (x * x)), label: r`\tfrac1{x^2}`, at: 1.2, side: 'above' }],
-        lines: [{ y: 4, label: r`M` }],
-        points: [{ x: -0.5, y: 0, label: r`-\delta`, side: 'below' }, { x: 0.5, y: 0, label: r`\delta`, side: 'below' }],
-      }],
+      graphs: [
+        { x: [-3, 3], y: [-0.5, 6], curves: [{ f: x => (x === 0 ? NaN : 1 / (x * x)), label: r`\tfrac1{x^2}`, at: 1.2, side: 'above' }], lines: [{ y: 4, label: r`M` }], points: [{ x: -0.5, y: 0, label: r`-\delta`, side: 'below' }, { x: 0.5, y: 0, label: r`\delta`, side: 'below' }] },
+        { x: [-3, 5], y: [-6, 1], curves: [{ f: x => (x === 1 ? NaN : -1 / (x - 1) ** 2), label: r`\tfrac{-1}{(x-1)^2}`, at: 2, side: 'below' }], lines: [{ y: -4, label: r`M` }], vlines: [{ x: 1, label: r`x=1` }], points: [{ x: 0.5, y: 0, label: r`1-\delta`, side: 'above' }, { x: 1.5, y: 0, label: r`1+\delta`, side: 'above' }] },
+        { x: [-4, 5], y: [-6, 1], curves: [{ f: x => (x === 0 ? NaN : (x - 2) / (x * x)), label: r`\tfrac{x-2}{x^2}`, at: 0.9, side: 'below' }], lines: [{ y: -4, label: r`M` }], points: [{ x: -0.5, y: 0, label: r`-\delta`, side: 'above' }, { x: 0.5, y: 0, label: r`\delta`, side: 'above' }] },
+      ],
+      practice: ['E8013', 'E8014'],
     },
     {
       id: 'L4.s6',
@@ -151,17 +168,35 @@ export const L4: Lesson = {
       `,
       body: r`
         <h4>דוגמאות לגבול חד־צדדי</h4>
-        <p>$\lim_{x\to0^+}\tfrac1x=\infty$, $\lim_{x\to1^-}\tfrac1{1-x}=\infty$, $\lim_{x\to2^-}\tfrac1{x-2}=-\infty$, $\lim_{x\to2^+}\tfrac2{2-x}=-\infty$.</p>
+        <p>$\lim_{x\to0^+}\tfrac1x=\infty$: מימין ל־$0$ הענף עולה ללא גבול.</p><graph/>
+        <p>$\lim_{x\to1^-}\tfrac1{1-x}=\infty$: משמאל ל־$1$ הענף עולה ללא גבול.</p><graph/>
+        <p>$\lim_{x\to2^-}\tfrac1{x-2}=-\infty$: משמאל ל־$2$ הענף יורד ללא גבול.</p><graph/>
+        <p>$\lim_{x\to2^+}\tfrac2{2-x}=-\infty$: מימין ל־$2$ הענף יורד ללא גבול.</p><graph/>
         <h4>דוגמה לפי ההגדרה</h4>
-        <p>$\lim_{x\to1^+}\tfrac1{x^2-1}=\infty$. יהי $M>0$. $1<x<1+\delta$ נותן $0<x-1<\delta$, כלומר $\tfrac1{x-1}>\tfrac1\delta$. מגבילים $\delta\le1$: $2<x+1<3$, ולכן $\tfrac1{x+1}>\tfrac13$. יחד:</p>$$\frac1{x^2-1}=\frac1{x-1}\cdot\frac1{x+1}>\frac1\delta\cdot\frac13=\frac1{3\delta}\underset{\text{רוצים}}{\ge}M\ \Rightarrow\ \delta=\min\left\{1,\tfrac1{3M}\right\}$$
+        <p>$\lim_{x\to1^+}\tfrac1{x^2-1}=\infty$. יהי $M>0$. $1<x<1+\delta$ נותן $0<x-1<\delta$, כלומר $\tfrac1{x-1}>\tfrac1\delta$. מגבילים $\delta\le1$: $2<x+1<3$, ולכן $\tfrac1{x+1}>\tfrac13$. יחד:</p>$$\frac1{x^2-1}=\frac1{x-1}\cdot\frac1{x+1}>\frac1\delta\cdot\frac13=\frac1{3\delta}\underset{\text{רוצים}}{\ge}M\ \Rightarrow\ \delta=\min\left\{1,\tfrac1{3M}\right\}$$<p>בציור $M=1$, ולכן $\delta=\tfrac13$: בכל הקטע הירוק הגרף מעל הקו $y=M$.</p><graph/>
         <h4>דוגמאות לאסימפטוטה אנכית</h4>
-        <ul><li>$x=3$ אסימפטוטה אנכית של $\tfrac1{x-3}$: $\lim_{x\to3^+}=\left(\tfrac1{0^+}\right)=\infty$ ו־$\lim_{x\to3^-}=\left(\tfrac1{0^-}\right)=-\infty$.</li><li>$x=1$ אסימפטוטה אנכית של $\tfrac2{(x-1)^4}$: משני הצדדים $\left(\tfrac2{0^+}\right)=\infty$.</li><li>ל־$\tfrac{x^2-1}{x-1}$ <b>אין</b> אסימפטוטה אנכית ב־$1$, כי אחרי צמצום $\lim_{x\to1}(x+1)=2$.</li></ul><graph/>
+        <p>$x=3$ אסימפטוטה אנכית של $\tfrac1{x-3}$: $\lim_{x\to3^+}=\left(\tfrac1{0^+}\right)=\infty$ ו־$\lim_{x\to3^-}=\left(\tfrac1{0^-}\right)=-\infty$.</p><graph/>
+        <p>$x=1$ אסימפטוטה אנכית של $\tfrac2{(x-1)^4}$: משני הצדדים $\left(\tfrac2{0^+}\right)=\infty$.</p><graph/>
+        <p>ל־$\tfrac{x^2-1}{x-1}$ <b>אין</b> אסימפטוטה אנכית ב־$1$, כי אחרי צמצום $\lim_{x\to1}(x+1)=2$: הגרף הוא הישר $y=x+1$ עם חור ב־$(1,2)$.</p><graph/>
       `,
-      graphs: [{
-        x: [-2, 8], y: [-5, 5],
-        curves: [{ f: x => (x === 3 ? NaN : 1 / (x - 3)), label: r`\tfrac1{x-3}`, at: 3.4, side: 'above' }],
-        points: [{ x: 3, y: 0, label: r`x=3`, side: 'below' }],
-      }],
+      graphs: [
+        { x: [-5, 5], y: [-3, 4], curves: [{ f: x => (x === 0 ? NaN : 1 / x), label: r`\tfrac1x`, at: 0.5, side: 'above' }] },
+        { x: [-4, 6], y: [-3, 4], curves: [{ f: x => (x === 1 ? NaN : 1 / (1 - x)), label: r`\tfrac1{1-x}`, at: 2, side: 'below' }], vlines: [{ x: 1, label: r`x=1` }] },
+        { x: [-3, 7], y: [-4, 3], curves: [{ f: x => (x === 2 ? NaN : 1 / (x - 2)), label: r`\tfrac1{x-2}`, at: 2.5, side: 'above' }], vlines: [{ x: 2, label: r`x=2` }] },
+        { x: [-3, 7], y: [-4, 3], curves: [{ f: x => (x === 2 ? NaN : 2 / (2 - x)), label: r`\tfrac2{2-x}`, at: 3.2, side: 'below' }], vlines: [{ x: 2, label: r`x=2` }] },
+        {
+          // only the side the limit is about; M = 1 gives δ = min{1, 1/(3M)} = 1/3
+          x: [-1, 5], y: [-1, 4],
+          curves: [{ f: x => (x > 1 ? 1 / (x * x - 1) : NaN), label: r`\tfrac1{x^2-1}`, at: 1.2, side: 'above' }],
+          lines: [{ y: 1, label: r`M` }],
+          vlines: [{ x: 1, label: r`x=1` }],
+          marks: [{ from: 1, to: 4 / 3, label: r`(1,1+\delta)` }],
+        },
+        { x: [-2, 8], y: [-4, 4], curves: [{ f: x => (x === 3 ? NaN : 1 / (x - 3)), label: r`\tfrac1{x-3}`, at: 3.5, side: 'above' }], vlines: [{ x: 3, label: r`x=3` }] },
+        { x: [-4, 6], y: [-1, 6], curves: [{ f: x => (x === 1 ? NaN : 2 / (x - 1) ** 4), label: r`\tfrac2{(x-1)^4}`, at: 2, side: 'above' }], vlines: [{ x: 1, label: r`x=1` }] },
+        { x: [-4, 6], y: [-2, 5], curves: [{ f: x => (x === 1 ? NaN : x + 1), label: r`\tfrac{x^2-1}{x-1}`, at: 2.5, side: 'below' }], points: [{ x: 1, y: 2, label: r`(1,2)`, side: 'left', open: true }] },
+      ],
+      practice: ['E8012'],
     },
     {
       id: 'L4.s7',
@@ -173,17 +208,20 @@ export const L4: Lesson = {
       `,
       body: r`
         <h4>דוגמה 1: חזקה זוגית במכנה</h4>
-        <p>$\lim_{x\to0}\tfrac{2x+1}{x^2}=\left(\tfrac1{0^+}\right)=\infty$, ו־$\lim_{x\to1}\tfrac{x-2}{(x-1)^2}=\left(\tfrac{-1}{0^+}\right)=-\infty$: חזקה זוגית חיובית משני הצדדים.</p>
+        <p>חזקה זוגית חיובית משני הצדדים, ולכן שני הענפים הולכים לאותו כיוון. $\lim_{x\to0}\tfrac{2x+1}{x^2}=\left(\tfrac1{0^+}\right)=\infty$:</p><graph/>
+        <p>ו־$\lim_{x\to1}\tfrac{x-2}{(x-1)^2}=\left(\tfrac{-1}{0^+}\right)=-\infty$:</p><graph/>
         <h4>דוגמה 2: סימן שונה מכל צד</h4>
         <p>$\lim_{x\to1}\tfrac{4-x^2}{x^2+2x-3}$ היא $\left(\tfrac30\right)$. מפרקים את המכנה ל־$(x-1)(x+3)$ וקובעים סימן מכל צד:</p>$$\lim_{x\to1^+}\frac{4-x^2}{(x-1)(x+3)}=\left(\frac3{0^+\cdot4}\right)=\infty,\qquad\lim_{x\to1^-}\frac{4-x^2}{(x-1)(x+3)}=\left(\frac3{0^-\cdot4}\right)=-\infty$$<p>לכן $x=1$ אסימפטוטה אנכית, ו־$\lim_{x\to1}$ לא קיים אפילו לא במובן הרחב. ב־$-3$: מימין $\left(\tfrac{-5}{-4\cdot0^+}\right)=\infty$, משמאל $\left(\tfrac{-5}{-4\cdot0^-}\right)=-\infty$.</p><graph/>
         <h4>דוגמה 3: גם המונה מתאפס</h4>
-        <p>$\dfrac{x^2-1}{x^3+x^2-5x+3}=\dfrac{(x-1)(x+1)}{(x-1)^2(x+3)}=\dfrac{x+1}{(x-1)(x+3)}$, ואז ב־$1$: מימין $\left(\tfrac2{0^+\cdot4}\right)=\infty$, משמאל $-\infty$.</p>
+        <p>$\dfrac{x^2-1}{x^3+x^2-5x+3}=\dfrac{(x-1)(x+1)}{(x-1)^2(x+3)}=\dfrac{x+1}{(x-1)(x+3)}$, ואז ב־$1$: מימין $\left(\tfrac2{0^+\cdot4}\right)=\infty$, משמאל $-\infty$.</p><graph/>
       `,
-      graphs: [{
-        x: [-7, 5], y: [-6, 6],
-        curves: [{ f: x => (x === 1 || x === -3 ? NaN : (4 - x * x) / ((x - 1) * (x + 3))), label: r`\tfrac{4-x^2}{x^2+2x-3}`, at: 3, side: 'above' }],
-        points: [{ x: 1, y: 0, label: r`1`, side: 'below' }, { x: -3, y: 0, label: r`-3`, side: 'below' }],
-      }],
+      graphs: [
+        { x: [-5, 5], y: [-2, 5], curves: [{ f: x => (x === 0 ? NaN : (2 * x + 1) / (x * x)), label: r`\tfrac{2x+1}{x^2}`, at: 1, side: 'above' }] },
+        { x: [-4, 6], y: [-6, 1], curves: [{ f: x => (x === 1 ? NaN : (x - 2) / (x - 1) ** 2), label: r`\tfrac{x-2}{(x-1)^2}`, at: 1.5, side: 'below' }], vlines: [{ x: 1, label: r`x=1` }] },
+        { x: [-7, 5], y: [-6, 6], curves: [{ f: x => (x === 1 || x === -3 ? NaN : (4 - x * x) / ((x - 1) * (x + 3))), label: r`\tfrac{4-x^2}{x^2+2x-3}`, at: 1.4, side: 'above' }], vlines: [{ x: 1, label: r`x=1` }, { x: -3, label: r`x=-3` }] },
+        { x: [-7, 5], y: [-4, 4], curves: [{ f: x => (x === 1 || x === -3 ? NaN : (x + 1) / ((x - 1) * (x + 3))), label: r`\tfrac{x^2-1}{x^3+x^2-5x+3}`, at: 1.4, side: 'above' }], vlines: [{ x: 1, label: r`x=1` }, { x: -3, label: r`x=-3` }] },
+      ],
+      practice: ['E8007', 'E8008', 'E8009'],
     },
     {
       id: 'L4.s8',
@@ -196,12 +234,19 @@ export const L4: Lesson = {
       `,
       body: r`
         <h4>דוגמאות לביטויים מוגדרים</h4>
-        <p>$\lim_{x\to0}\left[\tfrac1{x^2}+\tfrac1{x^4}\right]=\infty+\infty=\infty$ ו־$\lim_{x\to1^-}\tfrac1{(x-1)^5}=(-\infty)^5=-\infty$.</p>
+        <p>$\lim_{x\to0}\left[\tfrac1{x^2}+\tfrac1{x^4}\right]=\infty+\infty=\infty$.</p><graph/>
+        <p>$\lim_{x\to1^-}\tfrac1{(x-1)^5}=(-\infty)^5=-\infty$.</p><graph/>
         <h4>רעיון ההוכחה</h4>
         <p>ב־$\infty+\infty$ לוקחים $\tfrac M2$ לכל אחד, וב־$\infty\cdot\infty$ לוקחים $\sqrt M$.</p>
         <h4>דוגמאות לביטויים לא מוגדרים</h4>
-        $$\lim_{x\to0}\left[\frac1{x^4}-\frac1{x^2}\right]=\lim_{x\to0}\frac{1-x^2}{x^4}=\left(\frac1{0^+}\right)=\infty,\qquad\lim_{x\to0}\left[\frac1{x^2}-\frac1{x^2}\right]=0$$$$\lim_{x\to0}x\cdot\frac1{x^3}=\infty,\qquad\lim_{x\to0}x^2\cdot\frac1{x^2}=1,\qquad\lim_{x\to0}x^3\cdot\frac1{x^2}=0$$<p>אותה צורה $\infty-\infty$ או $0\cdot\infty$ נתנה כל פעם תשובה אחרת.</p>
+        $$\lim_{x\to0}\left[\frac1{x^4}-\frac1{x^2}\right]=\lim_{x\to0}\frac{1-x^2}{x^4}=\left(\frac1{0^+}\right)=\infty,\qquad\lim_{x\to0}\left[\frac1{x^2}-\frac1{x^2}\right]=0$$<graph/>$$\lim_{x\to0}x\cdot\frac1{x^3}=\infty,\qquad\lim_{x\to0}x^2\cdot\frac1{x^2}=1,\qquad\lim_{x\to0}x^3\cdot\frac1{x^2}=0$$<p>אותה צורה $\infty-\infty$ או $0\cdot\infty$ נתנה כל פעם תשובה אחרת. בציור שלוש המכפלות מהסוג $0\cdot\infty$:</p><graph/>
       `,
+      graphs: [
+        { x: [-4, 4], y: [-1, 5], curves: [{ f: x => (x === 0 ? NaN : 1 / x ** 2 + 1 / x ** 4), label: r`\tfrac1{x^2}+\tfrac1{x^4}`, at: 1, side: 'above' }] },
+        { x: [-4, 6], y: [-4, 4], curves: [{ f: x => (x === 1 ? NaN : 1 / (x - 1) ** 5), label: r`\tfrac1{(x-1)^5}`, at: 1.85, side: 'above' }], vlines: [{ x: 1, label: r`x=1` }] },
+        { x: [-4, 4], y: [-1, 5], curves: [{ f: x => (x === 0 ? NaN : 1 / x ** 4 - 1 / x ** 2), label: r`\tfrac1{x^4}-\tfrac1{x^2}`, at: 0.7, side: 'above' }] },
+        { x: [-4, 4], y: [-2, 5], curves: [{ f: x => (x === 0 ? NaN : 1 / (x * x)), label: r`x\cdot\tfrac1{x^3}`, at: 0.6, side: 'above' }, { f: x => (x === 0 ? NaN : 1), label: r`x^2\cdot\tfrac1{x^2}`, at: -3.8, side: 'above', tone: 'b' }, { f: x => (x === 0 ? NaN : x), label: r`x^3\cdot\tfrac1{x^2}`, at: 2, side: 'below', tone: 'in' }], points: [{ x: 0, y: 1, tone: 'b', open: true }, { x: 0, y: 0, tone: 'in', open: true }] },
+      ],
     },
     {
       id: 'L4.s9',
@@ -218,17 +263,22 @@ export const L4: Lesson = {
         <h4>דוגמה 1</h4>
         <p>$f(x)=2+\tfrac1x$ מתקרבת ל־$2$ ככל ש־$x$ גדל, וגם ככל ש־$x$ קטן: $\lim_{x\to\infty}f(x)=\lim_{x\to-\infty}f(x)=2$.</p><graph/>
         <h4>דוגמה 2</h4>
-        <p>$\lim_{x\to\infty}\tfrac1{x^2+1}=0$. $\tfrac1{x^2+1}<\varepsilon\iff x^2>\tfrac1\varepsilon-1$, ובהנחה $\varepsilon<1$ ו־$x>0$: $M=\sqrt{\tfrac1\varepsilon-1}$.</p>
+        <p>$\lim_{x\to\infty}\tfrac1{x^2+1}=0$. $\tfrac1{x^2+1}<\varepsilon\iff x^2>\tfrac1\varepsilon-1$, ובהנחה $\varepsilon<1$ ו־$x>0$: $M=\sqrt{\tfrac1\varepsilon-1}$. (בציור $\varepsilon=0.2$, ולכן $M=2$.)</p><graph/>
         <h4>דוגמה 3</h4>
-        <p>$\lim_{x\to\pm\infty}\tfrac{2x}{3x+1}=\tfrac23$. $\left\vert\tfrac{2x}{3x+1}-\tfrac23\right\vert=\dfrac2{3|3x+1|}<\varepsilon\iff|3x+1|>\tfrac2{3\varepsilon}$. ב־$\infty$ מספיק $3x+1>\tfrac2{3\varepsilon}$, כלומר $M=\tfrac{2-3\varepsilon}{9\varepsilon}$ (עם $\varepsilon<\tfrac23$); ב־$-\infty$ מספיק $3x+1<-\tfrac2{3\varepsilon}$, כלומר $M=\tfrac{-3\varepsilon-2}{9\varepsilon}$. לכן $y=\tfrac23$ אסימפטוטה אופקית בשני הכיוונים.</p>
+        <p>$\lim_{x\to\pm\infty}\tfrac{2x}{3x+1}=\tfrac23$. $\left\vert\tfrac{2x}{3x+1}-\tfrac23\right\vert=\dfrac2{3|3x+1|}<\varepsilon\iff|3x+1|>\tfrac2{3\varepsilon}$. ב־$\infty$ מספיק $3x+1>\tfrac2{3\varepsilon}$, כלומר $M=\tfrac{2-3\varepsilon}{9\varepsilon}$ (עם $\varepsilon<\tfrac23$); ב־$-\infty$ מספיק $3x+1<-\tfrac2{3\varepsilon}$, כלומר $M=\tfrac{-3\varepsilon-2}{9\varepsilon}$. לכן $y=\tfrac23$ אסימפטוטה אופקית בשני הכיוונים.</p><graph/>
         <h4>הוכחת המשפט ודוגמאות</h4>
-        <p>בהוכחה $M=\sqrt[k]{\tfrac{|c|}\varepsilon}$. למשל $\lim_{x\to\infty}\tfrac{-3}{\sqrt x}=0$, $\lim_{x\to-\infty}\tfrac2{x^5}=0$.</p>
+        <p>בהוכחה $M=\sqrt[k]{\tfrac{|c|}\varepsilon}$. למשל $\lim_{x\to\infty}\tfrac{-3}{\sqrt x}=0$, $\lim_{x\to-\infty}\tfrac2{x^5}=0$.</p><graph/>
+        <h4>הציור לסנדוויץ' באינסוף</h4>
+        <p>מספיק ש־$h$ כלואה בין $f$ ל־$g$ מ־$a$ והלאה; מה שקורה לפני $a$ לא משנה לגבול ב־$\infty$.</p><graph/>
       `,
-      graphs: [{
-        x: [-10, 10], y: [-6, 8],
-        curves: [{ f: x => (x === 0 ? NaN : 2 + 1 / x), label: r`2+\tfrac1x`, at: 6, side: 'above' }],
-        lines: [{ y: 2, label: r`y=2` }],
-      }],
+      graphs: [
+        { x: [-10, 10], y: [-2, 6], curves: [{ f: x => (x === 0 ? NaN : 2 + 1 / x), label: r`2+\tfrac1x`, at: 0.6, side: 'above' }], lines: [{ y: 2, label: r`y=2`, side: 'below' }] },
+        { x: [-6, 6], y: [-0.3, 1.3], stretch: true, curves: [{ f: x => 1 / (x * x + 1), label: r`\tfrac1{x^2+1}`, at: 0.7, side: 'above' }], lines: [{ y: 0.2, label: r`\varepsilon` }], marks: [{ from: 2, to: Infinity, label: r`x>M` }] },
+        { x: [-8, 8], y: [-1, 2.5], stretch: true, curves: [{ f: x => (2 * x) / (3 * x + 1), label: r`\tfrac{2x}{3x+1}`, at: 2, side: 'below' }], lines: [{ y: 2 / 3, label: r`y=\tfrac23` }], vlines: [{ x: -1 / 3 }] },
+        { x: [-6, 8], y: [-4, 4], curves: [{ f: x => (x <= 0 ? NaN : -3 / Math.sqrt(x)), label: r`\tfrac{-3}{\sqrt x}`, at: 2, side: 'below' }, { f: x => (x === 0 ? NaN : 2 / x ** 5), label: r`\tfrac2{x^5}`, at: 1, side: 'above', tone: 'b' }] },
+        { x: [0, 12], y: [0, 5], curves: [{ f: x => 2 + (1.4 * Math.cos(1.6 * x) + 2.5 * Math.exp(-1.5 * x)) / (1 + 0.5 * x), label: r`h`, at: 0.4, side: 'above' }, { f: x => 2 + 2 / (1 + 0.5 * x), label: r`g`, at: 5, side: 'above', tone: 'b' }, { f: x => 2 - 2 / (1 + 0.5 * x), label: r`f`, at: 5, side: 'below', tone: 'b' }], lines: [{ y: 2 }], vlines: [{ x: 2, label: r`a` }], points: [{ x: 0, y: 2, label: r`L`, side: 'left' }] },
+      ],
+      practice: ['E8010', 'E8015', 'E8016', 'E8017', 'E8029', 'E8030'],
     },
     {
       id: 'L4.s10',
@@ -240,10 +290,17 @@ export const L4: Lesson = {
       `,
       body: r`
         <h4>דוגמאות לפונקציה רציונלית</h4>
-        $$\lim_{x\to\infty}\frac{-2x^4+4x^3-x}{3x^4-6x^2+1}=\lim_{x\to\infty}\frac{-2+\frac4x-\frac1{x^3}}{3-\frac6{x^2}+\frac1{x^4}}=-\frac23$$$$\lim_{x\to-\infty}\frac{2x^3-5x+1}{4x^4+7x-9}=\lim_{x\to-\infty}\frac{\frac2x-\frac5{x^3}+\frac1{x^4}}{4+\frac7{x^3}-\frac9{x^4}}=0$$
+        $$\lim_{x\to\infty}\frac{-2x^4+4x^3-x}{3x^4-6x^2+1}=\lim_{x\to\infty}\frac{-2+\frac4x-\frac1{x^3}}{3-\frac6{x^2}+\frac1{x^4}}=-\frac23$$<graph/>$$\lim_{x\to-\infty}\frac{2x^3-5x+1}{4x^4+7x-9}=\lim_{x\to-\infty}\frac{\frac2x-\frac5{x^3}+\frac1{x^4}}{4+\frac7{x^3}-\frac9{x^4}}=0$$<graph/>
         <h4>דוגמאות למנה של שורשים</h4>
-        $$\lim_{x\to\infty}\frac{2x-3}{\sqrt{x^2-5x+1}+4x}=\lim_{x\to\infty}\frac{x\left(2-\frac3x\right)}{|x|\sqrt{1-\frac5x+\frac1{x^2}}+4x}=\frac25\qquad(x\to\infty\Rightarrow|x|=x)$$$$\lim_{x\to-\infty}\frac{3x+5}{\sqrt{x^2-7x+2}}=\lim_{x\to-\infty}\frac{x\left(3+\frac5x\right)}{-x\sqrt{1-\frac7x+\frac2{x^2}}}=\frac3{-1}=-3\qquad(x\to-\infty\Rightarrow|x|=-x)$$
+        $$\lim_{x\to\infty}\frac{2x-3}{\sqrt{x^2-5x+1}+4x}=\lim_{x\to\infty}\frac{x\left(2-\frac3x\right)}{|x|\sqrt{1-\frac5x+\frac1{x^2}}+4x}=\frac25\qquad(x\to\infty\Rightarrow|x|=x)$$<graph/>$$\lim_{x\to-\infty}\frac{3x+5}{\sqrt{x^2-7x+2}}=\lim_{x\to-\infty}\frac{x\left(3+\frac5x\right)}{-x\sqrt{1-\frac7x+\frac2{x^2}}}=\frac3{-1}=-3\qquad(x\to-\infty\Rightarrow|x|=-x)$$<graph/>
       `,
+      graphs: [
+        { x: [0, 16], y: [-2, 2], stretch: true, curves: [{ f: x => (-2 * x ** 4 + 4 * x ** 3 - x) / (3 * x ** 4 - 6 * x * x + 1), label: r`f`, at: 1.6, side: 'above' }], lines: [{ y: -2 / 3, label: r`y=-\tfrac23`, side: 'below' }] },
+        { x: [-12, 3], y: [-2, 2], stretch: true, curves: [{ f: x => (2 * x ** 3 - 5 * x + 1) / (4 * x ** 4 + 7 * x - 9), label: r`f`, at: -6, side: 'below' }] },
+        { x: [0, 30], y: [-0.2, 0.8], stretch: true, curves: [{ f: x => (x * x - 5 * x + 1 < 0 ? NaN : (2 * x - 3) / (Math.sqrt(x * x - 5 * x + 1) + 4 * x)), label: r`f`, at: 12, side: 'below' }], lines: [{ y: 0.4, label: r`y=\tfrac25` }] },
+        { x: [-60, 3], y: [-4, 3], stretch: true, curves: [{ f: x => (x * x - 7 * x + 2 <= 0 ? NaN : (3 * x + 5) / Math.sqrt(x * x - 7 * x + 2)), label: r`f`, at: -20, side: 'above' }], lines: [{ y: -3, label: r`y=-3`, side: 'below' }] },
+      ],
+      practice: ['E8020', 'E8022', 'E8023', 'E8027', 'E8028'],
     },
     {
       id: 'L4.s11',
@@ -259,19 +316,40 @@ export const L4: Lesson = {
       `,
       body: r`
         <h4>מה יכול לקרות כש־$x\to\infty$</h4>
-        <p>הפונקציה מתקרבת ל־$L$, או גדלה ללא הגבלה ($\infty$), או קטנה ללא הגבלה ($-\infty$), או אף אחד מאלה ($\sin x$ מתנדנדת בין $-1$ ל־$1$).</p>
+        <p>הפונקציה מתקרבת ל־$L$ (כאן $L=1$):</p><graph/>
+        <p>או גדלה ללא הגבלה ($\infty$), או קטנה ללא הגבלה ($-\infty$). $x^3$ עושה את הראשון ב־$\infty$ ואת השני ב־$-\infty$:</p><graph/>
+        <p>או אף אחד מאלה: $\sin x$ מתנדנדת בין $-1$ ל־$1$, ואין לה גבול באינסוף.</p><graph/>
         <h4>דוגמאות להגדרה</h4>
-        <ul><li>$\lim_{x\to\infty}x^2=\infty$ עם $N=\sqrt M$, וב־$-\infty$ עם $N=-\sqrt M$.</li><li>$-x^2$ שואפת ב־$\infty$ ל־$-\infty$, עם $N=\sqrt{-M}$.</li></ul>
+        <p>$\lim_{x\to\infty}x^2=\infty$ עם $N=\sqrt M$, וב־$-\infty$ עם $N=-\sqrt M$.</p><graph/>
+        <p>$-x^2$ שואפת ב־$\infty$ ל־$-\infty$, עם $N=\sqrt{-M}$, וב־$-\infty$ עם $N=-\sqrt{-M}$.</p><graph/>
         <h4>הוכחה ודוגמאות לחזקות</h4>
-        <p>בהוכחה $N=\sqrt[n]M$. כך $\lim_{x\to-\infty}\sqrt[3]{x^5}=-\infty$ ו־$\lim_{x\to-\infty}\sqrt[3]{x^4}=\infty$, ו־$\lim_{x\to-\infty}\sqrt{x^5}$ לא קיים: $\sqrt{x^5}$ לא מוגדרת שם.</p>
+        <p>בהוכחה $N=\sqrt[n]M$. כך $\lim_{x\to-\infty}\sqrt[3]{x^5}=-\infty$ ו־$\lim_{x\to-\infty}\sqrt[3]{x^4}=\infty$.</p><graph/>
+        <p>ו־$\lim_{x\to-\infty}\sqrt{x^5}$ לא קיים: $\sqrt{x^5}$ לא מוגדרת שם.</p><graph/>
         <h4>דוגמאות לפולינום</h4>
-        <p>ב־$\lim_{x\to\infty}(2x^3-5x^2+1)$ יש $\infty-\infty$. מוציאים את האיבר המוביל: $2x^3\left(1-\tfrac5{2x}+\tfrac1{2x^3}\right)\to\infty\cdot1$.</p>
-        <p>$\lim_{x\to-\infty}(-2x^5-7x^3+4x-2)=\lim_{x\to-\infty}(-2x^5)=\infty$.</p>
+        <p>ב־$\lim_{x\to\infty}(2x^3-5x^2+1)$ יש $\infty-\infty$. מוציאים את האיבר המוביל: $2x^3\left(1-\tfrac5{2x}+\tfrac1{2x^3}\right)\to\infty\cdot1$.</p><graph/>
+        <p>$\lim_{x\to-\infty}(-2x^5-7x^3+4x-2)=\lim_{x\to-\infty}(-2x^5)=\infty$.</p><graph/>
         <h4>דוגמה ל־$\infty-\infty$ עם שורש</h4>
-        $$\lim_{x\to\infty}\left(\sqrt{x^2+2x-1}-x\right)=\lim_{x\to\infty}\frac{2x-1}{\sqrt{x^2+2x-1}+x}=\lim_{x\to\infty}\frac{x\left(2-\frac1x\right)}{x\left(\sqrt{1+\frac2x-\frac1{x^2}}+1\right)}=\frac22=1$$
+        $$\lim_{x\to\infty}\left(\sqrt{x^2+2x-1}-x\right)=\lim_{x\to\infty}\frac{2x-1}{\sqrt{x^2+2x-1}+x}=\lim_{x\to\infty}\frac{x\left(2-\frac1x\right)}{x\left(\sqrt{1+\frac2x-\frac1{x^2}}+1\right)}=\frac22=1$$<graph/>
         <h4>דוגמה לשורש שלא מוגדר</h4>
-        <p>$\lim_{x\to-\infty}\sqrt{x^3+5x-1}$ לא קיים, כי $x^3+5x-1\to-\infty$ ואין קרן $(-\infty,a)$ שבה השורש מוגדר.</p>
+        <p>(לא מהחוברת) $\lim_{x\to\infty}\sqrt{7-2x^3}$ לא קיים, כי $7-2x^3\to-\infty$ ואין קרן $(a,\infty)$ שבה השורש מוגדר.</p><graph/>
+        <h4>הציור לסנדוויץ' אינסופי באינסוף</h4>
+        <p>מ־$a$ והלאה $f$ מעל $g$, ו־$g$ דוחפת אותה ל־$\infty$.</p><graph/>
       `,
+      graphs: [
+        { x: [-8, 8], y: [-0.4, 1.4], stretch: true, curves: [{ f: x => (x * x + 1) / (x * x + 3), label: r`f`, at: 1.5, side: 'below' }], lines: [{ y: 1, label: r`y=L` }] },
+        { x: [-3, 3], y: [-12, 12], stretch: true, curves: [{ f: x => x ** 3, label: r`x^3`, at: 1.7, side: 'below' }] },
+        { x: [-13, 13], y: [-1.6, 1.6], stretch: true, curves: [{ f: Math.sin, label: r`\sin x`, at: 1.9, side: 'above' }], lines: [{ y: 1 }, { y: -1 }] },
+        { x: [-4, 4], y: [-1, 10], stretch: true, curves: [{ f: x => x * x, label: r`x^2`, at: 2.8, side: 'below' }], lines: [{ y: 6, label: r`M`, side: 'below' }], vlines: [{ x: Math.sqrt(6), label: r`N=\sqrt M` }, { x: -Math.sqrt(6), label: r`N=-\sqrt M` }] },
+        { x: [-4, 4], y: [-10, 1], stretch: true, curves: [{ f: x => -x * x, label: r`-x^2`, at: 1.4, side: 'above' }], lines: [{ y: -6, label: r`M` }], vlines: [{ x: Math.sqrt(6), label: r`N=\sqrt{-M}` }, { x: -Math.sqrt(6), label: r`N=-\sqrt{-M}` }] },
+        { x: [-4, 4], y: [-6, 6], stretch: true, curves: [{ f: x => Math.cbrt(x ** 5), label: r`\sqrt[3]{x^5}`, at: -2, side: 'below' }, { f: x => Math.cbrt(x ** 4), label: r`\sqrt[3]{x^4}`, at: -2, side: 'above', tone: 'b' }] },
+        { x: [-4, 4], y: [-1, 8], stretch: true, curves: [{ f: x => (x < 0 ? NaN : Math.sqrt(x ** 5)), label: r`\sqrt{x^5}`, at: 1.8, side: 'below' }], points: [{ x: 0, y: 0 }] },
+        { x: [-4, 10], y: [-300, 1500], stretch: true, curves: [{ f: x => 2 * x ** 3 - 5 * x * x + 1, label: r`2x^3-5x^2+1`, at: 6.6, side: 'below' }, { f: x => 2 * x ** 3, label: '', at: 8, tone: 'b' }], points: [{ x: 7.6, y: 2 * 7.6 ** 3, label: r`2x^3`, side: 'left', tone: 'b' }] },
+        { x: [-4, 3], y: [-600, 2400], stretch: true, curves: [{ f: x => -2 * x ** 5 - 7 * x ** 3 + 4 * x - 2, label: r`-2x^5-7x^3+4x-2`, at: -3.2, side: 'above' }, { f: x => -2 * x ** 5, label: '', at: -3, tone: 'b' }], points: [{ x: -3, y: 486, label: r`-2x^5`, side: 'left', tone: 'b' }] },
+        { x: [0, 14], y: [-0.5, 1.5], stretch: true, curves: [{ f: x => (x * x + 2 * x - 1 < 0 ? NaN : Math.sqrt(x * x + 2 * x - 1) - x), label: r`\sqrt{x^2+2x-1}-x`, at: 3, side: 'below' }], lines: [{ y: 1, label: r`y=1` }] },
+        { x: [-4, 4], y: [-1, 10], stretch: true, curves: [{ f: x => (7 - 2 * x ** 3 < 0 ? NaN : Math.sqrt(7 - 2 * x ** 3)), label: r`\sqrt{7-2x^3}`, at: -2, side: 'above' }], points: [{ x: Math.cbrt(3.5), y: 0 }] },
+        { x: [0, 5], y: [0, 10], stretch: true, curves: [{ f: x => x ** 3 / 4 + 0.5, label: '', at: 3 }, { f: x => x * x / 3 + 0.6, label: r`g`, at: 4, side: 'below', tone: 'b' }], vlines: [{ x: 2, label: r`a` }], points: [{ x: 3, y: 7.25, label: r`f`, side: 'left', tone: 'a' }] },
+      ],
+      practice: ['E8018', 'E8019', 'E8021', 'E8024', 'E8025', 'E8026'],
     },
   ],
   techniques: [

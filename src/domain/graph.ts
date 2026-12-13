@@ -23,9 +23,10 @@ const lerp = (p: Pt, q: Pt, t: number): Pt => [p[0] + (q[0] - p[0]) * t, p[1] + 
 /**
  * The curve sampled across the window, as polylines clipped to it. A polyline breaks where the curve is undefined,
  * leaves the window, or jumps from one side of it to the other within one step (an asymptote).
+ * `n` is high because a step that lands beside an asymptote must already be out of the window there, or the break is missed.
  * `extraXs` are sampled too, so that a vertex named as a point is drawn sharp.
  */
-export function tracePolylines(f: (x: number) => number, x: [number, number], y: [number, number], extraXs: number[] = [], n = 240): Pt[][] {
+export function tracePolylines(f: (x: number) => number, x: [number, number], y: [number, number], extraXs: number[] = [], n = 1000): Pt[][] {
   const xs = new Set<number>();
   for (let i = 0; i <= n; i++) xs.add(x[0] + ((x[1] - x[0]) * i) / n);
   for (const v of extraXs) if (v >= x[0] && v <= x[1]) xs.add(v);

@@ -166,8 +166,11 @@ export interface Graph {
    * scale so that 24 hours against 600 MB/s still fits one card. Without it the plane is square-ruled, as a math drawing is.
    */
   axes?: { x: string; y: string };
+  /** The y axis takes its own scale, for a curve far taller (or flatter) than it is wide: $x^5$, $\sin x$ over several periods. Slopes and angles are then not true to the eye. */
+  stretch?: boolean;
   curves?: Curve[]; // plane only
   lines?: HLine[]; // plane only
+  vlines?: VLine[]; // plane only
   points?: Point[]; // plane only
   marks?: Mark[];
 }
@@ -187,6 +190,13 @@ export interface Curve {
 export interface HLine {
   y: number;
   label?: string;
+  side?: 'above' | 'below'; // which side of the line the label is on (default above); pick the side clear of the curve
+}
+
+/** A dashed vertical line, e.g. the asymptote $x=3$ or the $N$ of a definition; its label sits under the plot. */
+export interface VLine {
+  x: number;
+  label?: string;
 }
 
 export interface Point {
@@ -195,6 +205,7 @@ export interface Point {
   label?: string;
   side?: 'above' | 'below' | 'left' | 'right'; // where the label sits (default above); pick the side clear of the curve
   tone?: Tone; // default: the text colour
+  open?: boolean; // an empty circle: the curve approaches the point and is not defined there (a hole)
 }
 
 /**

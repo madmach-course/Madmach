@@ -13,6 +13,7 @@ const r = String.raw;
  */
 
 const ivtCurve = (x: number) => 0.5 + 0.675 * x + 0.8 * Math.sin(1.6 * x);
+const quintic = (x: number) => x ** 5 + 2 * x ** 4 - 6 * x ** 3 + 2 * x - 3;
 const corner = (x: number) => (x >= 1 ? x * x : x);
 const cusp = (x: number) => Math.cbrt(x * x);
 
@@ -41,11 +42,12 @@ export const L6: Lesson = {
         <h4>דוגמה: בלי רציפות זה לא עובד</h4>
         <p>$f(x)=2$ ל־$0\le x\le1$ ו־$f(x)=1$ ל־$1<x\le2$ מוגדרת ב־$[0,2]$ ולא רציפה ב־$1$. $w=\tfrac32$ בין $f(0)=2$ ל־$f(2)=1$, ואין $c$ עם $f(c)=\tfrac32$.</p><graph/>
         <h4>למה התנאי לא הכרחי</h4>
-        <p>יש פונקציות לא רציפות ב־$[a,b]$ שבכל זאת מקבלות כל ערך בין $f(a)$ ל־$f(b)$.</p>
+        <p>יש פונקציות לא רציפות ב־$[a,b]$ שבכל זאת מקבלות כל ערך בין $f(a)$ ל־$f(b)$. למשל (לא מהחוברת) $f(x)=2x$ ל־$0\le x\le1$ ו־$f(x)=x$ ל־$1<x\le2$: לא רציפה ב־$1$, ובכל זאת מקבלת כל ערך בין $f(0)=0$ ל־$f(2)=2$.</p><graph/>
       `,
       graphs: [
         { x: [-1, 5], y: [-1, 4], curves: [{ f: x => (x < 0 || x > 4 ? NaN : ivtCurve(x)), label: r`f`, at: 3.7, side: 'below' }], lines: [{ y: 1.85, label: r`w` }], points: [{ x: 0, y: ivtCurve(0), label: r`f(a)`, side: 'left' }, { x: 4, y: ivtCurve(4), label: r`f(b)`, side: 'right' }] },
-        { x: [-0.5, 2.5], y: [-0.5, 2.5], curves: [{ f: x => (x < 0 || x > 2 || Math.abs(x - 1) < 0.01 ? NaN : x <= 1 ? 2 : 1), label: r`f`, at: 0.5, side: 'above' }], lines: [{ y: 1.5, label: r`w=\tfrac32` }] },
+        { x: [-0.5, 2.5], y: [-0.5, 2.5], curves: [{ f: x => (x < 0 || x > 2 || x === 1 ? NaN : x < 1 ? 2 : 1), label: r`f`, at: 0.5, side: 'above' }], lines: [{ y: 1.5, label: r`w=\tfrac32` }], points: [{ x: 0, y: 2 }, { x: 1, y: 2 }, { x: 1, y: 1, open: true }, { x: 2, y: 1 }] },
+        { x: [-0.5, 2.5], y: [-0.5, 2.5], curves: [{ f: x => (x < 0 || x > 2 || x === 1 ? NaN : x < 1 ? 2 * x : x), label: r`f`, at: 0.5, side: 'below' }], points: [{ x: 0, y: 0 }, { x: 1, y: 2 }, { x: 1, y: 1, open: true }, { x: 2, y: 2 }] },
       ],
       practice: ['E11000', 'E11002', 'E11005', 'E11008', 'E11009'],
     },
@@ -62,12 +64,17 @@ export const L6: Lesson = {
         <h4>הוכחה</h4>
         <p>זה משפט ערך הביניים עם $w=0$.</p>
         <h4>דוגמה 1</h4>
-        <p>ל־$x^3-x-1=0$ יש פתרון ממשי. $f(x)=x^3-x-1$ רציפה ב־$[1,2]$, $f(1)=-1<0$ ו־$f(2)=5>0$, ולכן יש שורש ב־$(1,2)$. האמצע $1.5$ אומדן שלו עד $0.5$; מחלקים את הקטע ל־$10$ חלקים, ובחלק שבו מתחלף הסימן האמצע מדויק פי $10$.</p>
+        <p>ל־$x^3-x-1=0$ יש פתרון ממשי. $f(x)=x^3-x-1$ רציפה ב־$[1,2]$, $f(1)=-1<0$ ו־$f(2)=5>0$, ולכן יש שורש ב־$(1,2)$. האמצע $1.5$ אומדן שלו עד $0.5$; מחלקים את הקטע ל־$10$ חלקים, ובחלק שבו מתחלף הסימן האמצע מדויק פי $10$.</p><graph/>
         <h4>דוגמה 2</h4>
-        <p>ל־$x^5+2x^4-6x^3+2x-3$ יש לפחות שלושה שורשים ב־$[-4,2]$. טבלת ערכים:</p>$$\begin{array}{c|ccccccc}x&-4&-3&-2&-1&0&1&2\\\hline f(x)&-139&72&41&2&-3&-4&17\end{array}$$<p>הסימן מתחלף ב־$[-4,-3]$, ב־$[-1,0]$ וב־$[1,2]$: שורש בכל אחד.</p>
+        <p>ל־$x^5+2x^4-6x^3+2x-3$ יש לפחות שלושה שורשים ב־$[-4,2]$. טבלת ערכים:</p>$$\begin{array}{c|ccccccc}x&-4&-3&-2&-1&0&1&2\\\hline f(x)&-139&72&41&2&-3&-4&17\end{array}$$<p>הסימן מתחלף ב־$[-4,-3]$, ב־$[-1,0]$ וב־$[1,2]$: שורש בכל אחד.</p><graph/>
         <h4>דוגמה 3: הטריק</h4>
-        <p>ל־$\sin2x=x$ יש פתרון ב־$\left(\tfrac\pi4,\tfrac\pi3\right)$, בלי לפתור: $f(x)=\sin2x-x$ רציפה, $f\left(\tfrac\pi4\right)=1-\tfrac\pi4>0$ ו־$f\left(\tfrac\pi3\right)=\tfrac{\sqrt3}2-\tfrac\pi3<0$.</p>
+        <p>ל־$\sin2x=x$ יש פתרון ב־$\left(\tfrac\pi4,\tfrac\pi3\right)$, בלי לפתור: $f(x)=\sin2x-x$ רציפה, $f\left(\tfrac\pi4\right)=1-\tfrac\pi4>0$ ו־$f\left(\tfrac\pi3\right)=\tfrac{\sqrt3}2-\tfrac\pi3<0$. על הגרף: $\sin2x$ מעל הישר $y=x$ ב־$\tfrac\pi4$ ומתחתיו ב־$\tfrac\pi3$.</p><graph/>
       `,
+      graphs: [
+        { x: [-2, 3], y: [-3, 6], stretch: true, curves: [{ f: x => x ** 3 - x - 1, label: r`x^3-x-1`, at: 1.7, side: 'below' }], points: [{ x: 1, y: -1, label: r`(1,-1)`, side: 'below' }, { x: 2, y: 5, label: r`(2,5)`, side: 'left' }, { x: 1.3247, y: 0, tone: 'in' }] },
+        { x: [-4.5, 2.5], y: [-150, 100], stretch: true, curves: [{ f: quintic, label: r`f`, at: -2.2, side: 'above' }], marks: [{ from: -4, to: -3 }, { from: -1, to: 0 }, { from: 1, to: 2 }] },
+        { x: [-0.3, 1.8], y: [-0.2, 1.3], curves: [{ f: x => Math.sin(2 * x), label: r`\sin2x`, at: 1.2, side: 'above' }, { f: x => x, label: r`y=x`, at: 0.3, side: 'below', tone: 'b' }], vlines: [{ x: Math.PI / 4, label: r`\tfrac\pi4` }, { x: Math.PI / 3, label: r`\tfrac\pi3` }], points: [{ x: 0.9477, y: 0.9477, tone: 'in' }] },
+      ],
       practice: ['E11001', 'E11003', 'E11004'],
     },
     {
@@ -82,12 +89,17 @@ export const L6: Lesson = {
       `,
       body: r`
         <h4>דוגמה 4: הוכחת הטענה על פולינום</h4>
-        <p>נניח $a_n>0$: $\lim_{x\to\infty}p(x)=\lim a_nx^n=\infty$ ו־$\lim_{x\to-\infty}p(x)=-\infty$. לכן יש $x_1>0$ עם $p(x_1)>0$ ו־$x_2<0$ עם $p(x_2)<0$, ו־$p$ רציף ב־$[x_2,x_1]$: יש שורש ב־$(x_2,x_1)$.</p>
+        <p>נניח $a_n>0$: $\lim_{x\to\infty}p(x)=\lim a_nx^n=\infty$ ו־$\lim_{x\to-\infty}p(x)=-\infty$. לכן יש $x_1>0$ עם $p(x_1)>0$ ו־$x_2<0$ עם $p(x_2)<0$, ו־$p$ רציף ב־$[x_2,x_1]$: יש שורש ב־$(x_2,x_1)$.</p><graph/>
         <h4>דוגמה 5</h4>
-        <p>יהיו $a,b>0$. ל־$\dfrac a{x-1}+\dfrac b{x-3}=0$ יש פתרון ב־$(1,3)$. $f$ רציפה ב־$(1,3)$, ו־$\lim_{x\to1^+}f=\infty$, $\lim_{x\to3^-}f=-\infty$. לכן יש $x_1>1$ עם $f(x_1)>0$ ו־$x_2<3$ עם $f(x_2)<0$; אפשר לבחור $x_1<x_2$, ו־$f$ רציפה ב־$[x_1,x_2]$: יש שורש ב־$(x_1,x_2)\subset(1,3)$.</p>
+        <p>יהיו $a,b>0$. ל־$\dfrac a{x-1}+\dfrac b{x-3}=0$ יש פתרון ב־$(1,3)$. $f$ רציפה ב־$(1,3)$, ו־$\lim_{x\to1^+}f=\infty$, $\lim_{x\to3^-}f=-\infty$. לכן יש $x_1>1$ עם $f(x_1)>0$ ו־$x_2<3$ עם $f(x_2)<0$; אפשר לבחור $x_1<x_2$, ו־$f$ רציפה ב־$[x_1,x_2]$: יש שורש ב־$(x_1,x_2)\subset(1,3)$. (בציור $a=b=1$.)</p><graph/>
         <h4>דוגמה 6</h4>
-        <p>ל־$e^x+\ln x=0$ יש שורש חיובי. $f$ רציפה ב־$(0,\infty)$; $\lim_{x\to0^+}(e^x+\ln x)=1-\infty=-\infty$ ו־$\lim_{x\to\infty}(e^x+\ln x)=\infty$. לכן יש $x_1>0$ עם $f(x_1)<0$ ו־$x_2>x_1$ עם $f(x_2)>0$, ושורש ביניהם.</p>
+        <p>ל־$e^x+\ln x=0$ יש שורש חיובי. $f$ רציפה ב־$(0,\infty)$; $\lim_{x\to0^+}(e^x+\ln x)=1-\infty=-\infty$ ו־$\lim_{x\to\infty}(e^x+\ln x)=\infty$. לכן יש $x_1>0$ עם $f(x_1)<0$ ו־$x_2>x_1$ עם $f(x_2)>0$, ושורש ביניהם.</p><graph/>
       `,
+      graphs: [
+        { x: [-3, 3], y: [-8, 8], stretch: true, curves: [{ f: x => x ** 3 - 4 * x + 1, label: r`p`, at: 1.7, side: 'below' }], points: [{ x: 2.4, y: 2.4 ** 3 - 9.6 + 1, label: r`p(x_1)>0`, side: 'left' }, { x: -2.4, y: -(2.4 ** 3) + 9.6 + 1, label: r`p(x_2)<0`, side: 'right' }] },
+        { x: [-1, 5], y: [-5, 5], stretch: true, curves: [{ f: x => (x === 1 || x === 3 ? NaN : 1 / (x - 1) + 1 / (x - 3)), label: r`f`, at: 3.5, side: 'above' }], vlines: [{ x: 1, label: r`x=1` }, { x: 3, label: r`x=3` }], points: [{ x: 1.3, y: 1 / 0.3 - 1 / 1.7, label: r`f(x_1)>0`, side: 'right' }, { x: 2.7, y: 1 / 1.7 - 1 / 0.3, label: r`f(x_2)<0`, side: 'left' }, { x: 2, y: 0, tone: 'in' }] },
+        { x: [-0.5, 2], y: [-4, 6], stretch: true, curves: [{ f: x => (x <= 0 ? NaN : Math.exp(x) + Math.log(x)), label: r`e^x+\ln x`, at: 1.3, side: 'below' }], points: [{ x: 0.1, y: Math.exp(0.1) + Math.log(0.1), label: r`f(x_1)<0`, side: 'right' }, { x: 1, y: Math.E, label: r`f(x_2)>0`, side: 'left' }, { x: 0.2698, y: 0, tone: 'in' }] },
+      ],
       practice: ['E11006', 'E11007', 'E11010'],
     },
     {
@@ -101,13 +113,17 @@ export const L6: Lesson = {
       `,
       body: r`
         <h4>מאיפה זה בא: מחותך למשיק</h4>
-        <p>תהי $f$ רציפה בסביבת $x=a$ ו־$P(a,f(a))$ על הגרף. ניקח נקודה "קרובה" $Q(a+h,f(a+h))$: $\Delta y=f(a+h)-f(a)$, $\Delta x=h$. דרך $P$ ו־$Q$ עובר <b>חותך</b>, ושיפועו $m_{PQ}=\dfrac{f(a+h)-f(a)}h$. כש־$h\to0^+$ הנקודות $Q$ מתקרבות ל־$P$ מימין, וכש־$h\to0^-$ משמאל.</p>
+        <p>תהי $f$ רציפה בסביבת $x=a$ ו־$P(a,f(a))$ על הגרף. ניקח נקודה "קרובה" $Q(a+h,f(a+h))$: $\Delta y=f(a+h)-f(a)$, $\Delta x=h$. דרך $P$ ו־$Q$ עובר <b>חותך</b>, ושיפועו $m_{PQ}=\dfrac{f(a+h)-f(a)}h$. כש־$h\to0^+$ הנקודות $Q$ מתקרבות ל־$P$ מימין, וכש־$h\to0^-$ משמאל. החותך (סגול) מסתובב סביב $P$ עד שהוא נהיה המשיק (ירוק).</p><graph/>
         <h4>דוגמה למשיק</h4>
         <p>שיפוע המשיק ל־$f(x)=x^2$ ב־$P(a,a^2)$:</p>$$\lim_{h\to0}\frac{(a+h)^2-a^2}h=\lim_{h\to0}\frac{h(2a+h)}h=2a$$<p>ב־$Q(-3,9)$ השיפוע $-6$, והמשיק $\dfrac{y-9}{x+3}=-6$, כלומר $y=-6x-9$.</p><graph/>
         <h4>דוגמה לקצב שינוי: מהירות</h4>
-        <p>אם $S(t)$ המרחק של גוף מנקודת היציאה, $\tfrac{S(a+h)-S(a)}h$ המהירות הממוצעת והגבול שלה המהירות הרגעית (לא בהכרח חיובית: גוף שנזרק למעלה חוזר).</p>
+        <p>אם $S(t)$ המרחק של גוף מנקודת היציאה, $\tfrac{S(a+h)-S(a)}h$ המהירות הממוצעת והגבול שלה המהירות הרגעית (לא בהכרח חיובית: גוף שנזרק למעלה חוזר). בציור $S(t)=4t-t^2$: בשיא, ב־$t=2$, המשיק אופקי והמהירות הרגעית $0$, ואחריו היא שלילית.</p><graph/>
       `,
-      graphs: [{ x: [-6, 2], y: [-1, 11], curves: [{ f: x => x * x, label: r`x^2`, at: 1.5, side: 'below' }, { f: x => -6 * x - 9, label: r`y=-6x-9`, at: -2, side: 'below', tone: 'b' }], points: [{ x: -3, y: 9, label: r`(-3,9)`, side: 'left' }] }],
+      graphs: [
+        { x: [-1, 4.5], y: [-1, 6], curves: [{ f: x => 0.4 * x * x + 0.5, label: r`f`, at: -0.8, side: 'above' }, { f: x => 0.9 + 1.6 * (x - 1), label: '', at: 2, tone: 'b' }, { f: x => 0.9 + 0.8 * (x - 1), label: '', at: 2, tone: 'in' }], points: [{ x: 1, y: 0.9, label: r`P`, side: 'above' }, { x: 3, y: 4.1, label: r`Q`, side: 'left' }], vlines: [{ x: 1, label: r`a` }, { x: 3, label: r`a+h` }] },
+        { x: [-6, 2], y: [-1, 11], curves: [{ f: x => x * x, label: r`x^2`, at: 1.5, side: 'below' }, { f: x => -6 * x - 9, label: r`y=-6x-9`, at: -2, side: 'below', tone: 'b' }], points: [{ x: -3, y: 9, label: r`(-3,9)`, side: 'left' }] },
+        { x: [0, 4.5], y: [-0.5, 5], axes: { x: 't', y: 'S' }, curves: [{ f: x => 4 * x - x * x, label: r`S(t)`, at: 3.2, side: 'above' }, { f: x => (x < 1.2 || x > 2.8 ? NaN : 4), label: '', at: 2, tone: 'in' }], points: [{ x: 2, y: 4, label: r`S'(2)=0`, side: 'above' }] },
+      ],
     },
     {
       id: 'L6.s5',
@@ -121,10 +137,14 @@ export const L6: Lesson = {
       `,
       body: r`
         <h4>דוגמה: נגזרת לפי ההגדרה</h4>
-        <p>$f(x)=3x^2-5x+2$:</p>$$\begin{aligned}f'(a)&=\lim_{h\to0}\frac{\left[3(a+h)^2-5(a+h)+2\right]-\left[3a^2-5a+2\right]}h\\&=\lim_{h\to0}\frac{6ah+3h^2-5h}h=\lim_{h\to0}(6a+3h-5)=6a-5\end{aligned}$$<p>ופונקציית הנגזרת היא $f'(x)=6x-5$.</p>
+        <p>$f(x)=3x^2-5x+2$:</p>$$\begin{aligned}f'(a)&=\lim_{h\to0}\frac{\left[3(a+h)^2-5(a+h)+2\right]-\left[3a^2-5a+2\right]}h\\&=\lim_{h\to0}\frac{6ah+3h^2-5h}h=\lim_{h\to0}(6a+3h-5)=6a-5\end{aligned}$$<p>ופונקציית הנגזרת היא $f'(x)=6x-5$: שלילית איפה ש־$f$ יורדת, חיובית איפה שהיא עולה, ו־$0$ בקודקוד.</p><graph/>
         <h4>המשך הדוגמה: המשיק</h4>
-        <p>המשיק ב־$P(2,4)$: שיפוע $f'(2)=7$, $\dfrac{y-4}{x-2}=7$, כלומר $y=7x-10$.</p>
+        <p>המשיק ב־$P(2,4)$: שיפוע $f'(2)=7$, $\dfrac{y-4}{x-2}=7$, כלומר $y=7x-10$.</p><graph/>
       `,
+      graphs: [
+        { x: [-1, 3], y: [-8, 10], stretch: true, curves: [{ f: x => 3 * x * x - 5 * x + 2, label: r`f`, at: -0.5, side: 'above' }, { f: x => 6 * x - 5, label: r`f'`, at: 0.2, side: 'below', tone: 'b' }], points: [{ x: 5 / 6, y: 0, tone: 'b' }, { x: 5 / 6, y: 2 - 25 / 12, tone: 'a' }] },
+        { x: [-1, 4], y: [-4, 10], stretch: true, curves: [{ f: x => 3 * x * x - 5 * x + 2, label: r`f`, at: -0.4, side: 'above' }, { f: x => 7 * x - 10, label: r`y=7x-10`, at: 1.5, side: 'below', tone: 'b' }], points: [{ x: 2, y: 4, label: r`(2,4)`, side: 'left' }] },
+      ],
       practice: ['E12000', 'E12001', 'E12002', 'E12003', 'E12004', 'E12006', 'E12007'],
     },
     {
@@ -147,8 +167,16 @@ export const L6: Lesson = {
         <p>ל־$\alpha=\tfrac1n$ מציבים $t=x^{\frac1n}$ ומקבלים $f'(a)=\tfrac1na^{\frac1n-1}$ (ל־$n$ זוגי $a>0$, לאי־זוגי $a\ne0$).</p>
         <p>ל־$\alpha=\tfrac mn$ רציונלי ול־$\alpha$ ממשי כללי ההוכחה תבוא בהמשך (גזירת הרכבה, ופונקציות מעריכיות).</p>
         <h4>דוגמאות</h4>
-        <ul><li>$(x^5)'=5x^4$</li><li>$\left(\sqrt x\right)'=\left(x^{\frac12}\right)'=\tfrac1{2\sqrt x}$ ל־$x>0$</li><li>$\left(\tfrac1{x^2}\right)'=(x^{-2})'=-\tfrac2{x^3}$ ל־$x\ne0$</li></ul>
+        <p>בכל ציור $f$ בכחול ו־$f'$ בסגול.</p>
+        <p>$(x^5)'=5x^4$</p><graph/>
+        <p>$\left(\sqrt x\right)'=\left(x^{\frac12}\right)'=\tfrac1{2\sqrt x}$ ל־$x>0$</p><graph/>
+        <p>$\left(\tfrac1{x^2}\right)'=(x^{-2})'=-\tfrac2{x^3}$ ל־$x\ne0$</p><graph/>
       `,
+      graphs: [
+        { x: [-2, 2], y: [-4, 6], stretch: true, curves: [{ f: x => x ** 5, label: r`x^5`, at: 1.25, side: 'below' }, { f: x => 5 * x ** 4, label: r`5x^4`, at: -0.9, side: 'above', tone: 'b' }] },
+        { x: [-1, 5], y: [-0.5, 2.5], curves: [{ f: x => (x < 0 ? NaN : Math.sqrt(x)), label: r`\sqrt x`, at: 3, side: 'below' }, { f: x => (x <= 0 ? NaN : 1 / (2 * Math.sqrt(x))), label: r`\tfrac1{2\sqrt x}`, at: 0.12, side: 'above', tone: 'b' }], points: [{ x: 0, y: 0, tone: 'a' }] },
+        { x: [-4, 4], y: [-5, 5], stretch: true, curves: [{ f: x => (x === 0 ? NaN : 1 / (x * x)), label: r`\tfrac1{x^2}`, at: 0.7, side: 'above' }, { f: x => (x === 0 ? NaN : -2 / x ** 3), label: r`-\tfrac2{x^3}`, at: 1, side: 'below', tone: 'b' }] },
+      ],
       practice: ['E12008'],
     },
     {
@@ -162,14 +190,19 @@ export const L6: Lesson = {
       `,
       body: r`
         <h4>דוגמה: רציפה ולא גזירה</h4>
-        <p>$|x|$ רציפה ב־$0$ ולא גזירה שם: $\dfrac{f(x)-f(0)}{x-0}=\dfrac{|x|}x$, מימין $1$ ומשמאל $-1$, ולכן אין גבול.</p>
+        <p>$|x|$ רציפה ב־$0$ ולא גזירה שם: $\dfrac{f(x)-f(0)}{x-0}=\dfrac{|x|}x$, מימין $1$ ומשמאל $-1$, ולכן אין גבול. על הגרף: ב־$0$ יש פינה, ואין ישר אחד שמשיק לשני הצדדים.</p><graph/>
         <h4>דוגמה (לא מהחוברת): כן גזירה</h4>
-        <p>$f(x)=x|x|$ גזירה ב־$0$: $\dfrac{f(h)-f(0)}h=\dfrac{h|h|}h=|h|\to0$, ולכן $f'(0)=0$.</p>
+        <p>$f(x)=x|x|$ גזירה ב־$0$: $\dfrac{f(h)-f(0)}h=\dfrac{h|h|}h=|h|\to0$, ולכן $f'(0)=0$: המשיק שם הוא ציר $x$.</p><graph/>
         <h4>הוכחת המשפט</h4>
         <p>ל־$x\ne a$: $f(x)=\dfrac{f(x)-f(a)}{x-a}(x-a)+f(a)$, ולפי חוקי הגבולות</p>$$\lim_{x\to a}f(x)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}\cdot\lim_{x\to a}(x-a)+f(a)=f'(a)\cdot0+f(a)=f(a)$$
         <h4>דוגמה למסקנה</h4>
-        <p>$x^2$ ל־$x\ge1$ ו־$2x$ ל־$x<1$ לא רציפה ב־$1$ (משמאל $2$, $f(1)=1$), ולכן לא גזירה שם.</p>
+        <p>$x^2$ ל־$x\ge1$ ו־$2x$ ל־$x<1$ לא רציפה ב־$1$ (משמאל $2$, $f(1)=1$), ולכן לא גזירה שם.</p><graph/>
       `,
+      graphs: [
+        { x: [-3, 3], y: [-1, 3], curves: [{ f: Math.abs, label: r`|x|`, at: 1.5, side: 'below' }], points: [{ x: 0, y: 0 }] },
+        { x: [-2.5, 2.5], y: [-3, 3], stretch: true, curves: [{ f: x => x * Math.abs(x), label: r`x|x|`, at: 1.2, side: 'below' }], points: [{ x: 0, y: 0 }] },
+        { x: [-1, 3], y: [-2, 5], stretch: true, curves: [{ f: x => (x === 1 ? NaN : x > 1 ? x * x : 2 * x), label: r`f`, at: 1.7, side: 'below' }], points: [{ x: 1, y: 1, label: r`(1,1)`, side: 'right' }, { x: 1, y: 2, label: r`(1,2)`, side: 'left', open: true }] },
+      ],
       practice: ['E12012', 'E12013'],
     },
     {
@@ -186,14 +219,22 @@ export const L6: Lesson = {
         <h4>דוגמאות להגדרות</h4>
         <ul><li>ל־$|x|$: $f'_+(0)=\lim_{h\to0^+}\tfrac hh=1$ ו־$f'_-(0)=\lim_{h\to0^-}\tfrac{-h}h=-1$.</li><li>$2x+3$ גזירה ב־$[1,4]$, כל ישר גזיר בכל $[a,b]$.</li></ul>
         <h4>המשמעות הגיאומטרית</h4>
-        <p>החותכים מימין שואפים לישר $l_1$ ומשמאל לישר $l_2$; כשהשיפועים שונים אין משיק.</p>
+        <p>החותכים מימין שואפים לישר $l_1$ ומשמאל לישר $l_2$; כשהשיפועים שונים אין משיק.</p><graph/>
         <h4>דוגמה לקיצור הדרך</h4>
-        <p>$f=x$ ל־$x\ge1$ ו־$2x-1$ ל־$x<1$ רציפה ב־$1$; מימין $f'=1$ ומשמאל $f'=2$, ולכן $f'_+(1)=1\ne2=f'_-(1)$: לא גזירה ב־$1$.</p>
+        <p>$f=x$ ל־$x\ge1$ ו־$2x-1$ ל־$x<1$ רציפה ב־$1$; מימין $f'=1$ ומשמאל $f'=2$, ולכן $f'_+(1)=1\ne2=f'_-(1)$: לא גזירה ב־$1$.</p><graph/>
         <h4>דוגמה: בלי רציפות הקיצור מטעה</h4>
-        <p>$f=1$ ל־$x\ge0$ ו־$-1$ ל־$x<0$: אם גוזרים כל ענף מקבלים $0$ משני הצדדים, אבל $f$ לא רציפה ב־$0$ ולכן לא גזירה. לפי ההגדרה $f'_-(0)=\lim_{h\to0^-}\tfrac{-1-1}h=\infty$, ומימין $f'_+(0)=0$.</p>
+        <p>$f=1$ ל־$x\ge0$ ו־$-1$ ל־$x<0$: אם גוזרים כל ענף מקבלים $0$ משני הצדדים, אבל $f$ לא רציפה ב־$0$ ולכן לא גזירה. לפי ההגדרה $f'_-(0)=\lim_{h\to0^-}\tfrac{-1-1}h=\infty$, ומימין $f'_+(0)=0$.</p><graph/>
         <h4>דוגמאות: כש־$\lim f'$ לא קיים, וכשכן</h4>
-        <ul><li>$f=x^2$ ל־$x\ge0$ ו־$\sqrt[3]x$ ל־$x<0$: $f'_+(0)=0$, אבל משמאל $\tfrac1{3\sqrt[3]{x^2}}\to\infty$; לפי ההגדרה $f'_-(0)=\lim_{h\to0^-}\tfrac{\sqrt[3]h}h=\infty$: לא גזירה.</li><li>$x^2$ ל־$x\ge0$ ו־$\sqrt[3]{x^5}$ ל־$x<0$: שני הצדדים $0$, ו־$f'(0)=0$.</li></ul>
+        <p>$f=x^2$ ל־$x\ge0$ ו־$\sqrt[3]x$ ל־$x<0$: $f'_+(0)=0$, אבל משמאל $\tfrac1{3\sqrt[3]{x^2}}\to\infty$; לפי ההגדרה $f'_-(0)=\lim_{h\to0^-}\tfrac{\sqrt[3]h}h=\infty$: לא גזירה.</p><graph/>
+        <p>$x^2$ ל־$x\ge0$ ו־$\sqrt[3]{x^5}$ ל־$x<0$: שני הצדדים $0$, ו־$f'(0)=0$.</p><graph/>
       `,
+      graphs: [
+        { x: [-2, 4], y: [-1, 5], curves: [{ f: x => (x >= 1 ? 1 + (x - 1) + 0.5 * (x - 1) ** 2 : 1 - 0.8 * (x - 1) + 0.3 * (x - 1) ** 2), label: r`f`, at: -0.8, side: 'above' }, { f: x => (x < 0.2 ? NaN : x), label: r`l_1`, at: 3.2, side: 'below', tone: 'b' }, { f: x => (x > 2 ? NaN : 1.8 - 0.8 * x), label: r`l_2`, at: 1.6, side: 'above', tone: 'in' }], points: [{ x: 1, y: 1 }] },
+        { x: [-1, 4], y: [-3, 4], stretch: true, curves: [{ f: x => (x >= 1 ? x : 2 * x - 1), label: r`f`, at: 2.5, side: 'below' }], points: [{ x: 1, y: 1, label: r`(1,1)`, side: 'right' }] },
+        { x: [-4, 4], y: [-2, 2], curves: [{ f: x => (x === 0 ? NaN : Math.sign(x)), label: r`f`, at: 2, side: 'above' }], points: [{ x: 0, y: 1, label: r`1`, side: 'left' }, { x: 0, y: -1, label: r`-1`, side: 'right', open: true }] },
+        { x: [-3, 3], y: [-2, 4], curves: [{ f: x => (x >= 0 ? x * x : Math.cbrt(x)), label: r`f`, at: 1.4, side: 'below' }], points: [{ x: 0, y: 0 }] },
+        { x: [-3, 3], y: [-3, 4], curves: [{ f: x => (x >= 0 ? x * x : Math.cbrt(x ** 5)), label: r`f`, at: 1.4, side: 'below' }], points: [{ x: 0, y: 0 }] },
+      ],
       practice: ['E12005', 'E12009', 'E12010', 'E12011'],
     },
     {
@@ -211,14 +252,18 @@ export const L6: Lesson = {
         <h4>דוגמה 1 לפינה</h4>
         <p>$x^2$ ל־$x\ge1$, $x$ ל־$x<1$, רציפה ב־$1$; $f'=2x$ מימין ו־$1$ משמאל, ולכן $f'_+(1)=2\ne1=f'_-(1)$: $(1,1)$ פינה.</p><graph/>
         <h4>דוגמה 2 לפינה: צד אחד אינסופי</h4>
-        <p>$0$ ל־$x\le0$, $\sqrt x$ ל־$x>0$, רציפה ב־$0$. משמאל $f'_-(0)=0$; מימין $\tfrac1{2\sqrt x}\to\infty$: $(0,0)$ פינה.</p>
+        <p>$0$ ל־$x\le0$, $\sqrt x$ ל־$x>0$, רציפה ב־$0$. משמאל $f'_-(0)=0$; מימין $\tfrac1{2\sqrt x}\to\infty$: $(0,0)$ פינה.</p><graph/>
         <h4>דוגמאות למשיק אנכי</h4>
-        <p>$\sqrt[3]x$, עם $f'=\tfrac1{3\sqrt[3]{x^2}}\to\infty$ ב־$0$; $\sqrt x$ בקצה $0$; $\sqrt{1-x^2}$ ב־$\pm1$.</p>
+        <p>$\sqrt[3]x$, עם $f'=\tfrac1{3\sqrt[3]{x^2}}\to\infty$ ב־$0$, ו־$\sqrt x$ בקצה $0$:</p><graph/>
+        <p>$\sqrt{1-x^2}$ ב־$\pm1$:</p><graph/>
         <h4>דוגמה לחוד</h4>
         <p>$\sqrt[3]{x^2}$: $f'=\tfrac2{3\sqrt[3]x}\to\pm\infty$ כש־$x\to0^\pm$, ולכן $(0,0)$ חוד (ו־$x=0$ משיק אנכי).</p><graph/>
       `,
       graphs: [
         { x: [-1, 3], y: [-1, 3], curves: [{ f: corner, label: r`f`, at: 1.6, side: 'below' }], points: [{ x: 1, y: 1, label: r`(1,1)`, side: 'right' }] },
+        { x: [-3, 4], y: [-1, 2.5], curves: [{ f: x => (x <= 0 ? 0 : Math.sqrt(x)), label: r`f`, at: 2.5, side: 'below' }], points: [{ x: 0, y: 0 }] },
+        { x: [-4, 4], y: [-2, 2.5], curves: [{ f: Math.cbrt, label: r`\sqrt[3]x`, at: 2.6, side: 'below' }, { f: x => (x < 0 ? NaN : Math.sqrt(x)), label: r`\sqrt x`, at: 2, side: 'above', tone: 'b' }], points: [{ x: 0, y: 0 }] },
+        { x: [-2, 2], y: [-0.5, 1.5], curves: [{ f: x => (x * x > 1 ? NaN : Math.sqrt(1 - x * x)), label: r`\sqrt{1-x^2}`, at: 0.5, side: 'above' }], vlines: [{ x: 1, label: r`x=1` }, { x: -1, label: r`x=-1` }], points: [{ x: 1, y: 0 }, { x: -1, y: 0 }] },
         { x: [-3, 3], y: [-1, 3], curves: [{ f: cusp, label: r`\sqrt[3]{x^2}`, at: 2, side: 'below' }], points: [{ x: 0, y: 0, label: r`(0,0)`, side: 'below' }] },
       ],
     },

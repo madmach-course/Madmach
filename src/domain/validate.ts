@@ -22,7 +22,7 @@ export function validateCourse(course: Course): string[] {
     const inY = (v: number) => !g.y || (v >= g.y[0] && v <= g.y[1]);
     if (!(g.x[0] < g.x[1])) bad(`the x window ${g.x[0]}…${g.x[1]} is empty`);
     if (g.y && !(g.y[0] < g.y[1])) bad(`the y window ${g.y[0]}…${g.y[1]} is empty`);
-    if (!g.y && (g.curves?.length || g.lines?.length || g.points?.length)) bad('a number line (no y) can only have marks');
+    if (!g.y && (g.curves?.length || g.lines?.length || g.vlines?.length || g.points?.length)) bad('a number line (no y) can only have marks');
     g.curves?.forEach((c, i) => {
       if (!inX(c.at)) bad(`curve ${i + 1}: its label is at x=${c.at}, outside the window`);
       else if (!Number.isFinite(c.f(c.at)) || !inY(c.f(c.at))) bad(`curve ${i + 1}: at its label, x=${c.at}, it is undefined or outside the window`);
@@ -30,6 +30,7 @@ export function validateCourse(course: Course): string[] {
       math(`${where} graph curve ${i + 1} label`, c.label, true);
     });
     g.lines?.forEach((l, i) => { if (!inY(l.y)) bad(`line ${i + 1}: y=${l.y} is outside the window`); math(`${where} graph line ${i + 1} label`, l.label, true); });
+    g.vlines?.forEach((l, i) => { if (!inX(l.x)) bad(`vertical line ${i + 1}: x=${l.x} is outside the window`); math(`${where} graph vertical line ${i + 1} label`, l.label, true); });
     g.points?.forEach((p, i) => { if (!inX(p.x) || !inY(p.y)) bad(`point ${i + 1}: (${p.x}, ${p.y}) is outside the window`); math(`${where} graph point ${i + 1} label`, p.label, true); });
     g.marks?.forEach((m, i) => {
       if (!(m.from < m.to)) bad(`mark ${i + 1}: from ${m.from} to ${m.to} is empty`);
