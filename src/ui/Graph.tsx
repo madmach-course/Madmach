@@ -40,6 +40,8 @@ function Label({ x, y, shift, tex, className = '' }: { x: number; y: number; shi
 }
 
 const isLane = (m: Mark) => m.tone === 'a' || m.tone === 'b';
+/** Whether a mark's left (`from`) or right (`to`) end is drawn filled. */
+const shut = (m: Mark, end: 'from' | 'to') => m.closed === true || m.closed === end;
 
 export function Graph({ g }: { g: Spec }) {
   const [ref, w] = useWidth();
@@ -107,8 +109,8 @@ function Plane({ g, y, w }: { g: Spec; y: [number, number]; w: number }) {
           {marks.map((m, i) => (
             <g key={i} className={tone(m.tone, 'in')}>
               <path className="g-mark" d={`M${px(m.a)} ${ax}L${px(m.b)} ${ax}`} pathLength={1} />
-              {m.from >= x0 && <circle className={`g-end ${m.closed ? 'closed' : ''}`} cx={px(m.a)} cy={ax} r={4.5} />}
-              {m.to <= x1 && <circle className={`g-end ${m.closed ? 'closed' : ''}`} cx={px(m.b)} cy={ax} r={4.5} />}
+              {m.from >= x0 && <circle className={`g-end ${shut(m, 'from') ? 'closed' : ''}`} cx={px(m.a)} cy={ax} r={4.5} />}
+              {m.to <= x1 && <circle className={`g-end ${shut(m, 'to') ? 'closed' : ''}`} cx={px(m.b)} cy={ax} r={4.5} />}
             </g>
           ))}
           {(g.points ?? []).map((p, i) => <circle key={i} className={`${p.open ? 'g-end' : 'g-pt'} ${tone(p.tone, 'text')}`} cx={px(p.x)} cy={py(p.y)} r={p.open ? 4.5 : 3.5} />)}
@@ -146,8 +148,8 @@ function NumberLine({ g, w }: { g: Spec; w: number }) {
   const bar = (m: typeof all[number], y: number, i: number, arrows: boolean) => (
     <g key={i} className={`${tone(m.tone, 'in')} ${i ? `d${Math.min(i, 3)}` : ''}`}>
       <path className="g-mark" d={`M${px(m.a)} ${y}L${px(m.b)} ${y}`} pathLength={1} />
-      {m.from >= x0 ? <circle className={`g-end g-later ${m.closed ? 'closed' : ''}`} cx={px(m.a)} cy={y} r={4.5} /> : arrows && <path className="g-head g-later" d={`M${L - 6} ${y}l8 -4v8z`} />}
-      {m.to <= x1 ? <circle className={`g-end g-later ${m.closed ? 'closed' : ''}`} cx={px(m.b)} cy={y} r={4.5} /> : arrows && <path className="g-head g-later" d={`M${R + 6} ${y}l-8 -4v8z`} />}
+      {m.from >= x0 ? <circle className={`g-end g-later ${shut(m, 'from') ? 'closed' : ''}`} cx={px(m.a)} cy={y} r={4.5} /> : arrows && <path className="g-head g-later" d={`M${L - 6} ${y}l8 -4v8z`} />}
+      {m.to <= x1 ? <circle className={`g-end g-later ${shut(m, 'to') ? 'closed' : ''}`} cx={px(m.b)} cy={y} r={4.5} /> : arrows && <path className="g-head g-later" d={`M${R + 6} ${y}l-8 -4v8z`} />}
     </g>
   );
   return (

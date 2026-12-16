@@ -4,6 +4,7 @@ import { L2 } from './lessons/L2';
 import { L3 } from './lessons/L3';
 import { L4 } from './lessons/L4';
 import { L5 } from './lessons/L5';
+import { L6 } from './lessons/L6';
 import { groups } from './exercises';
 import { help, HELP_PDF } from './help';
 
@@ -12,7 +13,7 @@ export const bdida1: Course = {
   slug: 'bdida-1',
   code: '617011',
   title: 'מתמטיקה בדידה 1',
-  lessons: [L1, L2, L3, L4, L5],
+  lessons: [L1, L2, L3, L4, L5, L6],
   help,
   helpPdfs: [HELP_PDF],
   groups,

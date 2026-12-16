@@ -2,7 +2,8 @@ import type { HelpGroup } from '../types';
 
 const r = String.raw;
 
-/** The exam's formula sheet ("דף נוסחאות", `data/bdida-1/help sheets/דף נוסחאות.pdf`), the parts lessons 1–5 reached: its pages 1–3. */
+/** The exam's formula sheet ("דף נוסחאות", `data/bdida-1/help sheets/דף נוסחאות.pdf`), the parts lessons 1–6 reached: its pages 1–5 (pages 4–5 are
+ * "חוקי תורת הקבוצות", numbered 1.1–8.3 as on the sheet, and solutions cite them by that number). */
 export const HELP_PDF = '/data/bdida-1/help sheets/דף נוסחאות.pdf';
 
 export const help: HelpGroup[] = [
@@ -51,6 +52,34 @@ export const help: HelpGroup[] = [
       { id: 'H.exists-swap', title: r`חילופיות $\exists$`, tex: r`\exists x\exists y:P(x,y)\equiv\exists y\exists x:P(x,y)` },
       { id: 'H.ump', title: r`Universal Modus Ponens (U.M.P)`, tex: r`(\forall x:P(x)\to Q(x))\land P(x_1)\Rightarrow Q(x_1)` },
       { id: 'H.umt', title: r`Universal Modus Tollens (U.M.T)`, tex: r`(\forall x:P(x)\to Q(x))\land\neg Q(x_1)\Rightarrow\neg P(x_1)` },
+    ],
+  },
+  {
+    group: r`חוקי תורת הקבוצות`,
+    items: [
+      { id: 'H.set-1-1', title: r`1.1 איחוד עם $\varnothing$ ועם עצמה`, tex: r`A\cup\varnothing=A,\quad A\cup A=A` },
+      { id: 'H.set-1-2', title: r`1.2 חילוף וקיבוץ באיחוד`, tex: r`A\cup B=B\cup A,\quad A\cup(B\cup C)=(A\cup B)\cup C` },
+      { id: 'H.set-1-3', title: r`1.3 כל קבוצה מוכלת באיחוד`, tex: r`A\subseteq A\cup B,\quad B\subseteq A\cup B` },
+      { id: 'H.set-1-4', title: r`1.4 איחוד עם קבוצה מכילה`, tex: r`A\subseteq B\Rightarrow A\cup B=B` },
+      { id: 'H.set-2-1', title: r`2.1 חיתוך עם $\varnothing$ ועם עצמה`, tex: r`A\cap\varnothing=\varnothing,\quad A\cap A=A` },
+      { id: 'H.set-2-2', title: r`2.2 חילוף וקיבוץ בחיתוך`, tex: r`A\cap B=B\cap A,\quad A\cap(B\cap C)=(A\cap B)\cap C` },
+      { id: 'H.set-2-3', title: r`2.3 החיתוך מוכל בכל אחת`, tex: r`A\cap B\subseteq A,\quad A\cap B\subseteq B` },
+      { id: 'H.set-2-4', title: r`2.4 חיתוך עם קבוצה מכילה`, tex: r`A\subseteq B\Rightarrow A\cap B=A` },
+      { id: 'H.set-3-1', title: r`3.1 פילוג החיתוך על האיחוד`, tex: r`(A\cup B)\cap C=(A\cap C)\cup(B\cap C)` },
+      { id: 'H.set-3-2', title: r`3.2 פילוג האיחוד על החיתוך`, tex: r`(A\cap B)\cup C=(A\cup C)\cap(B\cup C)` },
+      { id: 'H.set-4', title: r`4 חוקי הבליעה`, tex: r`A\cup(A\cap B)=A=A\cap(A\cup B)` },
+      { id: 'H.set-5-1', title: r`5.1 משלים של $U$, של $\varnothing$ ומשלים כפול`, tex: r`\overline{U}=\varnothing,\quad\overline{\varnothing}=U,\quad\overline{\overline{A}}=A` },
+      { id: 'H.set-5-2', title: r`5.2 קבוצה ומשלימתה`, tex: r`A\cup\overline{A}=U,\quad A\cap\overline{A}=\varnothing` },
+      { id: 'H.set-6-1', title: r`6.1 משלים כהפרש`, tex: r`\overline{A}=U\setminus A,\quad A\setminus\varnothing=A` },
+      { id: 'H.set-6-2', title: r`6.2 הפרש מעצמה ומ־$\varnothing$`, tex: r`A\setminus A=\varnothing,\quad\varnothing\setminus A=\varnothing` },
+      { id: 'H.set-6-3', title: r`6.3 הפרש כחיתוך עם משלים`, tex: r`A\setminus B=A\cap\overline{B}` },
+      { id: 'H.set-6-4', title: r`6.4 הפרש ריק`, tex: r`A\subseteq B\Leftrightarrow A\setminus B=\varnothing` },
+      { id: 'H.set-6-5', title: r`6.5 הפרש מקבוצה זרה`, tex: r`A\cap B=\varnothing\Leftrightarrow A\setminus B=A` },
+      { id: 'H.set-7-1', title: r`7.1 דה־מורגן: משלים של איחוד`, tex: r`\overline{A\cup B}=\overline{A}\cap\overline{B}` },
+      { id: 'H.set-7-2', title: r`7.2 דה־מורגן: משלים של חיתוך`, tex: r`\overline{A\cap B}=\overline{A}\cup\overline{B}` },
+      { id: 'H.set-8-1', title: r`8.1 הפרש סימטרי`, tex: r`A\Delta  B=(A\setminus B)\cup(B\setminus A)=(A\cup B)\setminus(A\cap B)` },
+      { id: 'H.set-8-2', title: r`8.2 חילוף וקיבוץ בהפרש הסימטרי`, tex: r`A\Delta  B=B\Delta  A,\quad A\Delta (B\Delta  C)=(A\Delta  B)\Delta  C` },
+      { id: 'H.set-8-3', title: r`8.3 הפרש סימטרי עם $\varnothing$ ועם עצמה`, tex: r`A\Delta \varnothing=A,\quad A\Delta  A=\varnothing` },
     ],
   },
 ];

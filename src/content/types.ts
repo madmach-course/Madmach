@@ -209,7 +209,8 @@ export interface Point {
 }
 
 /**
- * A stretch of the x axis. Ends are open unless `closed`; `from` / `to` may be ±Infinity.
+ * A stretch of the x axis. Ends are open unless `closed`: `true` closes both, `'from'` or `'to'` only that end (a half-open
+ * interval such as $[1,5)$). `from` / `to` may be ±Infinity.
  * On a plane every mark lies on the axis. On a number line `in` / `out` marks lie on the axis and the others
  * stack above it, one lane each, in the order given.
  */
@@ -218,7 +219,7 @@ export interface Mark {
   to: number;
   label?: string;
   tone?: Tone; // default in
-  closed?: boolean;
+  closed?: boolean | 'from' | 'to';
 }
 
 export interface Exercise {

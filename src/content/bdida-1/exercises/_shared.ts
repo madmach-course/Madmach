@@ -49,3 +49,41 @@ export function truthTable(vars: string[], cols: [string, (e: Env) => boolean][]
 
 /** True when `f` is T in every assignment. */
 export const isTautology = (vars: string[], f: (e: Env) => boolean) => assignments(vars).every(f);
+
+/*
+ * Set theory (chapter 2). A membership table ("טבלת שייכות") is a truth table whose atoms are "x ∈ A", written 1/0 as the booklet
+ * does; a mixed table ("טבלת אמת מעורבת") adds columns of statements per row (⊆, =, =∅), written T/F. Rows all-1 first.
+ */
+export type SetCol = [string, (e: Env) => boolean, 'tf'?];
+
+/** A membership table as display math: the sets, then each column `[TeX label, value, 'tf' for a T/F statement column]`. */
+export function setTable(vars: string[], cols: SetCol[]): string {
+  const cell = (b: boolean, tf?: 'tf') => (tf ? (b ? 'T' : 'F') : b ? '1' : '0');
+  const head = [...vars, ...cols.map(c => c[0])].join(' & ');
+  const rows = assignments(vars).map(e => [...vars.map(v => cell(e[v])), ...cols.map(c => cell(c[1](e), c[2]))].join(' & '));
+  return `$$\\begin{array}{${'c'.repeat(vars.length)}|${'c'.repeat(cols.length)}}${head}\\\\\\hline ${rows.join('\\\\')}\\end{array}$$`;
+}
+
+let vennN = 0;
+/**
+ * A Venn diagram as inline SVG, for a section's HTML: two or three sets in a frame $U$, with the regions `on` picks filled.
+ * `on` is a function of the membership, e.g. `e => e.A && !e.B` ("in A, not in B"). `nested` draws the first of two sets inside
+ * the second, the picture of $A\subseteq B$. The caption may hold `$…$`.
+ */
+export function venn(names: string[], on: (e: Env) => boolean, caption = '', nested = false): string {
+  const p = `vn${++vennN}`;
+  const three = names.length === 3;
+  const W = 150, H = three ? 128 : 96;
+  const at: [number, number, number][] = nested ? [[70, 54, 16], [75, 48, 38]] : three ? [[62, 46, 28], [88, 46, 28], [75, 70, 28]] : [[60, 48, 30], [90, 48, 30]];
+  const labAt: [number, number][] = nested ? [[70, 58], [106, 22]] : three ? [[36, 24], [114, 24], [75, 112]] : [[34, 24], [116, 24]];
+  const circ = (i: number, extra = '') => `<circle cx="${at[i][0]}" cy="${at[i][1]}" r="${at[i][2]}"${extra}/>`;
+  const defs = names.map((_, i) => `<clipPath id="${p}c${i}">${circ(i)}</clipPath><mask id="${p}m${i}"><rect width="${W}" height="${H}" fill="white"/>${circ(i, ' fill="black"')}</mask>`).join('');
+  const regions = assignments(names).filter(on).map(e => {
+    let g = `<rect x="3" y="3" width="${W - 6}" height="${H - 6}" fill="currentColor" fill-opacity=".5"/>`;
+    names.forEach((n, i) => { g = `<g ${e[n] ? `clip-path="url(#${p}c${i})"` : `mask="url(#${p}m${i})"`}>${g}</g>`; });
+    return g;
+  }).join('');
+  const lab = names.map((n, i) => `<text x="${labAt[i][0]}" y="${labAt[i][1]}" text-anchor="middle" font-size="12" font-style="italic" fill="var(--text)">${n}</text>`).join('');
+  const svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="color:var(--accent)" role="img" aria-label="Venn: ${names.join(', ')}"><defs>${defs}</defs>${regions}<rect x="3" y="3" width="${W - 6}" height="${H - 6}" fill="none" stroke="var(--text-2)" stroke-width="1"/>${names.map((_, i) => circ(i, ' fill="none" stroke="var(--text)" stroke-width="1.2"')).join('')}${lab}<text x="${W - 12}" y="17" font-size="11" fill="var(--text-2)">U</text></svg>`;
+  return `<figure style="display:inline-block;margin:4px 8px;text-align:center;vertical-align:top">${svg}${caption ? `<figcaption style="font-size:13px">${caption}</figcaption>` : ''}</figure>`;
+}

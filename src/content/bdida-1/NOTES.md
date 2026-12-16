@@ -13,7 +13,8 @@
 - Slides end with a PowerPoint template slide ("PowerPoint 2013 / עצב מצגות…"): nothing to ingest.
 - Slides end with practice ("תרגיל N", "תרגול", past exam questions "שאלה מבחינה", multiple choice), done in class and not assigned. Each also goes in as an **in-lesson exercise**: `exercises/lecture<N>.ts`, groups with `lesson` and no `homework`, `pdf` the slides, `page` the slide, `num` the slide's number. The slide's section keeps only the method (no answers) and lists them in `practice`, so the answer stays hidden until asked for. The MC answers are not on the slides: work them out and check them.
 
-`homework.md` first line: `תאריך: YYYY-MM-DD` (the Friday the lecture was given), a blank line, `נושא: …` (the table's topic column), a blank line, then the homework in the table's words. Lectures 1–5 are 2026-11-06 … 2026-12-04, weekly.
+`homework.md` first line: `תאריך: YYYY-MM-DD` (the Friday the lecture was given), a blank line, `נושא: …` (the table's topic column), a blank line, then the homework in the table's words. Lectures 1–6 are 2026-11-06 … 2026-12-11, weekly.
+- **Lecture 6 has no slides**: Gilad did not upload "הרצאה מס 6". L6 was built from a student's handwritten notes of Yafit's lecture (shared in chat, not in the repo: it holds a private photo) and the booklet pages they follow almost word for word (chapter 2, printed 91–99). So `L6.pdf` is the booklet (`CH2`) and every section `page` is its PDF page, with no `book` links. The notes stop at printed 98; L6.s9 adds printed 100–102 (claims with ↔/→ between statements about sets), which set 8 question 3 needs, marked in the lesson as from the booklet. If the slides appear later, compare them with L6 and add what they have (new sections and exercises only: ids are frozen).
 
 ## Booklets
 The textbook is רפאל ברכאן's course booklet, one PDF per chapter (Moodle "חוברת הקורס"). The homework names its exercise sets as "תרגיל מס' N – <chapter> (עמ' P)": set N starts on printed page P.
@@ -24,28 +25,33 @@ The textbook is רפאל ברכאן's course booklet, one PDF per chapter (Moodl
 | `תרגיל מס' 4/5 – תחשיב הפרדיקטים` | `פרק 1 חלק ב - מבוא ללוגיקה מתמטית - תחשיב הפרדיקטים (תשעט).pdf` (26 pages) | `exercises/set4.ts`, `set5.ts` |
 | (שיטות הוכחה, not yet assigned) | `פרק 1 חלק ג - מבוא ללוגיקה מתמטית - שיטות הוכחה.pdf` (23 pages) | — |
 | `תרגיל מס' 7 – מבוא לתורת הקבוצות` | `פרק 2 - מבוא לתורת הקבוצות.pdf` (41 pages) | `exercises/set7.ts` |
+| `תרגיל מס' 8 – מבוא לתורת הקבוצות` | same | `exercises/set8.ts` |
 
 Later chapters on Moodle (3 יחסים בינאריים, 4 אינדוקציה ורקורסיה, the induction workshop appendix) are downloaded when a lecture reaches them.
 
-**Page offsets.** Printed pages run on across the chapter PDFs: 1a printed = PDF page (1–36); 1b printed − 36 (37–62); 1c printed − 62 (63–85); 2 printed − 85 (86–126). Set 1 starts printed 13 (1a PDF 13), set 2 printed 27 (1a PDF 27), set 3 printed 36 (1a PDF 36), set 4 printed 56 (1b PDF 20), set 5 printed 61 (1b PDF 25), set 7 printed 106 (2 PDF 21). The footers' digits come out scrambled in `pdftotext` (RTL), and 1a/1c/2 have no usable text for "תרגיל"; read page numbers from the image.
+**Page offsets.** Printed pages run on across the chapter PDFs: 1a printed = PDF page (1–36); 1b printed − 36 (37–62); 1c printed − 62 (63–85); 2 printed − 85 (86–126). Set 1 starts printed 13 (1a PDF 13), set 2 printed 27 (1a PDF 27), set 3 printed 36 (1a PDF 36), set 4 printed 56 (1b PDF 20), set 5 printed 61 (1b PDF 25), set 7 printed 106 (2 PDF 21), set 8 printed 115 (2 PDF 30). Chapter 2 also has class-practice pages ("תרגול מס' 7/8", printed 103, 112): not homework. The footers' digits come out scrambled in `pdftotext` (RTL), and 1a/1c/2 have no usable text for "תרגיל"; read page numbers from the image.
 **Only what is assigned.** The table names questions and sub-parts ("1 (א'–י')", "בשאלות 1, 2, 3 … הסעיפים האי־זוגיים בלבד"): only those go in, one exercise per assigned sub-part. "כל השאלות" (set 3) means every question on the set.
 **Pages with nothing to ingest.** The booklet's explanation pages, except as `book` links from sections.
 
 ## Answers
-`data/bdida-1/exercises/answers/` holds the course's posted solutions (Moodle section "מטלות שבועיות (לא להגשה) ופתרונותיהן"): `פתרונות נבחרים לתרגיל בית מספר 1/2/3/7.pdf` (selected questions only) and `פתרון - גליון מס 4/5.pdf`. Compare answers against them in step 4 and report disagreements. Solutions to sets 8–12 and induction are also on Moodle, for later.
+`data/bdida-1/exercises/answers/` holds the course's posted solutions (Moodle section "מטלות שבועיות (לא להגשה) ופתרונותיהן"): `פתרונות נבחרים לתרגיל בית מספר 1/2/3/7.pdf` (selected questions only) and `פתרון - גליון מס 4/5.pdf`. Compare answers against them in step 4 and report disagreements. Solutions to sets 8–12 and induction are also on Moodle, for later: set 8's answers were checked by membership tables only, compare when its solution is downloaded.
 The online quizzes ("מטלה מקוונת", Moodle assign 13539…) are not homework sets and are not ingested.
 
 ## Id blocks
-Exercise set N owns its own file `exercises/set<N>.ts` and the block E(N−1)·1000+ / G(N−1)·100+: set 1 E1–E999 / G1–G99, set 2 E1000+ / G100+, set 3 E2000+ / G200+, set 4 E3000+ / G300+, set 5 E4000+ / G400+, set 7 E6000+ / G600+. The slides' practice of lecture N owns `exercises/lecture<N>.ts` and E(20000+100N)+ / G(2000+10N)+ (lecture 4: E20400+, G2040+; lecture 5: E20500+, G2050+). `exercises/index.ts` lists them. Solution ids are the exercise id plus a letter.
+Exercise set N owns its own file `exercises/set<N>.ts` and the block E(N−1)·1000+ / G(N−1)·100+: set 1 E1–E999 / G1–G99, set 2 E1000+ / G100+, set 3 E2000+ / G200+, set 4 E3000+ / G300+, set 5 E4000+ / G400+, set 7 E6000+ / G600+, set 8 E7000+ / G700+. The slides' practice of lecture N owns `exercises/lecture<N>.ts` and E(20000+100N)+ / G(2000+10N)+ (lecture 4: E20400+, G2040+; lecture 5: E20500+, G2050+; lecture 6, the in-class exercises of the notes: E20600+, G2060+). `exercises/index.ts` lists them. Solution ids are the exercise id plus a letter.
 Pushed ids are frozen: `npm run freeze-ids` after adding content; `src/content/frozen-ids.json` is edited by hand only to correct an entry's page or number.
 
 ## Help sheet
-`data/bdida-1/help sheets/דף נוסחאות.pdf` (6 pages; Moodle "דף נוסחאות (זה גם הדף המורחב)", the exam's formula sheet): logical identities, the 7 inference rules of propositional calculus, predicate-calculus identities and rules, and the later chapters. → `src/content/bdida-1/help.ts`, `H.<slug>` entries; listed in `helpPdfs` in `course.ts`. Its pages are numbered like the booklet ("13" on the first page). Ingest each part when a lesson reaches it.
+`data/bdida-1/help sheets/דף נוסחאות.pdf` (6 pages; Moodle "דף נוסחאות (זה גם הדף המורחב)", the exam's formula sheet): logical identities, the 7 inference rules of propositional calculus, predicate-calculus identities and rules, and the later chapters. Pages 4–5 are "חוקי תורת הקבוצות" 1.1–8.3 (the booklet's printed 96), ingested at lesson 6 as `H.set-<N>-<M>` (`H.set-4` for absorption); solutions cite a law by that number, as the class does ("לפי 6.3"). → `src/content/bdida-1/help.ts`, `H.<slug>` entries; listed in `helpPdfs` in `course.ts`. Its pages are numbered like the booklet ("13" on the first page). Ingest each part when a lesson reaches it.
 
 ## Techniques sheet
 None yet.
 
 ## Quirks
+- Set 8 question 1 lists its data as א–ד and asks parts I–III: "the odd parts" are I and III.
+- The set laws (L6.s7) are explained in plain words, a Venn picture per law and an example, **not proved**: the student asked for that ("לא הוכחה אלא הסבר, אפילו ויזואלי"). Proofs stay where an exercise asks for one.
+- Set theory helpers in `exercises/_shared.ts`: `setTable` (membership table 1/0, with `'tf'` columns for a mixed table) and `venn(names, region, caption, nested?)` (inline SVG for a section's HTML; captions may hold math). A half-open interval on a number line is a mark with `closed: 'from'` or `'to'`.
+- Refuting a →/↔ claim from a mixed table: a failing row is a counterexample on $U=\{1\}$ (technique `L6.row-counterexample`); this is ours, the booklet only proves.
 - The booklet and slides write T/F for truth values and ≡ for logical equivalence; keep the teacher's names for the rules (כלל הבליעה, דה־מורגן, M.P., M.T., H.S., D.S., רזולוציה).
 - "ברירת המחדל היא לנסות להפריך" (lecture 5): for a predicate-calculus claim, first try a counterexample on a small domain, and only then prove with the inference rules (booklet printed 50).
 - A group's `title` shows as plain text in the sidebar, not rendered: no `$…$` in it.
