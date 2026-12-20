@@ -3,16 +3,22 @@ import type { Course, Lesson, LessonId } from '../content/types';
 import { exercisesOf } from './course';
 import { LEGACY_COURSE, type Progress } from './progress';
 
-/** Which practice-desk columns are open; carried in the exercise URL's query as `?lesson&help`. */
-export interface Panels { lesson: boolean; help: boolean }
+/** What the practice desk's side column shows: the help sheet, the recipe, the glossary, or nothing (folded). One at a time. */
+export type Side = 'help' | 'recipe' | 'glossary' | null;
 
-export const defaultPanels: Panels = { lesson: true, help: false };
+/** Which practice-desk columns are open; carried in the exercise URL's query as `?lesson&help` or `?lesson&recipe`. */
+export interface Panels { lesson: boolean; side: Side }
+
+export const defaultPanels: Panels = { lesson: true, side: null };
 
 /** A place in the app that a URL names. */
 export type Route =
   | { type: 'lesson'; lesson: LessonId; section: string | null } // the full lesson, scrolled to a section when given
   | { type: 'exercise'; ex: string; panels: Panels }
-  | { type: 'sheet'; idea: string | null }; // the techniques sheet, scrolled to an idea when given
+  | { type: 'sheet'; idea: string | null } // the techniques sheet, scrolled to an idea when given
+  | { type: 'summary'; chapter: string | null } // the summaries, scrolled to a chapter when given
+  | { type: 'recipe'; row: string | null } // the recipe, scrolled to a row when given
+  | { type: 'glossary'; section: string | null }; // the glossary, scrolled to a section when given
 
 /*
  * Every URL names its course first; ids are unique within a course.
@@ -24,6 +30,13 @@ export type Route =
  * /mechina/extra/exercise/E12           an exercise from the "ללא שיעור" folder
  * /infi-1/sheet                         the techniques sheet ("דף טכניקות")
  * /infi-1/sheet/root-factor             the sheet, at idea I.root-factor
+ * /infi-1/summary                       the summaries ("דף סיכומים")
+ * /infi-1/summary/limit                 the summaries, at chapter limit
+ * /bdida-1/recipe                       the recipe ("מתכון")
+ * /bdida-1/recipe/laws                  the recipe, at row laws
+ * /bdida-1/lesson/7/exercise/E8001?recipe  an exercise with the recipe beside it
+ * /bdida-1/glossary                     the glossary ("מילון")
+ * /bdida-1/glossary/sets                the glossary, at section sets
  */
 const paths = {
   course: '/:course',
@@ -31,6 +44,9 @@ const paths = {
   exercise: '/:course/lesson/:n/exercise/:ex',
   extra: '/:course/extra/exercise/:ex',
   sheet: '/:course/sheet/:i?',
+  summary: '/:course/summary/:c?',
+  recipe: '/:course/recipe/:r?',
+  glossary: '/:course/glossary/:g?',
 };
 
 const sectionNumber = (id: string) => /\.s(\d+)$/.exec(id)?.[1];
@@ -77,11 +93,34 @@ export function parseRoute(course: Course, pathname: string, search = ''): Route
     return course.sheet.families.some(f => f.ideas.some(x => x.id === id)) ? { type: 'sheet', idea: id } : null;
   }
 
+  const summary = matchPath(paths.summary, pathname);
+  if (summary && summary.params.course === course.slug && course.summary) {
+    if (summary.params.c === undefined) return { type: 'summary', chapter: null };
+    const id = summary.params.c;
+    return course.summary.chapters.some(c => c.id === id) ? { type: 'summary', chapter: id } : null;
+  }
+
+  const recipe = matchPath(paths.recipe, pathname);
+  if (recipe && recipe.params.course === course.slug && course.recipe) {
+    const id = recipe.params.r;
+    if (id === undefined) return { type: 'recipe', row: null };
+    return course.recipe.stages.some(st => st.rows.some(r => r.id === id)) ? { type: 'recipe', row: id } : null;
+  }
+
+  const glossary = matchPath(paths.glossary, pathname);
+  if (glossary && glossary.params.course === course.slug && course.glossary) {
+    const id = glossary.params.g;
+    if (id === undefined) return { type: 'glossary', section: null };
+    return course.glossary.sections.some(s => s.id === id) ? { type: 'glossary', section: id } : null;
+  }
+
   const m = matchPath(paths.exercise, pathname) ?? matchPath(paths.extra, pathname);
   const ex = m?.params.course === course.slug ? m.params.ex : undefined;
   if (ex && course.groups.some(g => g.ex.some(e => e.id === ex))) {
     const q = new URLSearchParams(search);
-    return { type: 'exercise', ex, panels: { lesson: q.has('lesson'), help: q.has('help') } };
+    // a course without a recipe or a glossary has no such column: `?recipe` or `?glossary` there folds the side column
+    const side: Side = q.has('recipe') && course.recipe ? 'recipe' : q.has('glossary') && course.glossary ? 'glossary' : q.has('help') ? 'help' : null;
+    return { type: 'exercise', ex, panels: { lesson: q.has('lesson'), side } };
   }
   return null;
 }
@@ -97,10 +136,13 @@ export function formatRoute(course: Course, route: Route): string {
     return generatePath(paths.lesson, { course: c, n: String(l.n), s: route.section ? sectionNumber(route.section) ?? null : null });
   }
   if (route.type === 'sheet') return generatePath(paths.sheet, { course: c, i: route.idea ? route.idea.slice(2) : null });
+  if (route.type === 'summary') return generatePath(paths.summary, { course: c, c: route.chapter });
+  if (route.type === 'recipe') return generatePath(paths.recipe, { course: c, r: route.row });
+  if (route.type === 'glossary') return generatePath(paths.glossary, { course: c, g: route.section });
   const g = course.groups.find(x => x.ex.some(e => e.id === route.ex))!;
   const lesson = g.lesson ? course.lessons.find(x => x.id === g.lesson)! : null;
   const path = lesson ? generatePath(paths.exercise, { course: c, n: String(lesson.n), ex: route.ex }) : generatePath(paths.extra, { course: c, ex: route.ex });
-  const open = (['lesson', 'help'] as const).filter(k => route.panels[k]);
+  const open = [route.panels.lesson && 'lesson', route.panels.side].filter(Boolean);
   return open.length ? `${path}?${open.join('&')}` : path;
 }
 

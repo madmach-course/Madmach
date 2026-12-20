@@ -130,6 +130,69 @@ export interface ShortExample {
   move: string; // how the idea enters, in a line or two
 }
 
+/*
+ * The recipe ("מתכון"): how to approach a question, as a few decisions made in order (what is asked, a quick check of whether
+ * it is true, how the answer is written). A row is one decision: the shape of question it is for and what to do. A row names
+ * the lesson techniques it rests on, and an exercise whose solution cites one of them, or whose group the row names, is one it fits: the desk
+ * marks those rows beside the exercise, and each row lists its exercises. It keeps no progress, so its ids are not frozen.
+ */
+export interface Recipe {
+  title: string; // plain text
+  intro: string; // html
+  stages: RecipeStage[];
+}
+
+export interface RecipeStage {
+  id: string; // a lower-case slug
+  title: string; // plain text
+  note?: string; // html: the question this stage answers, or a rule for the whole stage
+  rows: RecipeRow[];
+}
+
+export interface RecipeRow {
+  id: string; // a lower-case slug, unique in the recipe
+  when: string; // html: the shape of question, as it is worded or as it looks
+  then: string; // html: what to do
+  /** How it is done or written, step by step. */
+  steps?: string[];
+  example?: string; // html: one short case worked through
+  pitfall?: string; // html: the one mistake it most often invites
+  /** The lesson techniques it rests on; an exercise citing any of them is one the row fits. */
+  techniques: RefId[];
+  /** Exercise groups whose question is this row's shape, whatever their solutions cite ("הוכיחו או הפריכו", multiple choice). */
+  groups?: string[];
+}
+
+/*
+ * The glossary ("מילון"): every term the course has used, in plain words, so a recipe row or a solution can be read without
+ * remembering the names. Sections group terms by world (statements, predicates, sets); a section can also hold a table (how
+ * sets translate to logic) and the help sheet's laws, shown from the help entries themselves. Each term names the lesson
+ * that introduced it, and every lesson adds at least one: the glossary grows with the course. Its ids are not frozen.
+ */
+export interface Glossary {
+  intro: string; // html
+  sections: GlossarySection[];
+}
+
+export interface GlossarySection {
+  id: string; // a lower-case slug
+  title: string; // plain text
+  intro?: string; // html
+  terms?: GlossaryTerm[]; // in lesson order
+  table?: { head: string[]; rows: string[][] }; // html cells
+  /** A help-sheet group shown as a table of its laws: only `key` until the student unfolds the rest. */
+  laws?: { group: string; key: { id: RefId; use: string }[] };
+}
+
+export interface GlossaryTerm {
+  id: string; // a lower-case slug, unique in the glossary
+  term: string; // html: the name, as the teacher says it
+  sym?: string; // html: its symbol or notation, when it has one
+  what: string; // html: what it is, in one or two sentences
+  example?: string; // html
+  lesson: LessonId; // the lesson that introduced it
+}
+
 export interface Step {
   t: string;
   refs: RefId[];
@@ -263,6 +326,70 @@ export interface Course extends CourseInfo {
   help: HelpGroup[];
   helpPdfs: string[]; // the help-sheet PDFs the entries come from
   groups: ExerciseGroup[];
+  /** The summaries ("דף סיכומים"); a course without one shows no such folder. */
+  summary?: Summary;
   /** The techniques sheet; a course without one shows no "דף טכניקות". */
   sheet?: Sheet;
+  /** The recipe; a course without one shows no "מתכון", in the sidebar or beside an exercise. */
+  recipe?: Recipe;
+  /** The glossary; a course without one shows no "מילון", in the sidebar or beside an exercise. */
+  glossary?: Glossary;
+}
+
+/*
+ * Summaries ("דף סיכומים"): a document read top to bottom, in chapters, beside the techniques sheet. The first is "לפי ההגדרה",
+ * how a proof by a definition is written. It keeps no progress, so its ids are not frozen.
+ */
+export interface Summary {
+  title: string; // plain text
+  intro: string; // html
+  chapters: SummaryChapter[];
+  /** The functions the interactive labs can show, by id; a `lab` block starts on one of them and can switch to any. */
+  labs: LimitLab[];
+}
+
+export interface SummaryChapter {
+  id: string; // a lower-case slug, the chapter's URL segment
+  title: string; // plain text: it shows in the sidebar
+  blocks: SummaryBlock[];
+}
+
+/** Boxes: `def` the definition, `tpl` how it is written in a solution, `example` a worked example, `tip` a note, `warn` a mistake to avoid. */
+export type SummaryTone = 'def' | 'tpl' | 'example' | 'tip' | 'warn';
+
+export type SummaryBlock =
+  | { kind: 'text'; html: string }
+  | { kind: 'h'; html: string } // a subheading inside the chapter
+  | { kind: 'box'; tone: SummaryTone; label: string; html: string } // label is html too
+  | { kind: 'steps'; items: string[] }
+  | { kind: 'table'; head: string[]; rows: string[][] }
+  | { kind: 'lab'; start: string }; // an interactive ε-δ drawing, starting on the lab with this id
+
+/**
+ * An interactive drawing of $\lim_{x\to a}f(x)=L$: the band $L\pm\varepsilon$, the strip $a\pm\delta$ and whether the
+ * curve leaves the box through its top or bottom. The δ is the proof's, one of its broken variants, or the student's own.
+ */
+export interface LimitLab {
+  id: string;
+  title: string; // plain text, on the lab's picker
+  fTex: string; // raw TeX of the function, without "f(x)="
+  f: (x: number) => number; // NaN where undefined
+  a: number;
+  /** The claimed limit; with `free` the student moves it, for a limit that does not exist. */
+  L: number;
+  free?: [number, number];
+  x: [number, number];
+  y: [number, number];
+  eps: [number, number, number]; // min, max, start
+  /** The δ the proof chooses, then variants that break; empty: no δ works, the student tries by hand. */
+  choices: LabChoice[];
+  /** The proof's bound $|f(x)-L|<k|x-a|$, valid while $|x-a|<r$ (Infinity: everywhere): drawn as two lines through $(a,L)$. */
+  bound?: { k: number; r: number; tex: string };
+  note: string; // html under the drawing: what to try
+}
+
+export interface LabChoice {
+  tex: string; // e.g. "\\delta=\\min\\{1,\\frac\\varepsilon{17}\\}"
+  delta: (eps: number) => number;
+  why?: string; // html: why this one breaks (variants only)
 }

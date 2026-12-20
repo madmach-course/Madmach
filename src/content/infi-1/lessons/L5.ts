@@ -338,29 +338,45 @@ export const L5: Lesson = {
     {
       id: 'L5.s12',
       page: 164,
-      title: r`המספר $e$ והלוגריתם הטבעי`,
+      title: r`$1^\infty$, המספר $e$ והלוגריתם הטבעי`,
       takeaway: r`
-        <div class="stmt"><div class="k">ביטוי בלתי מסוים</div><p>ביטוי שבנסיבות שונות מקבל ערכים שונים. למשל $1^\infty$: $\lim f=1$ ו־$\lim g=\infty$.</p></div>
-        <div class="stmt"><div class="k">המספר $e$</div><p>הגבול הבא קיים, וערכו $2.718282\ldots$. מסמנים אותו $e$ (אוילר):</p>$$\lim_{x\to\pm\infty}\left(1+\frac1x\right)^x=e,\qquad\text{ועם }h=\tfrac1x\to0:\quad\lim_{h\to0}(1+h)^{\frac1h}=e$$</div>
+        <div class="stmt"><div class="k">חזקה של פונקציות</div><p>$f(x)^{g(x)}$ מוגדרת בכל $x$ ששתי הפונקציות מוגדרות בו <b>ו־$f(x)>0$</b>: הבסיס חייב להיות חיובי.</p></div>
+        <div class="stmt"><div class="k">ביטוי בלתי מסוים: $1^\infty$</div><p>מחפשים $\lim_{x\to a}f(x)^{g(x)}$ כש־$\lim f=1$ ו־$\lim g=\infty$: הבסיס שואף ל־$1$ והמעריך ל־$\infty$. רושמים את זה בקיצור $1^\infty$.</p><p>הצורה לא קובעת את התשובה: הבסיס <b>שואף</b> ל־$1$ ואינו $1$, ולפי הקצב שבו כל אחד מהם שואף הגבול יוצא $1$, $e$, $e^2$, $\infty$ ועוד. לכן <b>אסור</b> לכתוב $1^\infty=1$. זה מה שנקרא <b>ביטוי בלתי מסוים</b>: ביטוי שבנסיבות שונות מקבל ערכים שונים. את החישוב עושים בסעיף הבא.</p></div>
+        <div class="stmt"><div class="k">המספר $e$</div><p>הדוגמה החשובה של $1^\infty$. הגבול הבא קיים, וערכו $2.718282\ldots$. מסמנים אותו $e$ (על שם אוילר):</p>$$\lim_{x\to\pm\infty}\left(1+\frac1x\right)^x=e$$<p>ובהצבה $h=\tfrac1x$, ששואפת ל־$0$ כש־$x\to\pm\infty$:</p>$$\lim_{h\to0}(1+h)^{\frac1h}=e$$</div>
         <div class="stmt"><div class="k">הלוגריתם הטבעי</div><p>$\ln x=\log_ex$. $e^x$ ו־$\ln x$ הפוכות זו לזו: $e^{\ln x}=x$ לכל $x>0$ ו־$\ln e^x=x$ לכל $x$. במעבר בסיס $\log_ax=\tfrac{\ln x}{\ln a}$.</p><p>$e>1$, ולכן $e^\infty=\infty$, $e^{-\infty}=0$, $\lim_{x\to0^+}\ln x=-\infty$, $\lim_{x\to\infty}\ln x=\infty$.</p></div>
-        <div class="stmt"><div class="k">מתי $f(x)^{g(x)}$ מוגדרת</div><p>כש־$f(x)>0$.</p></div>
       `,
       body: r`
-        <h4>דוגמאות לתחום של $f^g$</h4>
-        <p>$x^x$ ל־$x>0$, ו־$(x^2-1)^{\sqrt x}$ ל־$x>1$.</p><graph/>
-        <h4>למה $1^\infty$ בלתי מסוים</h4>
-        <p>הבסיס שואף ל־$1$ אבל הוא לא הקבוע $1$ (שאז $1^x=1$), ולכן לא ידוע מראש מה הגבול. הדוגמה החשובה היא הגבול של $e$ (אפשר להוכיח שהוא קיים): $\left(1+\tfrac1x\right)^x$ מתקרבת ל־$e$ משני הכיוונים.</p><graph/>
+        <h4>מתי $f^g$ מוגדרת: דוגמאות</h4>
+        <p>$x^x$ מוגדרת ל־$x>0$. $(x^2-1)^{\sqrt x}$: המעריך $\sqrt x$ דורש $x\ge0$, והבסיס $x^2-1>0$ דורש $x>1$ או $x<-1$. ביחד: $x>1$.</p><graph/>
+        <h4>למה $1^\infty$ אינו פשוט $1$</h4>
+        <p>אם הבסיס היה בדיוק $1$, הכול היה פשוט: $1^x=1$ לכל $x$. אבל ב־$\left(1+\tfrac1x\right)^x$ הבסיס קצת <b>יותר</b> מ־$1$, ומעלים אותו בחזקה שהולכת וגדלה. שני כוחות מושכים לכיוונים הפוכים: הבסיס מתקרב ל־$1$ (מושך את התוצאה ל־$1$), והמעריך גדל (מנפח אותה). מי מנצח? מציבים מספרים:</p>
+        <table class="signs"><tr><th>$x$</th><td>$1$</td><td>$2$</td><td>$10$</td><td>$100$</td><td>$1000$</td></tr><tr><th>$\left(1+\frac1x\right)^x$</th><td>$2$</td><td>$2.25$</td><td>$2.5937$</td><td>$2.7048$</td><td>$2.7169$</td></tr></table>
+        <p>אף אחד לא מנצח לגמרי: התוצאה לא שואפת ל־$1$ וגם לא ל־$\infty$, אלא מתייצבת על מספר באמצע, $2.718\ldots=e$.</p>
+        <p>מספיק לשנות מעט את הקצב, והגבול משתנה. כל ארבעת הגבולות הבאים הם מהצורה $1^\infty$:</p>
+        <table class="signs"><tr><th></th><th>$x=10$</th><th>$x=100$</th><th>$x=1000$</th><th>הגבול ב־$\infty$</th></tr><tr><th>$\left(1+\frac1{x^2}\right)^x$</th><td>$1.105$</td><td>$1.010$</td><td>$1.001$</td><td>$1$</td></tr><tr><th>$\left(1+\frac1x\right)^x$</th><td>$2.594$</td><td>$2.705$</td><td>$2.717$</td><td>$e$</td></tr><tr><th>$\left(1+\frac1x\right)^{2x}$</th><td>$6.73$</td><td>$7.32$</td><td>$7.38$</td><td>$e^2\approx7.39$</td></tr><tr><th>$\left(1+\frac1x\right)^{x^2}$</th><td>$13{,}780$</td><td>$1.6\cdot10^{43}$</td><td>עצום</td><td>$\infty$</td></tr></table>
+        <p>בשורה הראשונה הבסיס מתקרב ל־$1$ מהר יותר, והוא מנצח: הגבול $1$. בשתי האחרונות המעריך גדל מהר יותר מ־$x$, והתוצאה עוברת את $e$. בסעיף הבא רואים איך מחשבים כאלה: בונים בתוך הביטוי את $\left(1+\tfrac1\square\right)^\square\to e$. למשל $\left(1+\tfrac1x\right)^{2x}=\left[\left(1+\tfrac1x\right)^x\right]^2\to e^2$, ו־$\left(1+\tfrac1x\right)^{x^2}=\left[\left(1+\tfrac1x\right)^x\right]^x$ הוא בסיס ששואף ל־$e>1$ בחזקת $\infty$, ולכן $\infty$.</p><graph/>
+        <h4>המספר $e$, משני הצדדים</h4>
+        <p>אפשר להוכיח שהגבול קיים; בקורס מקבלים אותו כעובדה. $\left(1+\tfrac1x\right)^x$ מוגדרת כש־$1+\tfrac1x>0$, כלומר ל־$x>0$ או $x<-1$, וגם ב־$-\infty$ היא מתקרבת ל־$e$, הפעם מלמעלה:</p>
+        <table class="signs"><tr><th>$x$</th><td>$-2$</td><td>$-10$</td><td>$-100$</td><td>$-1000$</td></tr><tr><th>$\left(1+\frac1x\right)^x$</th><td>$4$</td><td>$2.8680$</td><td>$2.7320$</td><td>$2.7196$</td></tr></table><graph/>
+        <h4>הלוגריתם הטבעי</h4>
+        <p>$\ln$ הוא הלוגריתם לפי הבסיס $e$, כמו ש־$\log_2$ הוא לפי $2$. כמו כל זוג הפוכות, הגרף של $\ln x$ הוא השיקוף של $e^x$ בישר $y=x$: $e^x$ עוברת ב־$(0,1)$, ו־$\ln x$ ב־$(1,0)$.</p><graph/>
+        <p>במעבר בסיס כל לוגריתם נכתב בעזרת $\ln$, למשל $\log_28=\tfrac{\ln8}{\ln2}=\tfrac{3\ln2}{\ln2}=3$.</p>
         <h4>דוגמאות לרציפות והרכבה</h4>
         <p>$\lim_{x\to-1}e^{x^2+x}=e^0=1$:</p><graph/>
         <p>$\lim_{x\to2}\ln(x^3-x)=\ln6\approx1.8$:</p><graph/>
+        <h4>דוגמה: מנה של לוגריתמים באינסוף</h4>
+        <p>$\ln x\to\infty$, ולכן $\dfrac{2\ln x+1}{\ln x+3}$ היא מהצורה $\tfrac\infty\infty$. כמו בפולינומים, מחלקים מונה ומכנה ב"גדול" שבהם, כאן $\ln x$:</p>$$\lim_{x\to\infty}\frac{2\ln x+1}{\ln x+3}=\lim_{x\to\infty}\frac{2+\frac1{\ln x}}{1+\frac3{\ln x}}=\frac{2+0}{1+0}=2$$<p>$\ln x$ גדלה לאט מאוד, ולכן גם ההתקרבות ל־$2$ איטית:</p><graph/>
         <h4>דוגמה: אסימפטוטות של $f(x)=e^{\frac{x^2+1}{x^2-1}}$</h4>
         <p>מוגדרת ל־$x\ne\pm1$. ב־$1$: מימין המעריך $\to\left(\tfrac2{0^+}\right)=\infty$ ו־$f\to\infty$, משמאל $f\to e^{-\infty}=0$: $x=1$ אסימפטוטה אנכית. ב־$-1$ בדומה (מימין $0$, משמאל $\infty$): $x=-1$ אסימפטוטה אנכית. ב־$\pm\infty$ המעריך $\to1$: $y=e$ אסימפטוטה אופקית.</p><graph/>
       `,
       graphs: [
         { x: [-1, 3], y: [-0.5, 4], curves: [{ f: x => (x <= 0 ? NaN : x ** x), label: r`x^x`, at: 0.5, side: 'above' }, { f: x => (x <= 1 ? NaN : (x * x - 1) ** Math.sqrt(x)), label: r`(x^2-1)^{\sqrt x}`, at: 1.4, side: 'below', tone: 'b' }], points: [{ x: 0, y: 1, tone: 'a', open: true }, { x: 1, y: 0, tone: 'b', open: true }] },
+        { x: [0, 30], y: [0, 9], stretch: true, curves: [{ f: x => (x <= 0 ? NaN : (1 + 1 / (x * x)) ** x), label: r`\left(1+\tfrac1{x^2}\right)^x`, at: 10, side: 'above', tone: 'in' }, { f: x => (x <= 0 ? NaN : (1 + 1 / x) ** x), label: r`\left(1+\tfrac1x\right)^x`, at: 22, side: 'below' }, { f: x => (x <= 0 ? NaN : (1 + 1 / x) ** (2 * x)), label: r`\left(1+\tfrac1x\right)^{2x}`, at: 4, side: 'below', tone: 'b' }], lines: [{ y: 1, label: r`y=1`, side: 'below' }, { y: Math.E, label: r`y=e` }, { y: Math.E ** 2, label: r`y=e^2` }] },
         { x: [-12, 12], y: [0, 6], stretch: true, curves: [{ f: x => (x >= -1 && x <= 0 ? NaN : (1 + 1 / x) ** x), label: r`\left(1+\tfrac1x\right)^x`, at: 2, side: 'below' }], lines: [{ y: Math.E, label: r`y=e` }] },
+        { x: [-3, 5], y: [-3, 5], curves: [{ f: x => Math.exp(x), label: r`e^x`, at: 1.2, side: 'above', tone: 'b' }, { f: x => (x <= 0 ? NaN : Math.log(x)), label: r`\ln x`, at: 3.5, side: 'below' }, { f: x => x, label: r`y=x`, at: -2.2, side: 'below', tone: 'in' }], points: [{ x: 0, y: 1, label: r`(0,1)`, side: 'left', tone: 'b' }, { x: 1, y: 0, label: r`(1,0)`, side: 'below', tone: 'a' }] },
         { x: [-3, 2], y: [-0.5, 5], stretch: true, curves: [{ f: x => Math.exp(x * x + x), label: r`e^{x^2+x}`, at: 0.6, side: 'below' }], points: [{ x: -1, y: 1, label: r`(-1,1)`, side: 'below' }] },
         { x: [-2, 5], y: [-3, 5], stretch: true, curves: [{ f: x => (x ** 3 - x <= 0 ? NaN : Math.log(x ** 3 - x)), label: r`\ln(x^3-x)`, at: 3, side: 'below' }], points: [{ x: 2, y: Math.log(6), label: r`(2,\ln6)`, side: 'left' }], vlines: [{ x: 1, label: r`x=1` }, { x: -1, label: r`x=-1` }] },
+        { x: [0, 300], y: [0, 3], stretch: true, curves: [{ f: x => (x < 1 ? NaN : (2 * Math.log(x) + 1) / (Math.log(x) + 3)), label: r`\tfrac{2\ln x+1}{\ln x+3}`, at: 150, side: 'below' }], lines: [{ y: 2, label: r`y=2` }] },
         { x: [-4, 4], y: [-1, 7], curves: [{ f: expAsym, label: r`e^{\frac{x^2+1}{x^2-1}}`, at: 2, side: 'above' }], lines: [{ y: Math.E, label: r`y=e`, side: 'below' }], vlines: [{ x: 1, label: r`x=1` }, { x: -1, label: r`x=-1` }] },
       ],
       practice: ['E10004', 'E10005', 'E10008', 'E10009'],

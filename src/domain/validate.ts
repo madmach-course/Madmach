@@ -122,6 +122,9 @@ export function validateCourse(course: Course): string[] {
   }
 
   if (course.sheet) sheetProblems(course, problems, { math, graph, lessonExists, lessonN, seen });
+  if (course.summary) summaryProblems(course, problems, math);
+  if (course.recipe) recipeProblems(course, problems, math, new Set(course.lessons.flatMap(l => l.techniques.map(t => t.id))));
+  if (course.glossary) glossaryProblems(course, problems, math);
   return problems;
 }
 
@@ -204,4 +207,125 @@ function sheetProblems(course: Course, problems: string[], { math, graph, lesson
     }
   }
   for (const s of sols.values()) if (s.kind !== 'generic' && !(s.id in sheet.tags)) problems.push(`${s.id}: a lesson-based solution names no idea of the sheet (add it to the sheet's tags)`);
+}
+
+/** The summaries: chapters with slug ids and plain titles, math that renders, and labs that the blocks name and that make sense. */
+function summaryProblems(course: Course, problems: string[], math: Helpers['math']) {
+  const summary = course.summary!;
+  const tex = (where: string, t: string) => math(where, `$${t}$`);
+  const labs = new Set<string>();
+  for (const lab of summary.labs) {
+    const w = `lab ${lab.id}`;
+    if (labs.has(lab.id)) problems.push(`${w}: id is used more than once`);
+    labs.add(lab.id);
+    if (lab.title.includes('$')) problems.push(`${w}: the title shows as plain text, so it cannot hold math`);
+    if (!(lab.x[0] < lab.a && lab.a < lab.x[1])) problems.push(`${w}: a=${lab.a} is not inside the x window`);
+    if (!(lab.y[0] < lab.L && lab.L < lab.y[1])) problems.push(`${w}: L=${lab.L} is not inside the y window`);
+    if (!(lab.eps[0] > 0 && lab.eps[0] <= lab.eps[2] && lab.eps[2] <= lab.eps[1])) problems.push(`${w}: ε range ${lab.eps.join(', ')} is not min ≤ start ≤ max with min > 0`);
+    tex(`${w} function`, lab.fTex);
+    lab.choices.forEach((c, i) => { tex(`${w} choice ${i + 1}`, c.tex); math(`${w} choice ${i + 1} why`, c.why); if (i > 0 && !c.why) problems.push(`${w} choice ${i + 1}: a variant says why it breaks`); });
+    if (lab.bound) tex(`${w} bound`, lab.bound.tex);
+    math(`${w} note`, lab.note);
+    // the proof's δ must work: sample the punctured strip at a few ε
+    const proof = lab.choices[0];
+    if (proof && !lab.free) for (const e of [lab.eps[0], lab.eps[2], lab.eps[1]]) {
+      const d = proof.delta(e);
+      for (let i = 1; i < 400; i++) {
+        const x = lab.a - d + (2 * d * i) / 400;
+        if (Math.abs(x - lab.a) < 1e-9) continue;
+        const v = lab.f(x);
+        if (!(Math.abs(v - lab.L) < e)) { problems.push(`${w}: the proof's δ fails at ε=${e}, x=${x}`); break; }
+      }
+    }
+  }
+  if (summary.title.includes('$')) problems.push('summary: the title shows as plain text, so it cannot hold math');
+  math('summary intro', summary.intro);
+  const chapters = new Set<string>();
+  for (const c of summary.chapters) {
+    if (!/^[a-z0-9-]+$/.test(c.id)) problems.push(`chapter ${c.id}: its id is a lower-case slug`);
+    if (chapters.has(c.id)) problems.push(`chapter ${c.id}: id is used more than once`);
+    chapters.add(c.id);
+    if (c.title.includes('$')) problems.push(`chapter ${c.id}: the title shows as plain text in the sidebar, so it cannot hold math`);
+    c.blocks.forEach((b, i) => {
+      const w = `chapter ${c.id} block ${i + 1}`;
+      if (b.kind === 'text' || b.kind === 'h') math(w, b.html);
+      else if (b.kind === 'box') { math(`${w} label`, b.label); math(w, b.html); }
+      else if (b.kind === 'steps') b.items.forEach((t, k) => math(`${w} step ${k + 1}`, t));
+      else if (b.kind === 'table') {
+        b.head.forEach(t => math(`${w} head`, t));
+        b.rows.forEach((r, k) => { if (r.length !== b.head.length) problems.push(`${w} row ${k + 1}: has ${r.length} cells, the head has ${b.head.length}`); r.forEach(t => math(`${w} row ${k + 1}`, t)); });
+      } else if (!labs.has(b.start)) problems.push(`${w}: lab "${b.start}" is not among the summary's labs`);
+    });
+  }
+}
+
+/** The recipe: slug ids, plain-text titles, math that renders, and rows resting on techniques the lessons teach or naming groups that exist. */
+function recipeProblems(course: Course, problems: string[], math: Helpers['math'], techniques: Set<string>) {
+  const recipe = course.recipe!;
+  if (recipe.title.includes('$')) problems.push('recipe: the title shows as plain text, so it cannot hold math');
+  math('recipe intro', recipe.intro);
+  const stages = new Set<string>(), rows = new Set<string>(), groups = new Set(course.groups.map(g => g.id));
+  for (const st of recipe.stages) {
+    if (!/^[a-z0-9-]+$/.test(st.id)) problems.push(`recipe stage ${st.id}: its id is a lower-case slug`);
+    if (stages.has(st.id)) problems.push(`recipe stage ${st.id}: id is used more than once`);
+    stages.add(st.id);
+    if (st.title.includes('$')) problems.push(`recipe stage ${st.id}: the title shows as plain text, so it cannot hold math`);
+    math(`recipe stage ${st.id} note`, st.note);
+    if (!st.rows.length) problems.push(`recipe stage ${st.id}: has no rows`);
+    for (const r of st.rows) {
+      const w = `recipe row ${r.id}`;
+      if (!/^[a-z0-9-]+$/.test(r.id)) problems.push(`${w}: its id is a lower-case slug`);
+      if (rows.has(r.id)) problems.push(`${w}: id is used more than once`);
+      rows.add(r.id);
+      math(`${w} when`, r.when);
+      math(`${w} then`, r.then);
+      math(`${w} pitfall`, r.pitfall);
+      math(`${w} example`, r.example);
+      r.steps?.forEach((t, k) => math(`${w} step ${k + 1}`, t));
+      for (const t of r.techniques) if (!techniques.has(t)) problems.push(`${w}: technique "${t}" is not taught in any lesson`);
+      for (const g of r.groups ?? []) if (!groups.has(g)) problems.push(`${w}: exercise group "${g}" does not exist`);
+      if (!r.techniques.length && !r.groups?.length) problems.push(`${w}: names no technique and no group, so it fits no exercise`);
+    }
+  }
+}
+
+/** The glossary: slug ids, plain-text titles, math that renders, terms in lesson order from lessons that exist, at least one term from every lesson, and laws that are help-sheet entries of their group. */
+function glossaryProblems(course: Course, problems: string[], math: Helpers['math']) {
+  const glossary = course.glossary!;
+  math('glossary intro', glossary.intro);
+  const lessonN = new Map(course.lessons.map(l => [l.id as string, l.n]));
+  const sections = new Set<string>(), terms = new Set<string>(), taught = new Set<string>();
+  for (const sec of glossary.sections) {
+    const w = `glossary section ${sec.id}`;
+    if (!/^[a-z0-9-]+$/.test(sec.id)) problems.push(`${w}: its id is a lower-case slug`);
+    if (sections.has(sec.id)) problems.push(`${w}: id is used more than once`);
+    sections.add(sec.id);
+    if (sec.title.includes('$')) problems.push(`${w}: the title shows as plain text in the sidebar, so it cannot hold math`);
+    math(`${w} intro`, sec.intro);
+    if (!sec.terms?.length && !sec.table && !sec.laws) problems.push(`${w}: is empty`);
+    let last = 0;
+    for (const t of sec.terms ?? []) {
+      const tw = `glossary term ${t.id}`;
+      if (!/^[a-z0-9-]+$/.test(t.id)) problems.push(`${tw}: its id is a lower-case slug`);
+      if (terms.has(t.id)) problems.push(`${tw}: id is used more than once`);
+      terms.add(t.id);
+      const n = lessonN.get(t.lesson);
+      if (n === undefined) problems.push(`${tw}: lesson "${t.lesson}" does not exist`);
+      else { if (n < last) problems.push(`${tw}: comes after a term of lesson ${last}; a section's terms are in lesson order`); last = n; taught.add(t.lesson); }
+      math(`${tw} term`, t.term); math(`${tw} symbol`, t.sym); math(`${tw} what`, t.what); math(`${tw} example`, t.example);
+    }
+    if (sec.table) {
+      sec.table.head.forEach(h => math(`${w} table head`, h));
+      sec.table.rows.forEach((r, k) => { if (r.length !== sec.table!.head.length) problems.push(`${w} table row ${k + 1}: has ${r.length} cells, the head has ${sec.table!.head.length}`); r.forEach(c => math(`${w} table row ${k + 1}`, c)); });
+    }
+    if (sec.laws) {
+      const group = course.help.find(g => g.group === sec.laws!.group);
+      if (!group) problems.push(`${w}: help-sheet group "${sec.laws.group}" does not exist`);
+      for (const k of sec.laws.key) {
+        if (group && !group.items.some(i => i.id === k.id)) problems.push(`${w}: law "${k.id}" is not in the help-sheet group "${sec.laws.group}"`);
+        math(`${w} law ${k.id}`, k.use);
+      }
+    }
+  }
+  for (const l of course.lessons) if (!taught.has(l.id)) problems.push(`glossary: lesson ${l.n} adds no term; every lesson adds the terms it introduced`);
 }

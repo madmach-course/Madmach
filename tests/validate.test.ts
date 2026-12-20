@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import type { Idea, Sheet } from '../src/content/types';
+import type { Glossary, Idea, LimitLab, Recipe, Sheet, Summary } from '../src/content/types';
 import { validateCourse } from '../src/domain/validate';
 import { fixture } from './fixture';
 import { courses } from '../src/content';
@@ -39,6 +39,87 @@ describe('validateCourse', () => {
     expect(problems).toHaveLength(1);
     expect(problems[0]).toContain('E1.a');
     expect(problems[0]).toContain('L1.nope');
+  });
+
+  describe('the summaries', () => {
+    const lab = (change: Partial<LimitLab> = {}): LimitLab => ({
+      id: 'sq', title: 'ריבוע', fTex: 'x^2', f: x => x * x, a: 3, L: 9, x: [0, 5], y: [-1, 20], eps: [0.5, 10, 2],
+      choices: [{ tex: '\\delta=\\min\\{1,\\frac\\varepsilon7\\}', delta: e => Math.min(1, e / 7) }], note: '', ...change,
+    });
+    const withSummary = (change: Partial<Summary> = {}) => {
+      const c = fixture();
+      c.summary = { title: 'לפי ההגדרה', intro: '$x$', labs: [lab()], chapters: [{ id: 'limit', title: 'גבול', blocks: [{ kind: 'text', html: '$a$' }, { kind: 'lab', start: 'sq' }] }], ...change };
+      return c;
+    };
+
+    test('well-formed summaries have no problems', () => {
+      expect(validateCourse(withSummary())).toEqual([]);
+    });
+
+    test('reports math that does not render, a lab no block can find, and a chapter title with math', () => {
+      const problems = validateCourse(withSummary({ chapters: [{ id: 'limit', title: 'גבול $x$', blocks: [{ kind: 'text', html: '$\\frac{$' }, { kind: 'lab', start: 'nope' }] }] }));
+      expect(problems.some(p => p.includes('math does not render'))).toBe(true);
+      expect(problems.some(p => p.includes('lab "nope"'))).toBe(true);
+      expect(problems.some(p => p.includes('plain text in the sidebar'))).toBe(true);
+    });
+
+    test("reports a proof's δ that does not work, and a broken variant that does not say why", () => {
+      const problems = validateCourse(withSummary({ labs: [lab({ choices: [{ tex: '\\delta=\\varepsilon', delta: e => e }, { tex: '\\delta=1', delta: () => 1 }] })] }));
+      expect(problems.some(p => p.includes("the proof's δ fails"))).toBe(true);
+      expect(problems.some(p => p.includes('says why it breaks'))).toBe(true);
+    });
+  });
+
+  describe('the glossary', () => {
+    const withGlossary = (change: Partial<Glossary> = {}) => ({
+      ...fixture(),
+      glossary: { intro: '', sections: [{ id: 'all', title: 'הכול', terms: [
+        { id: 'flip', term: 'היפוך', sym: '$a>b$', what: 'w', lesson: 'L1' },
+        { id: 'domain', term: 'תחום', what: 'w', lesson: 'L2' },
+      ], laws: { group: 'algebra', key: [{ id: 'H.quad', use: 'u' }] } }], ...change } satisfies Glossary,
+    });
+
+    test('a well-formed glossary has no problems', () => {
+      expect(validateCourse(withGlossary())).toEqual([]);
+    });
+
+    test('reports a lesson with no term, terms out of lesson order, an unknown lesson or law, and a repeated id', () => {
+      const problems = validateCourse(withGlossary({ sections: [{ id: 'all', title: 'הכול', terms: [
+        { id: 'domain', term: 't', what: 'w', lesson: 'L2' },
+        { id: 'domain', term: 't', what: 'w', lesson: 'L1' },
+        { id: 'late', term: 't', what: 'w', lesson: 'L9' },
+      ], laws: { group: 'nope', key: [{ id: 'H.quad', use: 'u' }] } }] }));
+      expect(problems.some(p => p.includes('a section\'s terms are in lesson order'))).toBe(true);
+      expect(problems.some(p => p.includes('glossary term domain: id is used more than once'))).toBe(true);
+      expect(problems.some(p => p.includes('lesson "L9" does not exist'))).toBe(true);
+      expect(problems.some(p => p.includes('help-sheet group "nope" does not exist'))).toBe(true);
+      const quiet = validateCourse(withGlossary({ sections: [{ id: 'all', title: 'הכול', terms: [{ id: 'flip', term: 't', what: 'w', lesson: 'L1' }] }] }));
+      expect(quiet).toContain('glossary: lesson 2 adds no term; every lesson adds the terms it introduced');
+    });
+  });
+
+  describe('the recipe', () => {
+    const withRecipe = (change: Partial<Recipe> = {}) => ({
+      ...fixture(),
+      recipe: { title: 'איך ניגשים', intro: '<p>$x$</p>', stages: [{ id: 'ask', title: 'מה מבקשים', rows: [{ id: 'laws', when: '$A=B$', then: 't', techniques: ['L1.flip'], groups: ['G1'] }] }], ...change } satisfies Recipe,
+    });
+
+    test('a well-formed recipe has no problems', () => {
+      expect(validateCourse(withRecipe())).toEqual([]);
+    });
+
+    test('reports a row on a technique or group that does not exist, a row that fits nothing, a repeated id and math that does not render', () => {
+      const problems = validateCourse(withRecipe({ stages: [{ id: 'ask', title: 'מה $x$', rows: [
+        { id: 'laws', when: '$\\frac{$', then: 't', techniques: ['L9.nope'], groups: ['G99'] },
+        { id: 'laws', when: 'w', then: 't', techniques: [] },
+      ] }] }));
+      expect(problems.some(p => p.includes('"L9.nope" is not taught'))).toBe(true);
+      expect(problems.some(p => p.includes('"G99" does not exist'))).toBe(true);
+      expect(problems.some(p => p.includes('fits no exercise'))).toBe(true);
+      expect(problems.some(p => p.includes('recipe row laws: id is used more than once'))).toBe(true);
+      expect(problems.some(p => p.includes('math does not render'))).toBe(true);
+      expect(problems.some(p => p.includes('recipe stage ask: the title shows as plain text'))).toBe(true);
+    });
   });
 
   describe('the techniques sheet', () => {

@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
-import { courseProgress, defaultSolution, exercisesOf, firstOpenExercise, homeworkProgress, latestHomework, lessonProgress, overdueHomework, sectionProgress, unreadCount, windowAround } from '../src/domain/course';
+import { courseProgress, defaultSolution, exercisesForRow, exercisesOf, firstOpenExercise, homeworkProgress, latestHomework, lessonProgress, overdueHomework, recipeRowsFor, sectionProgress, unreadCount, windowAround } from '../src/domain/course';
+import type { RecipeRow } from '../src/content/types';
 import { emptyProgress } from '../src/domain/progress';
 import { fixture } from './fixture';
 
@@ -119,5 +120,23 @@ describe('homework on the cards', () => {
     expect(overdueHomework(c, emptyProgress(), wed).map(h => h.lesson.id)).toEqual(['L1']);
     expect(overdueHomework(c, emptyProgress(), new Date(2026, 9, 17, 23, 59)).map(h => h.lesson.id)).toEqual(['L1']); // Saturday before: L2 is in the future
     expect(overdueHomework(c, emptyProgress(), new Date(2026, 9, 25, 0, 0)).map(h => h.lesson.id)).toEqual(['L1', 'L2']); // next Sunday: last week's L2 is due
+  });
+});
+
+describe('the recipe rows an exercise fits', () => {
+  const row = (id: string, techniques: string[], groups?: string[]): RecipeRow => ({ id, when: 'w', then: 't', techniques, ...(groups ? { groups } : {}) });
+  const withRows = (...rows: RecipeRow[]) => ({ ...fixture(), recipe: { title: 'r', intro: '', stages: [{ id: 's', title: 's', rows }] } });
+
+  test('a row fits an exercise whose solution cites one of its techniques, or whose group it names', () => {
+    const c = withRows(row('cited', ['L1.flip']), row('named', [], ['G1']), row('neither', ['L2.domain']));
+    const e1 = c.groups[0].ex[0];
+    expect(recipeRowsFor(c, e1)).toEqual(['cited', 'named']);
+    expect(exercisesForRow(c, c.recipe.stages[0].rows[1]).map(e => e.id)).toEqual(c.groups.filter(g => g.id === 'G1').flatMap(g => g.ex.map(e => e.id)));
+    expect(exercisesForRow(c, c.recipe.stages[0].rows[2])).toEqual([]);
+  });
+
+  test('a course without a recipe fits no rows', () => {
+    const c = fixture();
+    expect(recipeRowsFor(c, c.groups[0].ex[0])).toEqual([]);
   });
 });

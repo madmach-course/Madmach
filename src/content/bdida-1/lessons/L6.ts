@@ -30,10 +30,10 @@ export const L6: Lesson = {
       page: 6,
       title: r`ארבע הפעולות: איחוד, חיתוך, הפרש, הפרש סימטרי`,
       takeaway: r`
-        <div class="stmt"><div class="k">איחוד</div><p>$A\cup B=\{x\mid x\in A\lor x\in B\}$: מה שנמצא <b>באחת לפחות</b>.</p></div>
-        <div class="stmt"><div class="k">חיתוך</div><p>$A\cap B=\{x\mid x\in A\land x\in B\}$: מה שנמצא <b>בשתיהן</b>. כש־$A\cap B=\varnothing$ הקבוצות נקראות <b>זרות</b>.</p></div>
-        <div class="stmt"><div class="k">הפרש</div><p>$A\setminus B=\{x\mid x\in A\land x\notin B\}$: מה שב־$A$ <b>ואינו</b> ב־$B$ ("$A$ פחות $B$"). הסדר משנה: $A\setminus B\ne B\setminus A$ בדרך כלל.</p></div>
-        <div class="stmt"><div class="k">הפרש סימטרי</div><p>$A\Delta B=\{x\mid x\in A\oplus x\in B\}$: מה שנמצא <b>באחת בדיוק</b>. ומתקיים $A\Delta B=(A\cup B)\setminus(A\cap B)=(A\setminus B)\cup(B\setminus A)$.</p></div>
+        <div class="stmt"><div class="k">איחוד</div><p>$A\cup B=\{x:x\in A\lor x\in B\}$: מה שנמצא <b>באחת לפחות</b>.</p></div>
+        <div class="stmt"><div class="k">חיתוך</div><p>$A\cap B=\{x:x\in A\land x\in B\}$: מה שנמצא <b>בשתיהן</b>. כש־$A\cap B=\varnothing$ הקבוצות נקראות <b>זרות</b>.</p></div>
+        <div class="stmt"><div class="k">הפרש</div><p>$A\setminus B=\{x:x\in A\land x\notin B\}$: מה שב־$A$ <b>ואינו</b> ב־$B$ ("$A$ פחות $B$"). הסדר משנה: $A\setminus B\ne B\setminus A$ בדרך כלל.</p></div>
+        <div class="stmt"><div class="k">הפרש סימטרי</div><p>$A\Delta B=\{x:x\in A\oplus x\in B\}$: מה שנמצא <b>באחת בדיוק</b>. ומתקיים $A\Delta B=(A\cup B)\setminus(A\cap B)=(A\setminus B)\cup(B\setminus A)$.</p></div>
         <div class="stmt"><div class="k">הקשר ללוגיקה</div><p>כל פעולה היא קשר לוגי על "$x\in A$" ו־"$x\in B$": $\cup$ הוא $\lor$, $\cap$ הוא $\land$, $\setminus$ הוא "וגם לא", $\Delta$ הוא $\oplus$.</p></div>
       `,
       body: r`
@@ -91,7 +91,7 @@ export const L6: Lesson = {
       title: r`הקבוצה האוניברסלית והמשלים`,
       takeaway: r`
         <div class="stmt"><div class="k">הקבוצה האוניברסלית $U$</div><p>כשכל הקבוצות בדיון חלקיות לקבוצה נתונה אחת, היא נקראת <b>הקבוצה האוניברסלית</b> ומסמנים אותה $U$. היא נקבעת לפי ההקשר.</p></div>
-        <div class="stmt"><div class="k">המשלים</div><p>תהי $A\subseteq U$. <b>המשלים של $A$</b> (ביחס ל־$U$) הוא אוסף כל איברי $U$ שאינם ב־$A$:</p><p>$$A^c=\overline{A}=\{x\mid x\notin A\}=\{x\mid x\in U\land x\notin A\}=U\setminus A$$</p><p>בטבלה: $\overline{A}$ הוא 1 בדיוק כש־$A$ הוא 0.</p></div>
+        <div class="stmt"><div class="k">המשלים</div><p>תהי $A\subseteq U$. <b>המשלים של $A$</b> (ביחס ל־$U$) הוא אוסף כל איברי $U$ שאינם ב־$A$:</p><p>$$A^c=\overline{A}=\{x:x\notin A\}=\{x:x\in U\land x\notin A\}=U\setminus A$$</p><p>בטבלה: $\overline{A}$ הוא 1 בדיוק כש־$A$ הוא 0.</p></div>
         <div class="stmt"><div class="k">המשלים תלוי ב־$U$</div><p>אותה $A$ עם $U$ אחרת נותנת משלים אחר. לכן כותבים את המשלים <b>מתוך</b> $U$.</p></div>
         <div class="stmt"><div class="k">אין סדר קדימות</div><p>בין פעולות על קבוצות לא נהוג להגדיר סדר קדימות: מקפידים על סוגריים.</p></div>
       `,

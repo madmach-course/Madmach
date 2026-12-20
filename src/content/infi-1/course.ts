@@ -7,6 +7,7 @@ import { L5 } from './lessons/L5';
 import { L6 } from './lessons/L6';
 import { groups } from './exercises';
 import { sheet } from './sheet';
+import { summary } from './summary';
 
 /** חשבון אינפיניטסימלי 1 (612104). Material goes in data/infi-1/ and is ingested with `/add-lesson infi-1`. */
 export const infi1: Course = {
@@ -17,5 +18,6 @@ export const infi1: Course = {
   help: [],
   helpPdfs: [],
   groups,
+  summary,
   sheet,
 };

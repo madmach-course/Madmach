@@ -1,4 +1,4 @@
-import type { Course, Exercise, Lesson, LessonId, Solution } from '../content/types';
+import type { Course, Exercise, Lesson, LessonId, RecipeRow, Solution } from '../content/types';
 import type { Progress } from './progress';
 import { toDay, weekStart } from './week';
 
@@ -87,4 +87,26 @@ export function overdueHomework(course: Course, progress: Progress, today = new 
     .reverse()
     .map(l => homeworkOf(course, progress, l))
     .filter(h => h.done < h.total);
+}
+
+/** The references an exercise's solutions cite, across all of its solutions. */
+const citedBy = (ex: Exercise) => new Set(ex.sols.flatMap(s => s.steps.flatMap(st => st.refs)));
+
+/** Whether a recipe row fits an exercise: the row names the exercise's group, or one of its solutions cites a technique the row rests on. */
+function fits(row: RecipeRow, group: string, cited: Set<string>): boolean {
+  return !!row.groups?.includes(group) || row.techniques.some(t => cited.has(t));
+}
+
+const groupIdOf = (course: Course, ex: Exercise) => course.groups.find(g => g.ex.includes(ex))!.id;
+
+/** The ids of the recipe's rows that fit an exercise, in the recipe's order; empty when the course has no recipe. */
+export function recipeRowsFor(course: Course, ex: Exercise): string[] {
+  const cited = citedBy(ex), group = groupIdOf(course, ex);
+  return (course.recipe?.stages ?? []).flatMap(st => st.rows).filter(r => fits(r, group, cited)).map(r => r.id);
+}
+
+/** The exercises a recipe row fits, in path order: each lesson's, then the "ללא שיעור" folder's. */
+export function exercisesForRow(course: Course, row: RecipeRow): Exercise[] {
+  return [...course.lessons.map(l => l.id), null].flatMap(l => course.groups.filter(g => g.lesson === l))
+    .flatMap(g => g.ex.filter(e => fits(row, g.id, citedBy(e))));
 }

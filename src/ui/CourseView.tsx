@@ -9,6 +9,9 @@ import { EmptyCourse } from './EmptyCourse';
 import { SidebarIcon } from './Icons';
 import { LessonView } from './LessonView';
 import { SheetView } from './SheetView';
+import { SummaryView } from './SummaryView';
+import { RecipeView } from './RecipeView';
+import { GlossaryView } from './GlossaryView';
 import { Popover } from './Popover';
 import { Sidebar } from './Sidebar';
 import type { SolutionUI } from './SolutionView';
@@ -60,16 +63,19 @@ export function CourseView({ course, route }: Props) {
   const openLesson = (id: LessonId) => go({ type: 'lesson', lesson: id, section: null });
   const openSection = (id: LessonId, section: string) => { go({ type: 'lesson', lesson: id, section }); setJump(j => j + 1); };
   const openIdea = (id: string | null) => { go({ type: 'sheet', idea: id }); setJump(j => j + 1); };
+  const openChapter = (id: string | null) => { go({ type: 'summary', chapter: id }); setJump(j => j + 1); };
+  const openRecipe = (row: string | null) => { go({ type: 'recipe', row }); setJump(j => j + 1); };
+  const openGlossary = (section: string | null) => { go({ type: 'glossary', section }); setJump(j => j + 1); };
   const openGroup = (g: ExerciseGroup) => openExercise(firstOpenExercise(g.ex, progress).id);
   const setPanels = (change: Partial<Panels>) => { if (route.type === 'exercise') go({ ...route, panels: { ...route.panels, ...change } }); };
   // a solution's reference opens where it lives: a technique of the lesson being read is flashed in place; anything else opens the exercise on the desk with the column that holds it
   const goRef = (exId: string, id: string) => {
     const r = refs.get(id)!, tech = r.kind === 'technique';
     if (route.type === 'lesson' && tech && r.lesson!.id === route.lesson) { flash(`dl-tech-${id}`); return; }
-    const panels = route.type === 'exercise' ? route.panels : lastPanels.current, open = tech ? panels.lesson : panels.help;
+    const panels = route.type === 'exercise' ? route.panels : lastPanels.current, open = tech ? panels.lesson : panels.side === 'help';
     if (tech) setCol({ ex: exId, lesson: r.lesson!.id });
     setPendingFlash({ id: tech ? `d-tech-${id}` : `d-help-${id}`, delay: (open && route.type === 'exercise') || reduceMotion() ? 0 : 400 });
-    const change = tech ? { lesson: true } : { help: true };
+    const change: Partial<Panels> = tech ? { lesson: true } : { side: 'help' };
     if (route.type === 'exercise') setPanels(change); else openExercise(exId, { ...panels, ...change });
   };
 
@@ -93,9 +99,16 @@ export function CourseView({ course, route }: Props) {
 
   return (
     <div className={`D ${side ? '' : 'noside'}`} dir={course.lang === 'en' ? 'ltr' : undefined}>
-      <Sidebar course={course} route={route} progress={progress} onSection={openSection} onGroup={openGroup} onFold={id => toggle('folded', id)} onIdea={openIdea} />
+      <Sidebar course={course} route={route} progress={progress} onSection={openSection} onGroup={openGroup} onFold={id => toggle('folded', id)} onIdea={openIdea} onChapter={openChapter} onRecipe={openRecipe} onGlossary={openGlossary} />
       <main className="d-main">
-        {route.type === 'sheet' ? (
+        {route.type === 'glossary' ? (
+          <GlossaryView course={course} section={route.section} jump={jump} sideToggle={sideToggle} progress={progress} onSection={openGlossary} />
+        ) : route.type === 'recipe' ? (
+          <RecipeView course={course} row={route.row} jump={jump} sideToggle={sideToggle} progress={progress} onRow={openRecipe}
+            onExercise={id => openExercise(id, { lesson: false, side: 'recipe' })} />
+        ) : route.type === 'summary' ? (
+          <SummaryView course={course} chapter={route.chapter} jump={jump} sideToggle={sideToggle} progress={progress} onChapter={openChapter} />
+        ) : route.type === 'sheet' ? (
           <SheetView course={course} idea={route.idea} jump={jump} sideToggle={sideToggle} progress={progress} onIdea={openIdea} onExercise={openExercise} />
         ) : route.type === 'lesson' ? (
           <LessonView lesson={lessonById.get(route.lesson)!} section={route.section} jump={jump} sideToggle={sideToggle} progress={progress} popped={popped}
@@ -106,14 +119,16 @@ export function CourseView({ course, route }: Props) {
             course={course}
             ex={exerciseById.get(route.ex)!}
             col={col?.ex === route.ex ? col.lesson : groupOf.get(route.ex)!.lesson}
-            lessonOpen={route.panels.lesson} help={route.panels.help} progress={progress} popped={popped} sol={sol} setSol={setSol}
+            lessonOpen={route.panels.lesson} side={route.panels.side} progress={progress} popped={popped} sol={sol} setSol={setSol}
             sideToggle={sideToggle}
             onGo={openExercise}
             onFullLesson={id => { const s = lessonById.get(id)!.sections.find(x => x.practice?.includes(route.ex)); if (s) openSection(id, s.id); else openLesson(id); }}
             onToggleDone={toggleDone}
             onToggleSection={toggleSection}
             onLessonOpen={lesson => setPanels({ lesson })}
-            onHelp={help => setPanels({ help })}
+            onSide={side => setPanels(side === 'recipe' || side === 'glossary' ? { side, lesson: false } : { side })} // the recipe and the glossary take the lesson's room
+            onRecipe={() => openRecipe(null)}
+            onGlossary={() => openGlossary(null)}
             onMode={onMode}
             onRead={onRead}
             onRef={id => goRef(route.ex, id)}

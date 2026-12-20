@@ -5,7 +5,7 @@ import { homeworkProgress, lessonProgress, sectionProgress, unreadCount, unreadI
 import type { Progress } from '../domain/progress';
 import type { Route } from '../domain/route';
 import { Html } from './Html';
-import { BookIcon, CheckIcon, ChevronIcon, FolderIcon, HomeIcon, ListIcon, MoonIcon, PencilIcon, Ring, SunIcon } from './Icons';
+import { BookIcon, CheckIcon, ChevronIcon, FolderIcon, HomeIcon, ListIcon, MoonIcon, PencilIcon, RecipeIcon, Ring, SunIcon } from './Icons';
 import { lessonN, lookups } from './index';
 import { useTheme } from './useTheme';
 
@@ -17,6 +17,9 @@ interface Props {
   onGroup: (g: ExerciseGroup) => void;
   onFold: (id: LessonId) => void;
   onIdea: (id: string | null) => void;
+  onChapter: (id: string | null) => void;
+  onRecipe: (row: string | null) => void;
+  onGlossary: (section: string | null) => void;
 }
 
 function Row({ on, icon, label, count, dot, tag, onClick }: { on: boolean; icon: ReactNode; label: ReactNode; count?: string; dot?: boolean; tag?: string; onClick: () => void }) {
@@ -40,8 +43,8 @@ function Folder({ icon, label, count, title, open, holdsRoute, dot, onToggle, ch
   );
 }
 
-/** The learning path: the techniques sheet when the course has one (its map, then a folder per family of ideas), then each lesson as a header with two folders, its sections and its exercise groups, then the "ללא שיעור" folder. A lesson folds to its header from the header. */
-export function Sidebar({ course, route, progress, onSection, onGroup, onFold, onIdea }: Props) {
+/** The learning path: the recipe, the glossary, the summaries and the techniques sheet when the course has them (its map, then a folder per family of ideas), then each lesson as a header with two folders, its sections and its exercise groups, then the "ללא שיעור" folder. A lesson folds to its header from the header. */
+export function Sidebar({ course, route, progress, onSection, onGroup, onFold, onIdea, onChapter, onRecipe, onGlossary }: Props) {
   const { groupOf } = lookups(course);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const count = (g: ExerciseGroup) => `${g.ex.filter(e => progress.done[e.id]).length}/${g.ex.length}`;
@@ -84,6 +87,37 @@ export function Sidebar({ course, route, progress, onSection, onGroup, onFold, o
         <div className="a-app">{course.title}</div>
         {course.code && <div className="a-sub">{course.code}</div>}
       </div>
+      {course.recipe && (
+        <div className="a-book">
+          <Row on={route.type === 'recipe'} icon={<RecipeIcon />} label="מתכון: איך ניגשים לתרגיל" count={String(course.recipe.stages.reduce((n, st) => n + st.rows.length, 0))} onClick={() => onRecipe(null)} />
+        </div>
+      )}
+      {course.glossary && (() => {
+        const { sections } = course.glossary;
+        const current = route.type === 'glossary' ? route.section : undefined; // null: the top
+        const terms = sections.reduce((n, s) => n + (s.terms?.length ?? 0), 0);
+        return (
+          <div className="a-book">
+            <Folder icon={<BookIcon />} label="מילון מושגים" count={String(terms)} open={open.glossary} holdsRoute={route.type === 'glossary'} onToggle={v => setOpen({ ...open, glossary: v })}>
+              <Row on={current === null} icon={null} label="הכול" onClick={() => onGlossary(null)} />
+              {sections.map(s => <Row key={s.id} on={current === s.id} icon={null} label={s.title} count={s.terms ? String(s.terms.length) : undefined} onClick={() => onGlossary(s.id)} />)}
+            </Folder>
+          </div>
+        );
+      })()}
+      {course.summary && (() => {
+        const { title, chapters } = course.summary;
+        const current = route.type === 'summary' ? route.chapter : undefined; // null: the top
+        return (
+          <div className="a-book">
+            <Folder icon={<BookIcon />} label="דף סיכומים" count="1" open={open.summary} holdsRoute={route.type === 'summary'} onToggle={v => setOpen({ ...open, summary: v })}>
+              <Folder icon={null} label={title} count={String(chapters.length)} open={open['summary:main']} holdsRoute={current !== undefined} onToggle={v => setOpen({ ...open, 'summary:main': v })}>
+                {chapters.map(c => <Row key={c.id} on={current === c.id} icon={null} label={c.title} onClick={() => onChapter(c.id)} />)}
+              </Folder>
+            </Folder>
+          </div>
+        );
+      })()}
       {course.sheet && (() => {
         const { map, families } = course.sheet;
         const current = route.type === 'sheet' ? route.idea : undefined; // null: the map

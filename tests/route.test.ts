@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'vitest';
 import { emptyProgress } from '../src/domain/progress';
 import { courseUrl, formatRoute, landingRoute, parsePlace, parseRoute, sectionAfter, type Route } from '../src/domain/route';
-import type { Sheet } from '../src/content/types';
+import type { Glossary, Recipe, Sheet, Summary } from '../src/content/types';
 import { fixture } from './fixture';
 
-const panels = { lesson: true, help: false };
+const panels = { lesson: true, side: null };
 
 describe('URL ↔ route', () => {
   test('the course segment comes first; anything the course does not name is not found', () => {
@@ -26,9 +26,9 @@ describe('URL ↔ route', () => {
 
   test('an exercise URL carries the open desk panels in its query', () => {
     const c = fixture();
-    expect(parseRoute(c, '/test/lesson/1/exercise/E1')).toEqual({ type: 'exercise', ex: 'E1', panels: { lesson: false, help: false } });
-    expect(parseRoute(c, '/test/lesson/1/exercise/E1', '?lesson&help')).toEqual({ type: 'exercise', ex: 'E1', panels: { lesson: true, help: true } });
-    expect(parseRoute(c, '/test/extra/exercise/E2', '?help')).toEqual({ type: 'exercise', ex: 'E2', panels: { lesson: false, help: true } });
+    expect(parseRoute(c, '/test/lesson/1/exercise/E1')).toEqual({ type: 'exercise', ex: 'E1', panels: { lesson: false, side: null } });
+    expect(parseRoute(c, '/test/lesson/1/exercise/E1', '?lesson&help')).toEqual({ type: 'exercise', ex: 'E1', panels: { lesson: true, side: 'help' } });
+    expect(parseRoute(c, '/test/extra/exercise/E2', '?help')).toEqual({ type: 'exercise', ex: 'E2', panels: { lesson: false, side: 'help' } });
   });
 
   test('the exercise decides, not the lesson segment, so a moved exercise keeps its old links', () => {
@@ -44,8 +44,8 @@ describe('URL ↔ route', () => {
       [{ type: 'lesson', lesson: 'L1', section: null }, '/test/lesson/1/content'],
       [{ type: 'lesson', lesson: 'L2', section: 'L2.s1' }, '/test/lesson/2/content/1'],
       [{ type: 'exercise', ex: 'E1', panels }, '/test/lesson/1/exercise/E1?lesson'],
-      [{ type: 'exercise', ex: 'E1', panels: { lesson: true, help: true } }, '/test/lesson/1/exercise/E1?lesson&help'],
-      [{ type: 'exercise', ex: 'E2', panels: { lesson: false, help: false } }, '/test/extra/exercise/E2'],
+      [{ type: 'exercise', ex: 'E1', panels: { lesson: true, side: 'help' } }, '/test/lesson/1/exercise/E1?lesson&help'],
+      [{ type: 'exercise', ex: 'E2', panels: { lesson: false, side: null } }, '/test/extra/exercise/E2'],
     ];
     for (const [route, url] of routes) {
       expect(formatRoute(c, route)).toBe(url);
@@ -77,6 +77,75 @@ describe('the techniques booklet', () => {
   test('an unknown idea, or a course without a sheet, is not found', () => {
     expect(parseRoute({ ...fixture(), sheet }, '/test/sheet/nope')).toBeNull();
     expect(parseRoute(fixture(), '/test/sheet')).toBeNull();
+  });
+});
+
+describe('the summaries', () => {
+  const summary: Summary = { title: 'לפי ההגדרה', intro: '', labs: [], chapters: [{ id: 'limit', title: 'גבול', blocks: [] }] };
+
+  test('a course with summaries has /summary and /summary/<chapter>, and formatting round-trips', () => {
+    const c = { ...fixture(), summary };
+    const routes: [Route, string][] = [
+      [{ type: 'summary', chapter: null }, '/test/summary'],
+      [{ type: 'summary', chapter: 'limit' }, '/test/summary/limit'],
+    ];
+    for (const [route, url] of routes) {
+      expect(formatRoute(c, route)).toBe(url);
+      expect(parseRoute(c, url)).toEqual(route);
+    }
+  });
+
+  test('an unknown chapter, or a course without summaries, is not found', () => {
+    expect(parseRoute({ ...fixture(), summary }, '/test/summary/nope')).toBeNull();
+    expect(parseRoute(fixture(), '/test/summary')).toBeNull();
+  });
+});
+
+describe('the recipe', () => {
+  const recipe: Recipe = { title: 'איך ניגשים', intro: '', stages: [{ id: 'ask', title: 'מה מבקשים', rows: [{ id: 'laws', when: 'w', then: 't', techniques: ['L1.flip'] }] }] };
+
+  test('a course with a recipe has /recipe and /recipe/<row>, and formatting round-trips', () => {
+    const c = { ...fixture(), recipe };
+    const routes: [Route, string][] = [
+      [{ type: 'recipe', row: null }, '/test/recipe'],
+      [{ type: 'recipe', row: 'laws' }, '/test/recipe/laws'],
+      [{ type: 'exercise', ex: 'E1', panels: { lesson: true, side: 'recipe' } }, '/test/lesson/1/exercise/E1?lesson&recipe'],
+    ];
+    for (const [route, url] of routes) {
+      expect(formatRoute(c, route)).toBe(url);
+      const [pathname, search = ''] = url.split('?');
+      expect(parseRoute(c, pathname, search)).toEqual(route);
+    }
+  });
+
+  test('an unknown row, or a course without a recipe, is not found; ?recipe there folds the side column', () => {
+    expect(parseRoute({ ...fixture(), recipe }, '/test/recipe/nope')).toBeNull();
+    expect(parseRoute(fixture(), '/test/recipe')).toBeNull();
+    expect(parseRoute(fixture(), '/test/lesson/1/exercise/E1', '?recipe')).toEqual({ type: 'exercise', ex: 'E1', panels: { lesson: false, side: null } });
+  });
+});
+
+describe('the glossary', () => {
+  const glossary: Glossary = { intro: '', sections: [{ id: 'sets', title: 'קבוצות', terms: [{ id: 'union', term: 'איחוד', what: 'w', lesson: 'L1' }] }] };
+
+  test('a course with a glossary has /glossary and /glossary/<section>, and ?glossary beside an exercise', () => {
+    const c = { ...fixture(), glossary };
+    const routes: [Route, string][] = [
+      [{ type: 'glossary', section: null }, '/test/glossary'],
+      [{ type: 'glossary', section: 'sets' }, '/test/glossary/sets'],
+      [{ type: 'exercise', ex: 'E1', panels: { lesson: false, side: 'glossary' } }, '/test/lesson/1/exercise/E1?glossary'],
+    ];
+    for (const [route, url] of routes) {
+      expect(formatRoute(c, route)).toBe(url);
+      const [pathname, search = ''] = url.split('?');
+      expect(parseRoute(c, pathname, search)).toEqual(route);
+    }
+  });
+
+  test('an unknown section, or a course without a glossary, is not found', () => {
+    expect(parseRoute({ ...fixture(), glossary }, '/test/glossary/nope')).toBeNull();
+    expect(parseRoute(fixture(), '/test/glossary')).toBeNull();
+    expect(parseRoute(fixture(), '/test/lesson/1/exercise/E1', '?glossary')).toMatchObject({ panels: { side: null } });
   });
 });
 

@@ -1,14 +1,17 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Course, Exercise, LessonId } from '../content/types';
-import { exercisesOf, unreadIn, windowAround } from '../domain/course';
+import { exercisesOf, recipeRowsFor, unreadIn, windowAround } from '../domain/course';
 import { plainText } from '../domain/math';
 import type { Progress } from '../domain/progress';
+import type { Side } from '../domain/route';
 import { Graph } from './Graph';
 import { HelpList } from './HelpList';
 import { Html } from './Html';
 import { CourseRing } from './CourseRing';
 import { BookIcon, CheckIcon } from './Icons';
 import { LessonFlow } from './LessonFlow';
+import { RecipePanel } from './RecipeView';
+import { GlossaryPanel } from './GlossaryView';
 import { SolutionView, type SolutionUI } from './SolutionView';
 import { lessonN, lookups, pdfHref } from './index';
 
@@ -17,7 +20,7 @@ interface Props {
   ex: Exercise;
   col: LessonId | null; // lesson shown in the lesson column
   lessonOpen: boolean; // the lesson column is unfolded
-  help: boolean;
+  side: Side; // what the side column shows; null: folded
   sideToggle: ReactNode;
   progress: Progress;
   popped: string | null;
@@ -28,7 +31,9 @@ interface Props {
   onToggleDone: (exerciseId: string) => void;
   onToggleSection: (sectionId: string) => void;
   onLessonOpen: (open: boolean) => void;
-  onHelp: (open: boolean) => void;
+  onSide: (side: Side) => void;
+  onRecipe: () => void; // the recipe as a page
+  onGlossary: () => void; // the glossary as a page
   onMode: (mode: Progress['mode']) => void;
   onRead: (solutionId: string) => void;
   onRef: (refId: string) => void;
@@ -38,12 +43,17 @@ interface Props {
 /** How many exercises the roadmap in the top bar shows at once; the rest are folded into a count at each end. */
 const ROADMAP = 12;
 
-/** Practice: lesson (folded on request) | one exercise | help sheet (folded unless opened). */
+/** Practice: lesson (folded on request) | one exercise | help sheet, recipe or glossary (folded unless opened). */
 export function Desk(p: Props) {
   const { course } = p, { groupOf, lessonById } = lookups(course);
   const g = groupOf.get(p.ex.id)!;
   const xs = exercisesOf(course, g.lesson), i = xs.indexOf(p.ex), lesson = p.col ? lessonById.get(p.col) : undefined;
   const w = windowAround(i, xs.length, ROADMAP); // the roadmap shows only the exercises around this one
+  // while the side column folds, it keeps showing what it showed, rather than switching under the animation
+  const lastSide = useRef<Exclude<Side, null>>('help');
+  if (p.side) lastSide.current = p.side;
+  const shows = lastSide.current;
+  const toggle = (side: Exclude<Side, null>) => p.onSide(p.side === side ? null : side);
   return (
     <>
       <header className="a-bar d-bar material">
@@ -61,10 +71,12 @@ export function Desk(p: Props) {
           })}
           {w.end < xs.length && <button className="c-more" title={`${xs.length - w.end} תרגילים נוספים`} onClick={() => p.onGo(xs[w.end].id)}>{xs.length - w.end}+</button>}
         </div>
-        <button className={`tbtn ${p.help ? 'on' : ''}`} onClick={() => p.onHelp(!p.help)}>∑ דף נוסחאות</button>
+        {course.recipe && <button className={`tbtn ${p.side === 'recipe' ? 'on' : ''}`} title="איך ניגשים לתרגיל" onClick={() => toggle('recipe')}>מתכון</button>}
+        {course.glossary && <button className={`tbtn ${p.side === 'glossary' ? 'on' : ''}`} title="מילון מושגים" onClick={() => toggle('glossary')}>מילון</button>}
+        <button className={`tbtn ${p.side === 'help' ? 'on' : ''}`} onClick={() => toggle('help')}>∑ דף נוסחאות</button>
         <CourseRing course={course} progress={p.progress} />
       </header>
-      <div className={`d-desk ${p.help ? 'help-open' : ''} ${p.lessonOpen ? '' : 'lesson-closed'}`}>
+      <div className={`d-desk ${p.side ? 'help-open' : ''} ${shows !== 'help' ? 'recipe' : ''} ${p.lessonOpen ? '' : 'lesson-closed'}`}>
         <section className="c-col c-lesson" key={p.col ?? 'none'} inert={!p.lessonOpen}>
           <div className="d-lesson-in">
             <div className="c-colh">
@@ -96,10 +108,16 @@ export function Desk(p: Props) {
             <button className="btn" disabled={i === xs.length - 1} onClick={() => p.onGo(xs[i + 1].id)}>הבא ←</button>
           </div>
         </section>
-        <aside className="c-col c-help">
+        <aside className="c-col c-help" inert={!p.side}>
           <div className="d-help-in">
-            <div className="c-colh"><b>∑ דף נוסחאות</b><button className="btn ghost" onClick={() => p.onHelp(false)}>קיפול ←</button></div>
-            <HelpList course={course} prefix="d" />
+            {shows === 'recipe' && course.recipe
+              ? <RecipePanel course={course} ex={p.ex} rows={recipeRowsFor(course, p.ex)} onFull={p.onRecipe} onClose={() => p.onSide(null)} />
+              : shows === 'glossary' && course.glossary
+              ? <GlossaryPanel course={course} onFull={p.onGlossary} onClose={() => p.onSide(null)} />
+              : <>
+                <div className="c-colh"><b>∑ דף נוסחאות</b><button className="btn ghost" onClick={() => p.onSide(null)}>קיפול ←</button></div>
+                <HelpList course={course} prefix="d" />
+              </>}
           </div>
         </aside>
       </div>

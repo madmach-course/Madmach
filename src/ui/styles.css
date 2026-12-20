@@ -319,6 +319,67 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .d-desk.help-open .c-help{border-inline-start-width:1px}
 .d-help-in{width:300px;padding:20px 20px 120px;opacity:0;transition:opacity 200ms}
 .d-desk.help-open .d-help-in{opacity:1;transition-delay:120ms}
+.d-desk.help-open.recipe{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 400px}
+.d-desk.lesson-closed.help-open.recipe{grid-template-columns:0px minmax(0,1fr) 400px}
+.d-desk.recipe .d-help-in{width:400px}
+
+/* the recipe ("מתכון"): stages of rows, "when" over "then"; beside an exercise the rows fold, and the rows that fit it are marked on request */
+.rc-stage{margin-top:8px}
+.rc-stage-h{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:30px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--sep)}
+.rc-note{color:var(--text-2);font-size:15px;margin:8px 0 12px}
+.rc-row{margin:10px 0;padding:12px 16px;border-radius:14px;background:var(--surface);box-shadow:0 0 0 1px var(--sep);scroll-margin-top:60px;transition:box-shadow 200ms,background 200ms}
+.rc-row.on{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
+.rc-mark{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.rc-when{font-size:13px;font-weight:700;color:var(--text-2)}
+.rc-when::before{content:"כש: "}
+.rc-then{font-size:16px;font-weight:600;margin-top:4px}
+.rc-more{margin-top:6px;font-size:13px;font-weight:600;color:var(--accent);padding:2px 0}
+.rc-steps{font-size:15px}
+.rc-row .sm-box{font-size:15px;margin:10px 0 4px}
+.rc-ex{margin-top:10px;font-size:14px}
+.rc-ex summary{cursor:pointer;color:var(--text-2);font-weight:600}
+.rc-ex-g{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.rc-ex-t{color:var(--text-2);margin-inline-end:4px}
+.rc-chip{font-size:13px;padding:1px 10px;border-radius:999px;background:var(--surface-2)}
+.rc-chip:hover{background:var(--accent-soft);color:var(--accent)}
+.rc-chip.done{background:var(--green-soft);color:var(--green)}
+.c-help .c-colh{background:var(--side);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.gl-search{width:100%;margin:16px 0 4px;padding:9px 14px;border-radius:10px;border:0;background:var(--surface);box-shadow:0 0 0 1px var(--sep);font:inherit;font-size:15px;color:var(--text)}
+.gl-search:focus{outline:2px solid var(--accent);outline-offset:0}
+.gl-empty{color:var(--text-2);font-size:14px}
+.gl-term{padding:10px 0;border-top:1px solid var(--sep);scroll-margin-top:60px}
+.gl-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.gl-head b{font-size:17px}
+.gl-lesson{margin-inline-start:auto;font-size:11px;font-weight:700;padding:0 8px;border-radius:999px;background:var(--surface-2);color:var(--text-2);line-height:1.8}
+.gl-what{margin-top:2px}
+.gl-example{margin-top:4px;font-size:14px;color:var(--text-2)}
+.gl-example .k{font-weight:700}
+.gl-laws-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 6px;font-size:14px;color:var(--text-2)}
+.gl-laws-bar .btn{font-size:14px;padding:6px 14px;background:var(--btn-bg);color:var(--btn-fg)}
+.gl-laws-t td{vertical-align:middle}
+.gl-laws-t tr:not(.key) td{color:var(--text-2)}
+.gl-n{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gl-tex{white-space:nowrap}
+.gl-none{color:var(--text-3)}
+/* beside an exercise the laws table is too narrow for four columns: each law becomes a card, number and name over the formula over its use */
+.rc-panel .gl-laws-t,.rc-panel .gl-laws-t tbody{display:block}
+.rc-panel .gl-laws-t thead{display:none}
+.rc-panel .gl-laws-t tr{display:grid;grid-template-columns:auto 1fr;column-gap:8px;padding:8px 12px;border-bottom:1px solid var(--sep)}
+.rc-panel .gl-laws-t tr:last-child{border-bottom:0}
+.rc-panel .gl-laws-t td{border:0;padding:2px 0;font-size:14px}
+.rc-panel .gl-laws-t td.gl-tex,.rc-panel .gl-laws-t td:last-child{grid-column:1 / -1}
+.rc-panel .gl-laws-t td:last-child:has(.gl-none){display:none}
+.rc-panel .gl-term{padding:8px 0}
+.rc-panel .gl-head b{font-size:15px}
+.rc-panel .gl-what{font-size:14px}
+.rc-panel .rc-stage-h{font-size:16px;margin:20px 0 2px;padding-bottom:6px}
+.rc-panel .rc-note{font-size:13px;margin:6px 0 8px}
+.rc-panel .rc-row{padding:10px 12px;border-radius:12px}
+.rc-panel .rc-then{font-size:15px}
+.rc-panel .rc-steps,.rc-panel .sm-box{font-size:14px}
+.rc-reveal{margin:4px 0 6px;font-size:14px;color:var(--text-2)}
+.rc-reveal .btn{font-size:14px;padding:6px 14px;background:var(--btn-bg);color:var(--btn-fg)}
+.rc-hide{font-size:13px;font-weight:600;color:var(--accent)}
 .d-start{margin:30px 0 0;width:100%;padding:18px 20px;border-radius:14px;background:var(--btn-bg);color:var(--btn-fg);font-weight:700;font-size:17px;display:flex;justify-content:space-between}
 .d-start:hover{background:var(--btn-bg-hover)}
 
@@ -428,3 +489,71 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 .lp-ex .sol{margin:4px 0 8px}
 .lp-ex .answer,.lp-ex .why,.lp-ex .step::before{background:var(--surface)}
 .lp-ex .answer .val{font-size:16px}
+
+/* summaries ("דף סיכומים"): a document in chapters, with boxes by role and the ε-δ lab */
+.sm-chapter{scroll-margin-top:16px}
+.sm-text{font-size:16px;line-height:1.75;margin:8px 0}
+.sm-text p,.sm-box p{margin:6px 0}
+.sm-text ul,.sm-box ul{margin:6px 0;padding-inline-start:22px}
+.sm-text li,.sm-box li{margin:4px 0}
+.sm-h{font-size:19px;font-weight:700;margin:26px 0 6px}
+.sm-box{margin:14px 0;padding:12px 16px;border-radius:12px;border-inline-start:3px solid;font-size:16px;line-height:1.75}
+.sm-box>.k{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.sm-box.def{background:var(--accent-soft);border-color:var(--accent)} .sm-box.def>.k{color:var(--accent)}
+.sm-box.tpl{background:var(--green-soft);border-color:var(--green)} .sm-box.tpl>.k{color:var(--green)}
+.sm-box.example{background:var(--surface);border-color:var(--purple);box-shadow:0 0 0 1px var(--sep)} .sm-box.example>.k{color:var(--purple);font-size:14px}
+.sm-box.tip{background:var(--surface-2);border-color:var(--text-3)} .sm-box.tip>.k{color:var(--text-2)}
+.sm-box.warn{background:var(--orange-soft);border-color:var(--orange)} .sm-box.warn>.k{color:var(--orange)}
+.sm-steps{margin:8px 0 12px}
+.sm-table-wrap{overflow-x:auto;margin:12px 0}
+.sm-table{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--sep)}
+.sm-table th,.sm-table td{padding:8px 10px;border-bottom:1px solid var(--sep);text-align:start;vertical-align:middle;line-height:1.6}
+.sm-table th{font-size:13px;color:var(--text-2);background:var(--surface-2);font-weight:700}
+.sm-table tr:last-child td{border-bottom:0}
+
+.lab{margin:14px 0 18px;padding:14px 16px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.lab-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.lab-pick{flex-wrap:wrap}
+.lab-pick button{padding:4px 12px;font-size:13px}
+.lab-f{font-size:17px}
+.lab-ctl{display:grid;gap:8px;margin:12px 0 8px}
+.lab-row{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;align-items:center;gap:10px}
+.lab-k{font-size:15px;font-weight:600;white-space:nowrap}
+.lab-hint{font-size:12px;font-weight:500;color:var(--text-2)}
+.lab-v{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;direction:ltr;text-align:end}
+.lab-row input[type=range]{width:100%}
+.lab-choices{display:flex;flex-wrap:wrap;gap:6px}
+.lab-choices .chip{background:var(--surface-2);color:var(--text);cursor:pointer;padding:3px 10px}
+.lab-choices .chip.on{background:var(--accent-soft);color:var(--accent);box-shadow:0 0 0 1.5px var(--accent)}
+.lab-choices .chip.broken.on{background:var(--orange-soft);color:var(--orange);box-shadow:0 0 0 1.5px var(--orange)}
+.lab-tag{font-size:11px;font-weight:700;opacity:.75}
+.lab-status{margin:8px 0 4px;padding:9px 12px;border-radius:10px;font-size:15px;line-height:1.7}
+.lab-status.ok{background:var(--green-soft)} .lab-status.ok b{color:var(--green)}
+.lab-status.bad{background:var(--orange-soft)} .lab-status.bad b{color:var(--orange)}
+.lab-graph{max-width:none;margin:10px 0 6px}
+.lab-graph .g-svg{cursor:default}
+.lab-zone{fill:var(--text-3);opacity:.13}
+.lab-band{fill:var(--green);opacity:.13}
+.lab-strip{fill:var(--purple);opacity:.12}
+.lab-box{fill:none;stroke-width:2}
+.lab-box.ok{stroke:var(--green)} .lab-box.bad{stroke:var(--orange)}
+.lab-eps line{stroke:var(--green);stroke-width:1.5;stroke-dasharray:6 4}
+.lab-eps text{fill:var(--green);font-size:12px;font-weight:600}
+.lab-del line{stroke:var(--purple);stroke-width:1.5;stroke-dasharray:6 4}
+.lab-del text{fill:var(--purple);font-size:12px;font-weight:600}
+.lab-bound{stroke:var(--orange);stroke-width:1.75;stroke-dasharray:2 4;stroke-linecap:round}
+.lab-curve{fill:none;stroke:var(--text);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.lab-escape{fill:none;stroke:#e0352b;stroke-width:4.5;stroke-linecap:round;opacity:.85}
+.lab-hole{fill:var(--surface);stroke:var(--accent);stroke-width:2.25}
+.lab-worst{fill:#e0352b;stroke:var(--surface);stroke-width:2}
+.lab-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--text-2);margin:4px 0}
+.lab-legend span,.lab-boundtoggle{display:inline-flex;align-items:center;gap:6px}
+.lab-boundtoggle{cursor:pointer}
+.sw{display:inline-block;width:14px;height:10px;border-radius:3px}
+.sw.band{background:var(--green);opacity:.35} .sw.strip{background:var(--purple);opacity:.3}
+.sw.hole{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--accent)}
+.sw.escape{background:#e0352b;height:4px}
+.sw.bound{height:0;border-top:2px dotted var(--orange)}
+.lab-why{margin:8px 0 0;padding:9px 12px;border-radius:10px;background:var(--orange-soft);font-size:15px;line-height:1.7}
+.lab-note{margin:8px 0 0;font-size:15px;line-height:1.7;color:var(--text-2)}
+@media (max-width:640px){ .lab-row{grid-template-columns:1fr 48px} .lab-k{grid-column:1/-1} }
